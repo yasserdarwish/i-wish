@@ -62,14 +62,8 @@
       <Button fx:id="registerButton" maxWidth="Infinity" onAction="#btnRegister" styleClass="btn,btn-primary" text="Create Account" />
       <HBox styleClass="auth-foot">
         <Label styleClass="auth-foot-text" text="Already registered?" />
-        <Label fx:id="signInLink" styleClass="auth-link" text="Sign in" />
+        <Label fx:id="signInLink" onMouseClicked="#signinClicked" styleClass="auth-link" text="Sign in" />
       </HBox>
-      <VBox spacing="14">
-        <Region styleClass="auth-rule" />
-        <HBox styleClass="auth-links">
-          <HBox alignment="CENTER_LEFT" spacing="7" />
-        </HBox>
-      </VBox>
     </VBox>
     </VBox>
   </StackPane>

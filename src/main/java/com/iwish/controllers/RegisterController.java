@@ -5,6 +5,7 @@
 package com.iwish.controllers;
 
 import com.iwish.App;
+import com.iwish.DAO.UserDAO;
 import com.iwish.helper.RegisterValidation;
 import java.io.IOException;
 import java.net.URL;
@@ -21,9 +22,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextInputControl;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import com.iwish.helper.Dialog;
+import java.sql.SQLException;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -58,12 +62,6 @@ public class RegisterController implements Initializable {
     private Button registerButton;
     @FXML
     private Label signInLink;
-    @FXML
-    private Label previewNote;
-    @FXML
-    private Label openDemoLink;
-    @FXML
-    private Label serverPreviewLink;
     @FXML
     private Label nameErrorLabel;
     @FXML
@@ -114,6 +112,21 @@ public class RegisterController implements Initializable {
         
         if (!isValid) return;
         
-        App.setRoot("fxml/MyWishList");
+        try {
+            UserDAO.register(name, email, password);
+            App.setRoot("fxml/MyWishList");
+        } catch (SQLException ex) {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            new Dialog().showAccountExist(stage);
+        }
+    }
+
+    @FXML
+    private void signinClicked(MouseEvent event) {
+        try {
+            App.setRoot("fxml/SignIn");
+        } catch (IOException ex) {
+            System.getLogger(RegisterController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 }

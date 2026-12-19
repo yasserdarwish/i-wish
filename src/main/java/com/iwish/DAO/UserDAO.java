@@ -4,7 +4,10 @@
  */
 package com.iwish.DAO;
 
+import com.iwish.App;
 import com.iwish.Database.Database;
+import com.iwish.helper.Dialog;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -14,21 +17,20 @@ import java.sql.SQLException;
  * @author Yasser
  */
 public class UserDAO {
-    
-    public static int register(String name, String email, String password){
-        String sql = "Insert Into USERS (name, email, password) Values(?, ?, ?)";
+
+    public static void register(String name, String email, String password) throws SQLException {
+        String sql = "Insert Into USERS (username, email, password, type) Values(?, ?, ?, 'user')";
         int result = 0;
-        try(Connection connection = Database.getConnection()){
-            PreparedStatement statement = connection.prepareStatement(sql);
-            
-            statement.setString(1, name);
-            statement.setString(2, email);
-            statement.setString(3, password);
-            
-            result = statement.executeUpdate();
-        } catch (SQLException ex) {
-            System.getLogger(UserDAO.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
-        return result;
+        
+        Connection connection = Database.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+
+        statement.setString(1, name);
+        statement.setString(2, email);
+        statement.setString(3, password);
+
+        statement.executeUpdate();
+        connection.close();
+
     }
 }
