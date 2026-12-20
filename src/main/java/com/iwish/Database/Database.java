@@ -13,9 +13,7 @@ import java.sql.*;
 
 public class Database {
 
-    public static void main(String args[]) {
-        new Database();
-    }
+   
 public static Connection getConnection() throws SQLException {
 
     return DriverManager.getConnection(
@@ -25,20 +23,7 @@ public static Connection getConnection() throws SQLException {
     );
 
 }
-    public Database() {
-        try {
 
-            Connection con;
-
-            con = getConnection();
-              
-            System.out.println("Connected Successfully!");
-             con.close();
-
-    } catch (SQLException ex) {
-        ex.printStackTrace();
-      }
- }
     
    public User authenticateUser(String email, String password)throws SQLException{
    String sq ="SELECT USERNAME, EMAIL, PASSWORD, TYPE FROM USERS WHERE EMAIL =? AND PASSWORD =?";
