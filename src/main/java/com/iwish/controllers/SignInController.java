@@ -123,7 +123,7 @@ public class SignInController implements Initializable {
     
     private void goToNextScreen(User authentication, ActionEvent event){
         try {
-            /* try {
+             /* try {
             Parent root =FXMLLoader.load(getClass().getResource("/com/iwish/fxml/MyWishList.fxml"));
             Scene scene = signInButton.getScene();
             scene.setRoot(root);
