@@ -4,28 +4,26 @@
  */
 package com.iwish.Database;
 
+import com.iwish.model.User;
+import java.sql.*;
+
 /**
  *
  * @author malak
  */
-import com.iwish.model.User;
-import java.sql.*;
+
 
 public class Database {
 
-   
-public static Connection getConnection() throws SQLException {
+    public static Connection getConnection() throws SQLException {
 
-    return DriverManager.getConnection(
-        "jdbc:derby://localhost:1527/I-Wish DB",
-        "root",
-        "root"
-    );
-
-}
-
-    
-   public User authenticateUser(String email, String password)throws SQLException{
+        return DriverManager.getConnection(
+                "jdbc:derby://localhost:1527/I-Wish DB",
+                "root",
+                "root"
+        );
+    }
+  public User authenticateUser(String email, String password)throws SQLException{
    String sq ="SELECT USERNAME, EMAIL, PASSWORD, TYPE FROM USERS WHERE EMAIL =? AND PASSWORD =?";
    try (Connection con = getConnection();
            PreparedStatement ps= con.prepareStatement(sq)){
@@ -43,5 +41,3 @@ public static Connection getConnection() throws SQLException {
    return null;
    }
 }
-   
-   

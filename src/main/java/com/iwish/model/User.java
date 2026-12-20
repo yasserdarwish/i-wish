@@ -6,21 +6,35 @@ package com.iwish.model;
 
 /**
  *
- * @author youss
+ * @author Yasser
  */
 public class User {
-     private final String username;   
-     private final String email;
-     private final String password;
-     private final String userType;
-     
-     public User(String username, String email, String password, String userType){
-     this.username=username;
-     this.email=email;
-     this.password=password;
-     this.userType =userType;
-     }
-     
+    private final String userName;
+    private final String email;
+    private final String password;
+    private final String userType;
+    
+    User(String userName, String email, String password, String userType){
+        this.userName = userName;
+        this.email = email;
+        this.password = password;
+        this.userType = userType;
+    }
+    
+    @Override
+    public boolean equals(Object object){
+        if (this == object) return true;
+        if (object == null || (getClass() != object.getClass())) return false;
+        User user = (User) object;
+        return userName.equals(user.userName);
+    }
+    
+    @Override
+    public int hashCode(){
+        return userName.hashCode();
+    
+ * @author youss
+ */
      public String getUserName(){
      return username;
      }

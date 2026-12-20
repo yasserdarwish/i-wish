@@ -122,7 +122,7 @@
                 <Label styleClass="row-name" text="Wireless Headphones"/>
               </HBox>
               <Label styleClass="tag,tag-electronics" prefWidth="160" minWidth="160" maxWidth="160" text="Electronics"/>
-              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="$120"/>
+              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="\$120"/>
               <HBox prefWidth="90" minWidth="90" spacing="4" alignment="CENTER_LEFT">
                 <Button fx:id="editHeadphones" styleClass="btn,btn-ghost">
                   <graphic>
@@ -142,7 +142,7 @@
                 <Label styleClass="row-name" text="Travel Backpack"/>
               </HBox>
               <Label styleClass="tag,tag-travel" prefWidth="160" minWidth="160" maxWidth="160" text="Travel"/>
-              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="$60"/>
+              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="\$60"/>
               <HBox prefWidth="90" minWidth="90" spacing="4" alignment="CENTER_LEFT">
                 <Button fx:id="editBackpack" styleClass="btn,btn-ghost">
                   <graphic>
@@ -162,7 +162,7 @@
                 <Label styleClass="row-name" text="Brass Desk Lamp"/>
               </HBox>
               <Label styleClass="tag,tag-home" prefWidth="160" minWidth="160" maxWidth="160" text="Home &amp; Living"/>
-              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="$35"/>
+              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="\$35"/>
               <HBox prefWidth="90" minWidth="90" spacing="4" alignment="CENTER_LEFT">
                 <Button fx:id="editLamp" styleClass="btn,btn-ghost">
                   <graphic>
@@ -182,7 +182,7 @@
                 <Label styleClass="row-name" text="The Weekend Book Set"/>
               </HBox>
               <Label styleClass="tag,tag-books" prefWidth="160" minWidth="160" maxWidth="160" text="Books"/>
-              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="$50"/>
+              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="\$50"/>
               <HBox prefWidth="90" minWidth="90" spacing="4" alignment="CENTER_LEFT">
                 <Button fx:id="editBooks" styleClass="btn,btn-ghost">
                   <graphic>
@@ -202,7 +202,7 @@
                 <Label styleClass="row-name" text="Smart Watch"/>
               </HBox>
               <Label styleClass="tag,tag-electronics" prefWidth="160" minWidth="160" maxWidth="160" text="Electronics"/>
-              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="$150"/>
+              <Label styleClass="row-name" prefWidth="90" minWidth="90" text="\$150"/>
               <HBox prefWidth="90" minWidth="90" spacing="4" alignment="CENTER_LEFT">
                 <Button fx:id="editWatch" styleClass="btn,btn-ghost">
                   <graphic>

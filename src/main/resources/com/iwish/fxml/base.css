@@ -473,7 +473,7 @@
     -fx-min-height: 44; -fx-pref-height: 44;
 }
 .text-field:focused { -fx-border-color: #B79BEA; }
-.text-field.field-error { -fx-border-color: #DDA2B4; }
+.text-field.error-field { -fx-border-color: #DDA2B4; }
 .search-field { -fx-padding: 11 14 11 40; }
 .search-wrap {
     -fx-background-color: -surface;
@@ -493,6 +493,10 @@
 }
 .field-label { -fx-font-size: 12.5; -fx-text-fill: -ink-soft; }
 .field-group { -fx-spacing: 7; }
+.error-label {
+    -fx-text-fill: #e53935;
+    -fx-font-size: 11px;
+}
 
 .combo-box {
     -fx-background-color: -surface;
