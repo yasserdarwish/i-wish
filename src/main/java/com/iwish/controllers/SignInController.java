@@ -73,7 +73,7 @@ public class SignInController implements Initializable {
 
     @FXML
     private void handleSignIn(ActionEvent event) {
-        System.out.println("SIGN IN CLICKED");
+        
         String email= emailField.getText() == null? "": emailField.getText().trim();
     
         String password = passwordField.getText()== null? "": passwordField.getText();
