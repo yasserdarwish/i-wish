@@ -53,17 +53,6 @@
         <Label styleClass="auth-foot-text" text="New to i-Wish?" />
         <Label fx:id="createAccountLink" onMouseClicked="#handleCreateAccount" styleClass="auth-link" text="Create an account" />
       </HBox>
-      <VBox spacing="14">
-        <Region styleClass="auth-rule" />
-        <Label fx:id="previewNote" styleClass="auth-note" text="Preview only. No credentials are sent or saved." />
-        <HBox styleClass="auth-links">
-          <Label fx:id="openDemoLink" styleClass="auth-link" text="Open demo" />
-          <HBox alignment="CENTER_LEFT" spacing="7">
-            <Region styleClass="icon,icon-server,icon-sm,icon-brand" />
-            <Label fx:id="serverPreviewLink" styleClass="auth-link" text="Server preview" />
-          </HBox>
-        </HBox>
-      </VBox>
     </VBox>
     </VBox>
   </StackPane>
