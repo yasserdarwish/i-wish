@@ -49,7 +49,7 @@
           <Button fx:id="heroAddItemButton" styleClass="hero-button" contentDisplay="LEFT" text="Add item">
             <graphic>
                 <Region styleClass="icon,icon-plus,icon-sm"/>
-              </graphic>
+             </graphic>
           </Button>
         </VBox>
       </StackPane>

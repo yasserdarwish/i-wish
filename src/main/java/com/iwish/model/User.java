@@ -32,5 +32,22 @@ public class User {
     @Override
     public int hashCode(){
         return userName.hashCode();
+    
+ * @author youss
+ */
+     public String getUserName(){
+     return username;
+     }
+     public String getEmail(){
+     return email;
+     }
+     public String getPassword(){
+    return password;
     }
+     public String getType(){
+    return userType;
+}
+     
+    
+    
 }

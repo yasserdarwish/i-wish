@@ -4,9 +4,8 @@
  */
 package com.iwish.Database;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import com.iwish.model.User;
+import java.sql.*;
 
 /**
  *
@@ -24,4 +23,21 @@ public class Database {
                 "root"
         );
     }
+  public User authenticateUser(String email, String password)throws SQLException{
+   String sq ="SELECT USERNAME, EMAIL, PASSWORD, TYPE FROM USERS WHERE EMAIL =? AND PASSWORD =?";
+   try (Connection con = getConnection();
+           PreparedStatement ps= con.prepareStatement(sq)){
+           ps.setString(1,email);
+           ps.setString(2, password);
+            
+        try(ResultSet rs =ps.executeQuery()){
+        
+        if(rs.next()){
+            return new User(rs.getString("USERNAME"), rs.getString("EMAIL"), rs.getString("PASSWORD"), rs.getString("TYPE"));
+        }}
+   
+   
+   }
+   return null;
+   }
 }
