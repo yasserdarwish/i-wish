@@ -4,10 +4,16 @@
  */
 package com.iwish.controllers;
 
+import com.iwish.models.ChatMessage;
+import com.iwish.network.ChatClient;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,6 +23,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+
 /**
  * FXML Controller class
  *
@@ -24,6 +31,10 @@ import javafx.scene.layout.VBox;
  */
 public class SecretGiftChatController implements Initializable {
 
+    private ChatClient chatClient;
+    private String username = System.getProperty("test.username", "omar");
+    //private String username = "omar"; // Temporary testing
+    private String groupId = "gift101"; // Temporary testing
 
     @FXML
     private Label topbarTitle;
@@ -65,12 +76,78 @@ public class SecretGiftChatController implements Initializable {
     private TextField messageField;
     @FXML
     private Button sendButton;
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+
+        messageStream.getChildren().clear();
+
+        chatClient = new ChatClient(username,
+                incoming -> displayMessage(incoming));
+
+        chatClient.start();
+
+        sendButton.setOnAction(event -> send(event));
+    }
+
+    private void addMessageBubble(String sender, String text) {
+
+        boolean isMine = username.equals(sender);
+
+        HBox row = new HBox();
+        row.setAlignment(isMine ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT);
+
+        VBox bubble = new VBox(4);
+        bubble.getStyleClass().add(isMine ? "bubble-out" : "bubble-in");
+
+        Label senderLabel = new Label(isMine ? "You" : sender);
+        senderLabel.getStyleClass().add(
+                isMine ? "bubble-name-out" : "bubble-name");
+
+        Label messageLabel = new Label(text);
+        messageLabel.setWrapText(true);
+        messageLabel.setMaxWidth(350);
+        messageLabel.getStyleClass().add(
+                isMine ? "bubble-text-out" : "bubble-text");
+
+        bubble.getChildren().addAll(senderLabel, messageLabel);
+        row.getChildren().add(bubble);
+        messageStream.getChildren().add(row);
+    }
+
+    private void displayMessage(ChatMessage incoming) {
+
+        Platform.runLater(() -> {
+
+            if (incoming.getType().equals("GROUP")
+                    && incoming.getConversationId().equals(groupId)) {
+
+                addMessageBubble(
+                        incoming.getSender(),
+                        incoming.getMessage());
+            }
+        });
+    }
+
+    @FXML
+    private void send(ActionEvent event) {
+        String message = messageField.getText();
+//
+        if (message.isBlank()) {
+            return;
+        }
+//
+        try {
+            chatClient.sendMessage("GROUP", groupId, message);
+            addMessageBubble(username, message);
+            messageField.clear();
+
+        } catch (IOException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
 }

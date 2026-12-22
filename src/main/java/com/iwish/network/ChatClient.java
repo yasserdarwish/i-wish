@@ -8,92 +8,106 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.Socket;
-import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import com.iwish.models.ChatMessage;
+
 /**
  *
  * @author Lenovo
  */
-public class ChatClient extends Thread{
+public class ChatClient extends Thread {
+
     Socket mySocket;
-    DataInputStream dis ;
+    DataInputStream dis;
     DataOutputStream dos;
-    String username;//unique
+    String username;
+    //volatile so it has the same values across threads.if the user isn't connected ,don't bother showing the message at his screen
     private volatile boolean connected = false;
-    private final BiConsumer<String, String> onMessage;
-    public void run(){
-               try{
-        mySocket = new Socket("127.0.0.1", 5005);
-        dis = new DataInputStream(mySocket.getInputStream ());
-        dos = new DataOutputStream(mySocket.getOutputStream ());
-        //dos.writeUTF("Test Test");
-      dos.writeUTF(username);
-dos.flush();
+    //Consumer stores a behavior to execute when given  values
+    //final prevents reassignment of the callback, not its repeated execution.
+  private final Consumer<ChatMessage> onMessage;
 
-String replyMsg = dis.readUTF();
-System.out.println(replyMsg);
+    public void run() {
+        try {
+            mySocket = new Socket("127.0.0.1", 5005);
+            //wrap stream into string 
+            dis = new DataInputStream(mySocket.getInputStream());
+            dos = new DataOutputStream(mySocket.getOutputStream());
+            dos.writeUTF(username);
+            //in case i used buffersteram
+            dos.flush();
 
-if (!replyMsg.equals("Connection successful")) {
-    return;
-}
+            String replyMsg = dis.readUTF();
+            System.out.println(replyMsg);
+            //ignore the test 
+            if (!replyMsg.equals("Connection successful")) {
+                //go to finally and terminate the thread 
+                return;
+            }
 
-connected = true;
+            connected = true;
 
-/*while (true) {
+            /*while (true) {
     String senderUsername = dis.readUTF();
     String message = dis.readUTF();
 
     System.out.println(senderUsername + ": " + message);
 }*/
-while (true) {
-
-    String senderUsername = dis.readUTF();
+           while (true) {
+    String type = dis.readUTF();
+    String conversationId = dis.readUTF();
+    String sender = dis.readUTF();
     String message = dis.readUTF();
 
-    onMessage.accept(senderUsername, message);
+    ChatMessage chatMessage = new ChatMessage(
+            type, conversationId, sender, message);
+
+    onMessage.accept(chatMessage);
 }
-        }
-        catch(IOException ex){
+        } catch (IOException ex) {
             ex.printStackTrace();
-        }
-       finally {
-    connected = false;
+        } finally {
+            connected = false;
 
-    try {
-        if (mySocket != null) {
-            mySocket.close();
+            try {
+                if (mySocket != null) {
+                    mySocket.close();
+                }
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
         }
-    } catch (IOException ex) {
-        ex.printStackTrace();
     }
-}
-    }
+
     public synchronized void sendMessage(
-        String receiverUsername, String message) throws IOException {
+            String type, String destination, String message) throws IOException {
 
-    if (!connected) {
-        throw new IOException("Client is not connected");
+        if (!connected) {
+            throw new IOException("Client is not connected");
+        }
+
+        dos.writeUTF(type);
+        dos.writeUTF(destination);
+        dos.writeUTF(message);
+        dos.flush();
     }
 
-    dos.writeUTF(receiverUsername);
-    dos.writeUTF(message);
-    dos.flush();
-}
-   /* public ChatClient(String username){
+    /* public ChatClient(String username){
         this.username=username;
  
 
 
     }*/
-    public ChatClient(String username,
-                  BiConsumer<String, String> onMessage) {
+public ChatClient(String username,
+                  Consumer<ChatMessage> onMessage) {
 
     this.username = username;
     this.onMessage = onMessage;
 }
 
-    public static void main(String[] args){
-           // ChatClient client = new ChatClient("sama");
-            //client.start();
+    public static void main(String[] args) {
+        // ChatClient client = new ChatClient("sama");
+        //client.start();
     }
 
 }
