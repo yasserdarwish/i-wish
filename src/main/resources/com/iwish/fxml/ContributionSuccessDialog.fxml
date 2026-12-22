@@ -25,7 +25,7 @@
       <VBox styleClass="dialog-fields">
       <HBox styleClass="success-panel">
         <Region styleClass="icon,icon-check,icon-lg,icon-green"/>
-        <Label fx:id="successMessage" wrapText="true" HBox.hgrow="ALWAYS" text="$5 was added toward Wireless Headphones. Your contribution stays a surprise."/>
+        <Label fx:id="successMessage" wrapText="true" HBox.hgrow="ALWAYS" text="\$5 was added toward Wireless Headphones. Your contribution stays a surprise."/>
       </HBox>
       <HBox alignment="CENTER_LEFT">
         <Button styleClass="btn,btn-primary" fx:id="doneButton" text="Done"/>

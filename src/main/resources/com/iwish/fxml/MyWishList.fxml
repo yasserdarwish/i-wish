@@ -49,7 +49,7 @@
           <Button fx:id="heroAddItemButton" styleClass="hero-button" contentDisplay="LEFT" text="Add item">
             <graphic>
                 <Region styleClass="icon,icon-plus,icon-sm"/>
-              </graphic>
+             </graphic>
           </Button>
         </VBox>
       </StackPane>
@@ -87,11 +87,11 @@
         <VBox styleClass="wish-body">
           <Label fx:id="titleHeadphones" styleClass="wish-title" wrapText="true" text="Wireless Headphones"/>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$120"/>
+            <Label styleClass="wish-price-strong" text="\$120"/>
             <Label styleClass="wish-price" text="USD"/>
           </HBox>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$55"/>
+            <Label styleClass="wish-price-strong" text="\$55"/>
             <Label styleClass="wish-price" text="of $120"/>
             <Region HBox.hgrow="ALWAYS" minWidth="0"/>
             <Label fx:id="percentHeadphones" styleClass="wish-percent" text="46%"/>
@@ -117,11 +117,11 @@
         <VBox styleClass="wish-body">
           <Label fx:id="titleBackpack" styleClass="wish-title" wrapText="true" text="Travel Backpack"/>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$60"/>
+            <Label styleClass="wish-price-strong" text="\$60"/>
             <Label styleClass="wish-price" text="USD"/>
           </HBox>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$30"/>
+            <Label styleClass="wish-price-strong" text="\$30"/>
             <Label styleClass="wish-price" text="of $60"/>
             <Region HBox.hgrow="ALWAYS" minWidth="0"/>
             <Label fx:id="percentBackpack" styleClass="wish-percent" text="50%"/>
@@ -147,11 +147,11 @@
         <VBox styleClass="wish-body">
           <Label fx:id="titleLamp" styleClass="wish-title" wrapText="true" text="Brass Desk Lamp"/>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$35"/>
+            <Label styleClass="wish-price-strong" text="\$35"/>
             <Label styleClass="wish-price" text="USD"/>
           </HBox>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$0"/>
+            <Label styleClass="wish-price-strong" text="\$0"/>
             <Label styleClass="wish-price" text="of $35"/>
             <Region HBox.hgrow="ALWAYS" minWidth="0"/>
             <Label fx:id="percentLamp" styleClass="wish-percent" text="0%"/>
@@ -177,11 +177,11 @@
         <VBox styleClass="wish-body">
           <Label fx:id="titleBooks" styleClass="wish-title" wrapText="true" text="The Weekend Book Set"/>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$50"/>
+            <Label styleClass="wish-price-strong" text="\$50"/>
             <Label styleClass="wish-price" text="USD"/>
           </HBox>
           <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$50"/>
+            <Label styleClass="wish-price-strong" text="\$50"/>
             <Label styleClass="wish-price" text="of $50"/>
             <Region HBox.hgrow="ALWAYS" minWidth="0"/>
             <Label fx:id="percentBooks" styleClass="wish-percent,wish-percent-done" text="100%"/>

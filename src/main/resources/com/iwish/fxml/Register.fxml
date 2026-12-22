@@ -4,73 +4,66 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.TextField?>
 
-<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.RegisterController" styleClass="auth-root" prefWidth="1280" prefHeight="800">
+<HBox prefHeight="800" prefWidth="1280" styleClass="auth-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.RegisterController">
   <stylesheets>
-    <URL value="@Register.css"/>
+    <URL value="@Register.css" />
   </stylesheets>
-  <VBox styleClass="auth-hero" prefWidth="590" minWidth="590" maxWidth="590">
+  <VBox maxWidth="590" minWidth="590" prefWidth="590" styleClass="auth-hero">
     <HBox styleClass="brand">
-      <Region styleClass="brand-mark"/>
-      <HBox spacing="0" alignment="CENTER_LEFT">
-        <Label styleClass="brand-word" text="i-Wish"/>
-        <Label styleClass="brand-dot" text="."/>
+      <Region styleClass="brand-mark" />
+      <HBox alignment="CENTER_LEFT" spacing="0">
+        <Label styleClass="brand-word" text="i-Wish" />
+        <Label styleClass="brand-dot" text="." />
       </HBox>
     </HBox>
-    <Region VBox.vgrow="ALWAYS" minWidth="0"/>
-    <HBox spacing="8" alignment="CENTER_LEFT">
-      <Region styleClass="icon,icon-sparkle,icon-sm,icon-amber"/>
-      <Label styleClass="auth-eyebrow" text="THE JOY OF GIVING"/>
+    <Region minWidth="0" VBox.vgrow="ALWAYS" />
+    <HBox alignment="CENTER_LEFT" spacing="8">
+      <Region styleClass="icon,icon-sparkle,icon-sm,icon-amber" />
+      <Label styleClass="auth-eyebrow" text="THE JOY OF GIVING" />
     </HBox>
     <VBox spacing="0">
-      <Label fx:id="authHeadline1" styleClass="auth-headline" text="Make a wish."/>
-      <Label fx:id="authHeadline2" styleClass="auth-headline" text="Make a friend"/>
-      <Label fx:id="authHeadline3" styleClass="auth-headline" text="happy."/>
+      <Label fx:id="authHeadline1" styleClass="auth-headline" text="Make a wish." />
+      <Label fx:id="authHeadline2" styleClass="auth-headline" text="Make a friend" />
+      <Label fx:id="authHeadline3" styleClass="auth-headline" text="happy." />
     </VBox>
-    <Region fx:id="authArt" styleClass="auth-art" VBox.vgrow="ALWAYS" prefHeight="300"/>
+    <Region fx:id="authArt" prefHeight="300" styleClass="auth-art" VBox.vgrow="ALWAYS" />
   </VBox>
   <StackPane styleClass="auth-panel" HBox.hgrow="ALWAYS">
     <VBox alignment="CENTER">
-    <VBox fx:id="authForm" styleClass="auth-form" prefWidth="414" minWidth="414" maxWidth="414">
-      <Label fx:id="authTitle" styleClass="auth-title" text="Create your account"/>
-      <Label fx:id="authSubtitle" styleClass="auth-sub" wrapText="true" text="Start a wish list and share it with friends."/>
+    <VBox fx:id="authForm" maxWidth="414" minWidth="414" prefWidth="414" styleClass="auth-form">
+      <Label fx:id="authTitle" styleClass="auth-title" text="Create your account" />
+      <Label fx:id="authSubtitle" styleClass="auth-sub" text="Start a wish list and share it with friends." wrapText="true" />
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Name"/>
-        <TextField fx:id="nameField" styleClass="text-field"/>
+        <Label styleClass="field-label" text="Name" />
+        <TextField fx:id="nameField" styleClass="text-field" />
+        <Label fx:id="nameErrorLabel" managed="false" styleClass="error-label" visible="false" />
       </VBox>
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Email"/>
-        <TextField fx:id="emailField" styleClass="text-field"/>
+        <Label styleClass="field-label" text="Email" />
+        <TextField fx:id="emailField" styleClass="text-field" />
+        <Label fx:id="emailErrorLabel" managed="false" styleClass="error-label" visible="false" />
       </VBox>
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Password"/>
-        <PasswordField fx:id="passwordField" styleClass="text-field"/>
+        <Label styleClass="field-label" text="Password" />
+        <PasswordField fx:id="passwordField" styleClass="text-field" />
+        <Label fx:id="passwordErrorLabel" managed="false" styleClass="error-label" visible="false" />
       </VBox>
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Confirm password"/>
-        <PasswordField fx:id="confirmPasswordField" styleClass="text-field"/>
+        <Label styleClass="field-label" text="Confirm password" />
+        <PasswordField fx:id="confirmPasswordField" styleClass="text-field" />
+        <Label fx:id="confirmPasswordErrorLabel" managed="false" styleClass="error-label" visible="false" />
       </VBox>
-      <Button maxWidth="Infinity" styleClass="btn,btn-primary" fx:id="registerButton" text="Create preview account"/>
+      <Button fx:id="registerButton" maxWidth="Infinity" onAction="#btnRegister" styleClass="btn,btn-primary" text="Create Account" />
       <HBox styleClass="auth-foot">
-        <Label styleClass="auth-foot-text" text="Already registered?"/>
-        <Label fx:id="signInLink" styleClass="auth-link" text="Sign in"/>
+        <Label styleClass="auth-foot-text" text="Already registered?" />
+        <Label fx:id="signInLink" onMouseClicked="#signinClicked" styleClass="auth-link" text="Sign in" />
       </HBox>
-      <VBox spacing="14">
-        <Region styleClass="auth-rule"/>
-        <Label fx:id="previewNote" styleClass="auth-note" text="Preview only. No credentials are sent or saved."/>
-        <HBox styleClass="auth-links">
-          <Label fx:id="openDemoLink" styleClass="auth-link" text="Open demo"/>
-          <HBox spacing="7" alignment="CENTER_LEFT">
-            <Region styleClass="icon,icon-server,icon-sm,icon-brand"/>
-            <Label fx:id="serverPreviewLink" styleClass="auth-link" text="Server preview"/>
-          </HBox>
-        </HBox>
-      </VBox>
     </VBox>
     </VBox>
   </StackPane>
