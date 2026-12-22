@@ -25,4 +25,8 @@ public class JsonUtil {
     public static <T> T fromJson(JsonElement json, Class<T> type){
         return gson.fromJson(json, type);
     }
+    
+    public static JsonElement toJsonTree(Object object) {
+    return gson.toJsonTree(object);
+}
 }
