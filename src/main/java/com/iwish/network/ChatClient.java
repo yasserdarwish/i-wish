@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.net.Socket;
 import java.util.function.Consumer;
 import com.iwish.models.ChatMessage;
+//import jakarta.json.Json;
+//import jakarta.json.JsonObject;
 
 /**
  *
@@ -25,7 +27,7 @@ public class ChatClient extends Thread {
     private volatile boolean connected = false;
     //Consumer stores a behavior to execute when given  values
     //final prevents reassignment of the callback, not its repeated execution.
-  private final Consumer<ChatMessage> onMessage;
+    private final Consumer<ChatMessage> onMessage;
 
     public void run() {
         try {
@@ -47,23 +49,17 @@ public class ChatClient extends Thread {
 
             connected = true;
 
-            /*while (true) {
-    String senderUsername = dis.readUTF();
-    String message = dis.readUTF();
+            while (true) {
+                String type = dis.readUTF();
+                String conversationId = dis.readUTF();
+                String sender = dis.readUTF();
+                String message = dis.readUTF();
 
-    System.out.println(senderUsername + ": " + message);
-}*/
-           while (true) {
-    String type = dis.readUTF();
-    String conversationId = dis.readUTF();
-    String sender = dis.readUTF();
-    String message = dis.readUTF();
+                ChatMessage chatMessage = new ChatMessage(
+                        type, conversationId, sender, message);
 
-    ChatMessage chatMessage = new ChatMessage(
-            type, conversationId, sender, message);
-
-    onMessage.accept(chatMessage);
-}
+                onMessage.accept(chatMessage);
+            }
         } catch (IOException ex) {
             ex.printStackTrace();
         } finally {
@@ -86,28 +82,38 @@ public class ChatClient extends Thread {
             throw new IOException("Client is not connected");
         }
 
-        dos.writeUTF(type);
-        dos.writeUTF(destination);
-        dos.writeUTF(message);
-        dos.flush();
+        JsonObject data = new JsonObject();
+
+        data.addProperty("message", message);
+
+        RequestType requestType;
+
+        if (type.equals("DIRECT")) {
+
+            requestType = RequestType.SEND_PRIVATE_MESSAGE;
+            data.addProperty("destination", destination);
+
+        } else if (type.equals("GROUP")) {
+
+            requestType = RequestType.SEND_GROUP_MESSAGE;
+            data.addProperty("groupId", destination);
+
+        } else {
+            throw new IllegalArgumentException("Invalid chat type");
+        }
+
+        Request request = new Request(requestType, data);
     }
 
-    /* public ChatClient(String username){
-        this.username=username;
- 
+    public ChatClient(String username,
+            Consumer<ChatMessage> onMessage) {
 
-
-    }*/
-public ChatClient(String username,
-                  Consumer<ChatMessage> onMessage) {
-
-    this.username = username;
-    this.onMessage = onMessage;
-}
+        this.username = username;
+        this.onMessage = onMessage;
+    }
 
     public static void main(String[] args) {
-        // ChatClient client = new ChatClient("sama");
-        //client.start();
+
     }
 
 }
