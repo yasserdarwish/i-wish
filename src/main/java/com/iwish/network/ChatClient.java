@@ -4,15 +4,18 @@
  */
 package com.iwish.network;
 
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
+import com.iwish.model.Request;
 import java.io.IOException;
 import java.net.Socket;
 import java.util.function.Consumer;
 import com.iwish.models.ChatMessage;
-//import jakarta.json.Json;
-//import jakarta.json.JsonObject;
-
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import com.google.gson.JsonObject;
+import com.iwish.model.Request;
+import com.iwish.model.Response;
+import com.iwish.util.JsonUtil;
 /**
  *
  * @author Lenovo
@@ -20,8 +23,8 @@ import com.iwish.models.ChatMessage;
 public class ChatClient extends Thread {
 
     Socket mySocket;
-    DataInputStream dis;
-    DataOutputStream dos;
+  private BufferedReader input;
+private PrintWriter output;
     String username;
     //volatile so it has the same values across threads.if the user isn't connected ,don't bother showing the message at his screen
     private volatile boolean connected = false;
@@ -29,82 +32,112 @@ public class ChatClient extends Thread {
     //final prevents reassignment of the callback, not its repeated execution.
     private final Consumer<ChatMessage> onMessage;
 
-    public void run() {
-        try {
-            mySocket = new Socket("127.0.0.1", 5005);
-            //wrap stream into string 
-            dis = new DataInputStream(mySocket.getInputStream());
-            dos = new DataOutputStream(mySocket.getOutputStream());
-            dos.writeUTF(username);
-            //in case i used buffersteram
-            dos.flush();
+@Override
+public void run() {
+    try {
+        mySocket = new Socket("127.0.0.1", 5005);
 
-            String replyMsg = dis.readUTF();
-            System.out.println(replyMsg);
-            //ignore the test 
-            if (!replyMsg.equals("Connection successful")) {
-                //go to finally and terminate the thread 
-                return;
+        input = new BufferedReader(
+                new InputStreamReader(mySocket.getInputStream())
+        );
+
+        output = new PrintWriter(mySocket.getOutputStream(), true);
+
+        connected = true;
+
+        String json;
+
+        while ((json = input.readLine()) != null) {
+
+            Response response = JsonUtil.fromJson(json, Response.class);
+
+            JsonObject data = response.getData();
+
+            if (data == null || !data.has("event")) {
+                System.out.println(response.getMessage());
+                continue;
             }
 
-            connected = true;
+            String event = data.get("event").getAsString();
 
-            while (true) {
-                String type = dis.readUTF();
-                String conversationId = dis.readUTF();
-                String sender = dis.readUTF();
-                String message = dis.readUTF();
+            String type;
+            String conversationId;
 
-                ChatMessage chatMessage = new ChatMessage(
-                        type, conversationId, sender, message);
+            if (event.equals("PRIVATE_MESSAGE_RECEIVED")) {
 
-                onMessage.accept(chatMessage);
+                type = "DIRECT";
+                conversationId = data.get("sender").getAsString();
+
+            } else if (event.equals("GROUP_MESSAGE_RECEIVED")) {
+
+                type = "GROUP";
+                conversationId = data.get("groupId").getAsString();
+
+            } else {
+                continue;
+            }
+
+            String sender = data.get("sender").getAsString();
+            String message = data.get("message").getAsString();
+
+            ChatMessage chatMessage = new ChatMessage(
+                    type, conversationId, sender, message
+            );
+
+            onMessage.accept(chatMessage);
+        }
+
+    } catch (IOException ex) {
+        ex.printStackTrace();
+
+    } finally {
+        connected = false;
+
+        try {
+            if (mySocket != null) {
+                mySocket.close();
             }
         } catch (IOException ex) {
             ex.printStackTrace();
-        } finally {
-            connected = false;
-
-            try {
-                if (mySocket != null) {
-                    mySocket.close();
-                }
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
         }
     }
-
+}
     public synchronized void sendMessage(
-            String type, String destination, String message) throws IOException {
+        String type, String destination, String message) throws IOException {
 
-        if (!connected) {
-            throw new IOException("Client is not connected");
-        }
-
-        JsonObject data = new JsonObject();
-
-        data.addProperty("message", message);
-
-        RequestType requestType;
-
-        if (type.equals("DIRECT")) {
-
-            requestType = RequestType.SEND_PRIVATE_MESSAGE;
-            data.addProperty("destination", destination);
-
-        } else if (type.equals("GROUP")) {
-
-            requestType = RequestType.SEND_GROUP_MESSAGE;
-            data.addProperty("groupId", destination);
-
-        } else {
-            throw new IllegalArgumentException("Invalid chat type");
-        }
-
-        Request request = new Request(requestType, data);
+    if (!connected) {
+        throw new IOException("Client is not connected");
     }
 
+    JsonObject data = new JsonObject();
+    data.addProperty("message", message);
+
+    RequestType requestType;
+
+    if (type.equals("DIRECT")) {
+
+        requestType = RequestType.SEND_PRIVATE_MESSAGE;
+        data.addProperty("destination", destination);
+
+    } else if (type.equals("GROUP")) {
+
+        requestType = RequestType.SEND_GROUP_MESSAGE;
+        data.addProperty("groupId", destination);
+
+    } else {
+        throw new IOException("Invalid chat type");
+    }
+
+    Request request = new Request(requestType, data);
+
+    String json = JsonUtil.toJson(request);
+
+    output.println(json);
+
+    if (output.checkError()) {
+        throw new IOException("Failed to send message");
+    }
+}
     public ChatClient(String username,
             Consumer<ChatMessage> onMessage) {
 

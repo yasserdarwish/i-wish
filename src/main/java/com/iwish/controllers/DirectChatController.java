@@ -33,7 +33,7 @@ public class DirectChatController implements Initializable {
    
     private String selectedReceiver;//who i am sending to 
    
-private String username = "omar"; // Temporary testing
+private String username = "Sama"; // Temporary testing
 private String groupId = "gift101"; // Temporary testing
     @FXML
     private Label topbarTitle;
