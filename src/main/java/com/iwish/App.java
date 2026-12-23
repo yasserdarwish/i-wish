@@ -6,8 +6,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
+import com.iwish.service.ChatService;
 
 /**
  * JavaFX App
@@ -28,6 +28,7 @@ public class App extends Application {
        // networkManager = new NetworkManager();
         //use the singleton
         networkManager = NetworkManager.getInstance();
+        networkManager.setOnEvent(ChatService::handleEvent);
         try{
             networkManager.connect("localhost", 5005);
             System.out.println("Connected successfully");

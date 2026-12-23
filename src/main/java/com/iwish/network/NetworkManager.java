@@ -22,6 +22,8 @@ import com.google.gson.JsonObject;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Consumer;
+
 /**
  *
  * @author Yasser
@@ -31,7 +33,8 @@ public class NetworkManager {
     private volatile Socket socket;
     BufferedReader reader;
     PrintWriter writer;
-private Thread listenerThread;
+    private Thread listenerThread;
+    private volatile Consumer<Response> onEvent;
     private volatile CompletableFuture<Response> pendingResponse;
     private static final NetworkManager INSTANCE = new NetworkManager();
 //prevents other classes from accidentally creating additional network managers.
@@ -43,106 +46,108 @@ private Thread listenerThread;
         return INSTANCE;
     }
 
-   public synchronized void connect(String host, int port)
-        throws IOException {
+    public synchronized void connect(String host, int port)
+            throws IOException {
 
-    if (isConnected()) {
-        return;
-    }
+        if (isConnected()) {
+            return;
+        }
 
-    if (listenerThread != null && listenerThread.isAlive()) {
-        throw new IOException("Previous connection is still closing");
-    }
+        if (listenerThread != null && listenerThread.isAlive()) {
+            throw new IOException("Previous connection is still closing");
+        }
 
-    Socket connection = new Socket(host, port);
-
-    try {
-
-        BufferedReader input = new BufferedReader(
-                new InputStreamReader(
-                        connection.getInputStream(),
-                        StandardCharsets.UTF_8));
-
-        writer = new PrintWriter(
-                new OutputStreamWriter(
-                        connection.getOutputStream(),
-                        StandardCharsets.UTF_8), true);
-
-        socket = connection;
-        reader = input;
-
-        listenerThread = new Thread(
-                () -> listenForResponses(connection, input));
-
-        listenerThread.setDaemon(true);
-        listenerThread.start();
-
-    } catch (IOException | RuntimeException ex) {
+        Socket connection = new Socket(host, port);
 
         try {
-            connection.close();
-        } catch (IOException closeEx) {
-            ex.addSuppressed(closeEx);
+
+            BufferedReader input = new BufferedReader(
+                    new InputStreamReader(
+                            connection.getInputStream(),
+                            StandardCharsets.UTF_8));
+
+            writer = new PrintWriter(
+                    new OutputStreamWriter(
+                            connection.getOutputStream(),
+                            StandardCharsets.UTF_8), true);
+
+            socket = connection;
+            reader = input;
+
+            listenerThread = new Thread(
+                    () -> listenForResponses(connection, input));
+
+            listenerThread.setDaemon(true);
+            listenerThread.start();
+
+        } catch (IOException | RuntimeException ex) {
+
+            try {
+                connection.close();
+            } catch (IOException closeEx) {
+                ex.addSuppressed(closeEx);
+            }
+
+            throw ex;
         }
-
-        throw ex;
     }
-}
+
     public synchronized Response sendRequest(Request request)
-        throws IOException {
-
-    if (!isConnected()) {
-        throw new IOException("Not connected to server");
-    }
-
-    CompletableFuture<Response> future = new CompletableFuture<>();
-    pendingResponse = future;
-
-    boolean received = false;
-
-    try {
+            throws IOException {
 
         if (!isConnected()) {
-            throw new IOException("Server disconnected");
+            throw new IOException("Not connected to server");
         }
 
-        writer.println(JsonUtil.toJson(request));
+        CompletableFuture<Response> future = new CompletableFuture<>();
+        pendingResponse = future;
 
-        if (writer.checkError()) {
-            throw new IOException("Failed to send request");
-        }
+        boolean received = false;
+
+        try {
+
+            if (!isConnected()) {
+                throw new IOException("Server disconnected");
+            }
+
+            writer.println(JsonUtil.toJson(request));
+
+            if (writer.checkError()) {
+                throw new IOException("Failed to send request");
+            }
 //we won't wait forever if something goes wrong.
-        Response response = future.get(15, TimeUnit.SECONDS);
+            Response response = future.get(15, TimeUnit.SECONDS);
 
-        received = true;
-        return response;
+            received = true;
+            return response;
 
-    } catch (InterruptedException ex) {
+        } catch (InterruptedException ex) {
 
-        Thread.currentThread().interrupt();
-        throw new IOException("Request interrupted", ex);
+            Thread.currentThread().interrupt();
+            throw new IOException("Request interrupted", ex);
 
-    } catch (ExecutionException ex) {
+        } catch (ExecutionException ex) {
 
-        throw new IOException("Request failed", ex.getCause());
+            throw new IOException("Request failed", ex.getCause());
 
-    } catch (TimeoutException ex) {
+        } catch (TimeoutException ex) {
 
-        throw new IOException("Server response timed out", ex);
+            throw new IOException("Server response timed out", ex);
 
-    } finally {
+        } finally {
 
-        pendingResponse = null;
+            pendingResponse = null;
 
-        if (!received) {
-            try {
-                disconnect();
-            } catch (IOException ex) {
-                System.err.println(ex.getMessage());
+            if (!received) {
+                try {
+                    disconnect();
+                } catch (IOException ex) {
+                    System.err.println(ex.getMessage());
+                }
             }
         }
     }
-}
+
     public void disconnect() throws IOException {
         if (socket != null && !socket.isClosed()) {
             socket.close();
@@ -154,60 +159,71 @@ private Thread listenerThread;
                 && socket.isConnected()
                 && !socket.isClosed();
     }
+
     private void listenForResponses(Socket connection,
-                                BufferedReader input) {
+            BufferedReader input) {
 
-    IOException failure = new IOException("Server disconnected");
-
-    try {
-        String json;
-
-        while ((json = input.readLine()) != null) {
-
-            Response response = JsonUtil.fromJson(json, Response.class);
-
-            if (response == null) {
-                throw new IOException("Invalid server response");
-            }
-
-            handleResponse(response);
-        }
-
-    } catch (IOException | RuntimeException ex) {
-
-        failure = new IOException("Listener stopped", ex);
-
-    } finally {
+        IOException failure = new IOException("Server disconnected");
 
         try {
-            connection.close();
-        } catch (IOException ex) {
-            failure.addSuppressed(ex);
-        }
+            String json;
 
-        CompletableFuture<Response> waiting = pendingResponse;
+            while ((json = input.readLine()) != null) {
 
-        if (waiting != null) {
-            waiting.completeExceptionally(failure);
+                Response response = JsonUtil.fromJson(json, Response.class);
+
+                if (response == null) {
+                    throw new IOException("Invalid server response");
+                }
+
+                handleResponse(response);
+            }
+
+        } catch (IOException | RuntimeException ex) {
+
+            failure = new IOException("Listener stopped", ex);
+
+        } finally {
+
+            try {
+                connection.close();
+            } catch (IOException ex) {
+                failure.addSuppressed(ex);
+            }
+
+            CompletableFuture<Response> waiting = pendingResponse;
+
+            if (waiting != null) {
+                waiting.completeExceptionally(failure);
+            }
         }
     }
-}
+
     private void handleResponse(Response response) {
 
-    JsonObject data = response.getData();
+        JsonObject data = response.getData();
 
-    if (data != null && data.has("event")) {
+        if (data != null && data.has("event")) {
 
-        // Incoming chat event, we'll handle it later.
-        System.out.println("Incoming event: " + data.get("event"));
+            Consumer<Response> handler = onEvent;
 
-    } else {
+            if (handler != null) {
+                handler.accept(response);
+            } else {
+                System.out.println("Incoming event: " + data.get("event"));
+            }
 
-        CompletableFuture<Response> waiting = pendingResponse;
+        } else {
 
-        if (waiting != null) {
-            waiting.complete(response);
+            CompletableFuture<Response> waiting = pendingResponse;
+
+            if (waiting != null) {
+                waiting.complete(response);
+            }
         }
     }
-}
+
+    public void setOnEvent(Consumer<Response> onEvent) {
+        this.onEvent = onEvent;
+    }
 }
