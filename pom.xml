@@ -30,12 +30,6 @@
             <artifactId>gson</artifactId>
             <version>2.13.2</version>
         </dependency>
-        <dependency>
-            <groupId>org.talend.sdk.component</groupId>
-            <artifactId>component-runtime-beam-junit</artifactId>
-            <version>10.57.0</version>
-            <type>jar</type>
-        </dependency>
     </dependencies>
     <build>
         <plugins>

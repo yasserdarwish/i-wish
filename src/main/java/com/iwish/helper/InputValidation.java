@@ -11,7 +11,7 @@ import javafx.scene.control.TextInputControl;
  *
  * @author Yasser
  */
-public class RegisterValidation {
+public class InputValidation {
     
     public static void setFieldError(TextInputControl field, Label errorLabel, String message) {
         if (message != null && !message.isEmpty()) {
@@ -32,5 +32,11 @@ public class RegisterValidation {
         field.textProperty().addListener((obs, oldVal, newVal) -> {
             setFieldError(field, errorLabel, null);
         });
+    }
+    
+    public static void showError(Label errorLabel, String message) {
+        errorLabel.setText(message);
+        errorLabel.setVisible(true);
+        errorLabel.setManaged(true);
     }
 }

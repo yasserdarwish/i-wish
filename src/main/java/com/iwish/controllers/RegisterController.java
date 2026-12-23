@@ -5,7 +5,7 @@
 package com.iwish.controllers;
 
 import com.iwish.App;
-import com.iwish.helper.RegisterValidation;
+import com.iwish.helper.InputValidation;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -82,10 +82,10 @@ public class RegisterController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        RegisterValidation.setupClearOnType(nameField, nameErrorLabel);
-        RegisterValidation.setupClearOnType(emailField, emailErrorLabel);
-        RegisterValidation.setupClearOnType(passwordField, passwordErrorLabel);
-        RegisterValidation.setupClearOnType(confirmPasswordField, confirmPasswordErrorLabel);
+        InputValidation.setupClearOnType(nameField, nameErrorLabel);
+        InputValidation.setupClearOnType(emailField, emailErrorLabel);
+        InputValidation.setupClearOnType(passwordField, passwordErrorLabel);
+        InputValidation.setupClearOnType(confirmPasswordField, confirmPasswordErrorLabel);
     }
 
     @FXML
@@ -97,22 +97,22 @@ public class RegisterController implements Initializable {
         boolean isValid = true;
 
         if (email.isEmpty() || !email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
-            RegisterValidation.setFieldError(emailField, emailErrorLabel, "Enter a valid email address.");
+            InputValidation.setFieldError(emailField, emailErrorLabel, "Enter a valid email address.");
             isValid = false;
         }
 
         if (username.isEmpty() || username.length() < 3) {
-            RegisterValidation.setFieldError(nameField, nameErrorLabel, "Enter a valid user name.");
+            InputValidation.setFieldError(nameField, nameErrorLabel, "Enter a valid user name.");
             isValid = false;
         }
 
         if (password.isEmpty() || password.length() < 6) {
-            RegisterValidation.setFieldError(passwordField, passwordErrorLabel, "Password must be at least 6 characters");
+            InputValidation.setFieldError(passwordField, passwordErrorLabel, "Password must be at least 6 characters");
             isValid = false;
         }
 
         if (confirmPassword.isEmpty() || !password.equals(confirmPassword)) {
-            RegisterValidation.setFieldError(confirmPasswordField, confirmPasswordErrorLabel, "Confirm password must be identical to password");
+            InputValidation.setFieldError(confirmPasswordField, confirmPasswordErrorLabel, "Confirm password must be identical to password");
             isValid = false;
         }
 
