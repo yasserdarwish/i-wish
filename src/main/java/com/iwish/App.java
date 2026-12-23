@@ -25,8 +25,9 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         
-        networkManager = new NetworkManager();
-        
+       // networkManager = new NetworkManager();
+        //use the singleton
+        networkManager = NetworkManager.getInstance();
         try{
             networkManager.connect("localhost", 5005);
             System.out.println("Connected successfully");
