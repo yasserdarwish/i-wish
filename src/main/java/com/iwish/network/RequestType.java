@@ -44,5 +44,11 @@ public enum RequestType {
 
     // Contributions
     CONTRIBUTE_TO_ITEM,
-    GET_CONTRIBUTIONS
+    GET_CONTRIBUTIONS,
+    
+    // Catalog Items
+    GET_ALL_ITEMS,
+    ADD_ITEM,
+    UPDATE_ITEM,
+    DELETE_ITEM
 }
