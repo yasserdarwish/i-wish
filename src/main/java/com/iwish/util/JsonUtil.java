@@ -6,27 +6,31 @@ package com.iwish.util;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import java.lang.reflect.Type;
 
 /**
  *
  * @author Yasser
  */
 public class JsonUtil {
+
     private static Gson gson = new Gson();
-    
-    public static String toJson(Object object){
+
+    public static String toJson(Object object) {
         return gson.toJson(object);
     }
-    
-    public static <T> T fromJson(String json, Class<T> type){
+
+    public static <T> T fromJson(String json, Class<T> type) {
         return gson.fromJson(json, type);
     }
-    
-    public static <T> T fromJson(JsonElement json, Class<T> type){
+
+    public static <T> T fromJson(JsonElement json, Class<T> type) {
         return gson.fromJson(json, type);
     }
-    
+      public static <T> T fromJson(JsonElement json, Type type) {
+        return gson.fromJson(json, type);
+    }
     public static JsonElement toJsonTree(Object object) {
-    return gson.toJsonTree(object);
-}
+        return gson.toJsonTree(object);
+    }
 }
