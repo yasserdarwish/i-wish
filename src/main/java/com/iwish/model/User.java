@@ -10,10 +10,12 @@ package com.iwish.model;
  */
 public class User {
 
-    private final String userName;
-    private final String email;
-    private final String password;
-    private final String userType;
+    private String userName;
+    private String email;
+    private String password;
+    private String userType;
+    
+    public User(){}
 
     public User(String userName, String email, String password, String userType) {
         this.userName = userName;
@@ -57,6 +59,22 @@ public class User {
 
     public String getType() {
         return userType;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setUserType(String userType) {
+        this.userType = userType;
     }
 
 }
