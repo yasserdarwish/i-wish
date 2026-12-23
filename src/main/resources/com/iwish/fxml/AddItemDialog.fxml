@@ -4,15 +4,15 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane styleClass="overlay" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.fxml.AddItemDialogController">
+<StackPane styleClass="overlay" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.AddItemDialogController">
     <stylesheets>
         <URL value="@AddItemDialog.css" />
     </stylesheets>
@@ -34,20 +34,21 @@
             <HBox styleClass="chip-row">
                 <Label fx:id="filterChip0" styleClass="chip,chip-active" text="All items" />
             </HBox>
-            <!-- "Loading...", "No items yet", errors -->
-            <Label fx:id="statusLabel" managed="false" styleClass="dialog-sub" visible="false" wrapText="true" />
-
             <!-- scrolls when the catalog is long -->
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="360" styleClass="content-scroll">
                 <content>
-                    <GridPane fx:id="itemGrid" hgap="12" vgap="12">
-                        <columnConstraints>
-                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-                        </columnConstraints>
-                    </GridPane>
+                   <VBox fx:id="itemGrid"
+                          spacing="12"
+                          fillWidth="true">
+                        <padding>
+                            <Insets top="5" right="5" bottom="5" left="5" />
+                        </padding>
+                    </VBox>
                 </content>
+
             </ScrollPane>
+
         </VBox>
     </VBox>
+   <Label fx:id="statusLabel" styleClass="dialog-sub" wrapText="true" />
 </StackPane>
