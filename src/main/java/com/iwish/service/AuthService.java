@@ -4,9 +4,7 @@
  */
 package com.iwish.service;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import com.iwish.App;
 import com.iwish.model.Request;
 import com.iwish.model.Response;
 import com.iwish.model.User;
@@ -21,7 +19,7 @@ import java.io.IOException;
  */
 public class AuthService {
     
-    private final NetworkManager networkManager = App.getNetworkManager();
+    private final NetworkManager networkManager = NetworkManager.getInstance();
  
     public Response register(String username, String email, String password) throws IOException{
         
@@ -30,6 +28,17 @@ public class AuthService {
         data = JsonUtil.toJsonTree(user).getAsJsonObject();
         
         Request request = new Request(RequestType.REGISTER, data);
+        
+        return networkManager.sendRequest(request);
+    }
+    
+    public Response signin(String email, String password) throws IOException{
+        
+        User user = new User("", email, password, "user");
+        JsonObject data = new JsonObject();
+        data = JsonUtil.toJsonTree(user).getAsJsonObject();
+        
+        Request request = new Request(RequestType.LOGIN, data);
         
         return networkManager.sendRequest(request);
     }
