@@ -11,121 +11,70 @@
 <?import javafx.scene.layout.VBox?>
 
 <HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.FriendsController" styleClass="page,screen-friends" prefWidth="1280" prefHeight="800">
-  <stylesheets>
-    <URL value="@Friends.css"/>
-  </stylesheets>
-  <fx:include source="Sidebar.fxml" fx:id="sidebar"/>
-  <VBox styleClass="main" HBox.hgrow="ALWAYS">
-    <HBox styleClass="topbar">
-      <Label styleClass="crumb-muted" text="My workspace"/>
-      <Label styleClass="crumb-sep" text="›"/>
-      <Label fx:id="topbarTitle" styleClass="crumb-now" text="Friends"/>
-      <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-      <HBox styleClass="topbar-right">
-        <StackPane fx:id="bellButton" styleClass="topbar-bell">
-          <Region styleClass="icon,icon-bell,icon-on-white"/>
-          <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT"/>
-        </StackPane>
-        <Region styleClass="topbar-divider"/>
-        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM"/>
-      </HBox>
-    </HBox>
-    <ScrollPane fx:id="contentScroll" styleClass="content-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-      <content>
-      <VBox styleClass="content">
-      <HBox styleClass="page-head">
-        <VBox styleClass="page-head-text">
-          <Label fx:id="pageTitle" styleClass="h1" text="Friends"/>
-          <Label fx:id="pageSubtitle" styleClass="subtitle" text="Find a wish, plan a surprise, and make someone's day."/>
-        </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-primary" fx:id="addFriendButton" contentDisplay="LEFT" text="Add friend">
-          <graphic>
-            <Region styleClass="icon,icon-user-plus"/>
-          </graphic>
-        </Button>
-      </HBox>
-      <HBox spacing="12" alignment="CENTER_LEFT">
-        <HBox fx:id="searchBox" styleClass="search-wrap" prefWidth="360">
-          <Region styleClass="icon,icon-search,icon-sm"/>
-          <TextField fx:id="friendSearchField" promptText="Search friends" styleClass="text-field,search-field" HBox.hgrow="ALWAYS"/>
+    <stylesheets>
+        <URL value="@Friends.css"/>
+    </stylesheets>
+    <fx:include source="Sidebar.fxml" fx:id="sidebar"/>
+    <VBox styleClass="main" HBox.hgrow="ALWAYS">
+        <HBox styleClass="topbar">
+            <Label styleClass="crumb-muted" text="My workspace"/>
+            <Label styleClass="crumb-sep" text="›"/>
+            <Label fx:id="topbarTitle" styleClass="crumb-now" text="Friends"/>
+            <Region HBox.hgrow="ALWAYS" minWidth="0"/>
+            <HBox styleClass="topbar-right">
+                <StackPane fx:id="bellButton" styleClass="topbar-bell">
+                    <Region styleClass="icon,icon-bell,icon-on-white"/>
+                    <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT"/>
+                </StackPane>
+                <Region styleClass="topbar-divider"/>
+                <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM"/>
+            </HBox>
         </HBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Label fx:id="friendCount" styleClass="count-pill" text="3 friends"/>
-      </HBox>
-      <VBox fx:id="friendList" styleClass="list-stack">
-      <HBox fx:id="friendSara" styleClass="list-row">
-        <Label styleClass="avatar,avatar-lg,avatar-square,avatar-lav" text="SA"/>
-        <VBox spacing="2">
-          <Label styleClass="list-row-title" text="Sara Ahmed"/>
-          <Label styleClass="list-row-sub" text="sara@example.com"/>
-        </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="viewSara" contentDisplay="LEFT" text="View Wish List">
-          <graphic>
-            <Region styleClass="icon,icon-heart"/>
-          </graphic>
-        </Button>
-        <Button fx:id="chatSara" styleClass="btn,btn-ghost">
-          <graphic>
-            <Region styleClass="icon,icon-chat"/>
-          </graphic>
-        </Button>
-        <Button fx:id="removeSara" styleClass="btn,btn-ghost">
-          <graphic>
-            <Region styleClass="icon,icon-trash"/>
-          </graphic>
-        </Button>
-      </HBox>
-      <HBox fx:id="friendOmar" styleClass="list-row">
-        <Label styleClass="avatar,avatar-lg,avatar-square,avatar-teal" text="OH"/>
-        <VBox spacing="2">
-          <Label styleClass="list-row-title" text="Omar Hassan"/>
-          <Label styleClass="list-row-sub" text="omar@example.com"/>
-        </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="viewOmar" contentDisplay="LEFT" text="View Wish List">
-          <graphic>
-            <Region styleClass="icon,icon-heart"/>
-          </graphic>
-        </Button>
-        <Button fx:id="chatOmar" styleClass="btn,btn-ghost">
-          <graphic>
-            <Region styleClass="icon,icon-chat"/>
-          </graphic>
-        </Button>
-        <Button fx:id="removeOmar" styleClass="btn,btn-ghost">
-          <graphic>
-            <Region styleClass="icon,icon-trash"/>
-          </graphic>
-        </Button>
-      </HBox>
-      <HBox fx:id="friendNour" styleClass="list-row">
-        <Label styleClass="avatar,avatar-lg,avatar-square,avatar-sage" text="NA"/>
-        <VBox spacing="2">
-          <Label styleClass="list-row-title" text="Nour Ali"/>
-          <Label styleClass="list-row-sub" text="nour@example.com"/>
-        </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="viewNour" contentDisplay="LEFT" text="View Wish List">
-          <graphic>
-            <Region styleClass="icon,icon-heart"/>
-          </graphic>
-        </Button>
-        <Button fx:id="chatNour" styleClass="btn,btn-ghost">
-          <graphic>
-            <Region styleClass="icon,icon-chat"/>
-          </graphic>
-        </Button>
-        <Button fx:id="removeNour" styleClass="btn,btn-ghost">
-          <graphic>
-            <Region styleClass="icon,icon-trash"/>
-          </graphic>
-        </Button>
-      </HBox>
-      </VBox>
-      </VBox>
-      </content>
-    </ScrollPane>
-  </VBox>
+        <ScrollPane fx:id="contentScroll" styleClass="content-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+            <content>
+                <VBox styleClass="content">
+                    <HBox styleClass="page-head">
+                        <VBox styleClass="page-head-text">
+                            <Label fx:id="pageTitle" styleClass="h1" text="Friends"/>
+                            <Label fx:id="pageSubtitle" styleClass="subtitle" text="Find a wish, plan a surprise, and make someone's day."/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
+                        <Button styleClass="btn,btn-primary" fx:id="addFriendButton" contentDisplay="LEFT" text="Add friend">
+                            <graphic>
+                                <Region styleClass="icon,icon-user-plus"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                    <VBox spacing="12">
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <HBox fx:id="searchBox"
+                                  styleClass="search-wrap"
+                                  prefWidth="360">
+
+                                <Region styleClass="icon,icon-search,icon-sm"/>
+
+                                <TextField fx:id="friendSearchField"
+                                           promptText="Search friends"
+                                           styleClass="text-field,search-field"
+                                           HBox.hgrow="ALWAYS"/>
+                            </HBox>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Label fx:id="friendCount"
+                                   styleClass="count-pill"
+                                   text="0 friends"/>
+                        </HBox>
+
+                        <!-- Dynamically populated by FriendsController -->
+                        <VBox fx:id="friendList"
+                              styleClass="list-stack"
+                              spacing="12"/>
+
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </VBox>
 </HBox>
