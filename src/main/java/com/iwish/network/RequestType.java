@@ -21,6 +21,7 @@ public enum RequestType {
     REJECT_FRIEND_REQUEST,
     REMOVE_FRIEND,
     GET_FRIENDS,
+    GET_FRIEND_REQUESTS,
 
     // Groups
     CREATE_GROUP,
