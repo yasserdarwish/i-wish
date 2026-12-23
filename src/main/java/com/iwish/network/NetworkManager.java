@@ -27,7 +27,9 @@ public class NetworkManager {
     Socket socket;
     BufferedReader reader;
     PrintWriter writer;
-
+    private static final NetworkManager INSTANCE = new NetworkManager();
+    public static NetworkManager getInstance() { return INSTANCE; }
+    
     public void connect(String host, int port) throws IOException {
         socket = new Socket(host, port);
 
