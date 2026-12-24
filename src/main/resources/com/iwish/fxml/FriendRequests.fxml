@@ -37,34 +37,6 @@
         <Label fx:id="pageSubtitle" styleClass="subtitle" text="People who want to connect with you."/>
       </VBox>
       <VBox fx:id="requestList" styleClass="list-stack">
-      <HBox fx:id="requestKhaled" styleClass="list-row">
-        <Label styleClass="avatar,avatar-lg,avatar-square,avatar-amber" text="KS"/>
-        <VBox spacing="2">
-          <Label styleClass="list-row-title" text="Khaled Samir"/>
-          <Label styleClass="list-row-sub" text="khaled@example.com"/>
-        </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-primary,btn-sm" fx:id="acceptKhaled" contentDisplay="LEFT" text="Accept">
-          <graphic>
-            <Region styleClass="icon,icon-check"/>
-          </graphic>
-        </Button>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="declineKhaled" text="Decline"/>
-      </HBox>
-      <HBox fx:id="requestMariam" styleClass="list-row">
-        <Label styleClass="avatar,avatar-lg,avatar-square,avatar-pink" text="MA"/>
-        <VBox spacing="2">
-          <Label styleClass="list-row-title" text="Mariam Adel"/>
-          <Label styleClass="list-row-sub" text="mariam@example.com"/>
-        </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-primary,btn-sm" fx:id="acceptMariam" contentDisplay="LEFT" text="Accept">
-          <graphic>
-            <Region styleClass="icon,icon-check"/>
-          </graphic>
-        </Button>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="declineMariam" text="Decline"/>
-      </HBox>
       </VBox>
       </VBox>
       </content>

@@ -108,7 +108,7 @@ public class FriendshipService {
 
         return NetworkManager.getInstance().sendRequest(request);
     }
-    public static Response getRequests(String username)
+    public static List<User> getRequests(String username)
             throws IOException {
 
         JsonObject data = new JsonObject();
