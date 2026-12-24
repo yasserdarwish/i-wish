@@ -3,103 +3,67 @@
 <?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/21"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.iwish.controllers.AddFriendDialogController"
-           styleClass="overlay">
+<StackPane styleClass="overlay" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.AddFriendDialogController">
 
     <stylesheets>
-        <URL value="@AddFriendDialog.css"/>
+        <URL value="@AddFriendDialog.css" />
     </stylesheets>
 
-    <Region styleClass="scrim"
-            maxWidth="Infinity"
-            maxHeight="Infinity"/>
+    <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
 
-    <VBox fx:id="dialogCard"
-          styleClass="dialog-card"
-          prefWidth="520"
-          prefHeight="620"
-          maxWidth="-Infinity"
-          maxHeight="-Infinity"
-          spacing="15">
+    <VBox fx:id="dialogCard" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="620" prefWidth="520" spacing="15" styleClass="dialog-card">
 
         <!-- Header -->
         <HBox styleClass="dialog-head">
             <VBox spacing="4" HBox.hgrow="ALWAYS">
-                <Label text="Find Friends"
-                       styleClass="dialog-title"/>
+                <Label styleClass="dialog-title" text="Find Friends" />
 
-                <Label text="Discover people and connect with them."
-                       styleClass="dialog-sub"/>
+                <Label styleClass="dialog-sub" text="Discover people and connect with them." />
             </VBox>
 
-            <Button fx:id="closeButton"
-                    styleClass="dialog-close"
-                    onAction="#onClose">
+            <Button fx:id="closeButton" onAction="#onClose" styleClass="dialog-close">
                 <graphic>
-                    <Region styleClass="icon,icon-close"/>
+                    <Region styleClass="icon,icon-close" />
                 </graphic>
             </Button>
         </HBox>
 
         <!-- Search -->
-        <VBox styleClass="search-container" spacing="6">
+        <VBox spacing="6" styleClass="search-container">
 
-            <Label text="Search people"
-                   styleClass="field-label"/>
-
-            <TextField fx:id="searchField"
-                       promptText="Search by username or email..."
-                       styleClass="text-field"/>
+            <TextField fx:id="searchField" promptText="Search by username or email..." styleClass="text-field" />
         </VBox>
 
         <!-- Results title -->
         <HBox alignment="CENTER_LEFT">
-            <Label text="People you may know"
-                   styleClass="section-title"/>
+            <Label styleClass="section-title" text="People you may know" />
 
-            <Region HBox.hgrow="ALWAYS"/>
+            <Region HBox.hgrow="ALWAYS" />
 
-            <Label fx:id="userCountLabel"
-                   text="0 users"
-                   styleClass="dialog-sub"/>
+            <Label fx:id="userCountLabel" styleClass="dialog-sub" text="0 users" />
         </HBox>
 
         <!-- Users list -->
-        <ScrollPane fitToWidth="true"
-                    VBox.vgrow="ALWAYS"
-                    styleClass="users-scroll"
-                    hbarPolicy="NEVER">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
 
-            <VBox fx:id="usersContainer"
-                  styleClass="users-container"
-                  spacing="10"/>
+            <VBox fx:id="usersContainer" spacing="10" styleClass="users-container" />
 
         </ScrollPane>
 
         <!-- Empty state -->
-        <Label fx:id="emptyLabel"
-               text="No users found."
-               styleClass="empty-label"
-               visible="false"
-               managed="false"/>
+        <Label fx:id="emptyLabel" managed="false" styleClass="empty-label" text="No users found." visible="false" />
 
         <!-- Footer -->
-        <HBox styleClass="dialog-foot"
-              alignment="CENTER_RIGHT">
+        <HBox alignment="CENTER_RIGHT" styleClass="dialog-foot">
 
-            <Button fx:id="cancelButton"
-                    text="Close"
-                    styleClass="btn,btn-secondary"
-                    onAction="#onClose"/>
+            <Button fx:id="cancelButton" onAction="#onClose" styleClass="btn,btn-secondary" text="Close" />
 
         </HBox>
 

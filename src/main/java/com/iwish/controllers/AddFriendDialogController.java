@@ -1,4 +1,3 @@
-
 package com.iwish.controllers;
 
 import com.google.gson.JsonArray;
@@ -64,9 +63,6 @@ public class AddFriendDialogController implements Initializable {
     private String currentUsername;
 
     private final List<JsonObject> allUsers = new ArrayList<>();
-
-    private final Set<String> friends = new HashSet<>();
-
     private final Set<String> sentRequests = new HashSet<>();
 
     @Override
@@ -82,11 +78,11 @@ public class AddFriendDialogController implements Initializable {
 
         this.currentUsername = currentUsername;
 
-        loadUsers();
+        loadUsers(currentUsername);
     }
 
     // Load all users and existing friends
-    private void loadUsers() {
+    private void loadUsers(String currentUsername) {
 
         usersContainer.getChildren().clear();
 
@@ -95,25 +91,25 @@ public class AddFriendDialogController implements Initializable {
 
         userCountLabel.setText("Loading...");
 
-        Task<Void> task = new Task<>() {
+        Task<JsonArray> task = new Task<>() {
 
             @Override
-            protected Void call() throws Exception {
+            protected JsonArray call() throws Exception {
 
                 // Get all users
                 JsonObject data = new JsonObject();
 
                 // An empty search term should return all users.
-                // Make sure this matches the key used in RequestRouter.
-                data.addProperty("users", "");
+                data.addProperty("username", currentUsername);
+                data.addProperty("searchterm", "");
 
                 Request request = new Request(
                         RequestType.SEARCH_USER,
                         data
                 );
 
-                Response userResponse =
-                        NetworkManager.getInstance().sendRequest(request);
+                Response userResponse
+                        = NetworkManager.getInstance().sendRequest(request);
 
                 if (userResponse == null || !userResponse.isSuccess()) {
                     throw new Exception(
@@ -123,54 +119,32 @@ public class AddFriendDialogController implements Initializable {
                     );
                 }
 
-                JsonArray userArray =
-                        userResponse.getData().getAsJsonArray("users");
-
-                if (userArray != null) {
-                    for (JsonElement element : userArray) {
-                        if (element.isJsonObject()) {
-                            allUsers.add(element.getAsJsonObject());
-                        }
-                    }
-                }
-
-                // Get existing friends
-                Response friendResponse =
-                        FriendshipService.getFriends(currentUsername);
-
-                if (friendResponse != null && friendResponse.isSuccess()) {
-
-                    JsonArray friendArray =
-                            friendResponse.getData().getAsJsonArray("friends");
-
-                    if (friendArray != null) {
-                        for (JsonElement element : friendArray) {
-
-                            JsonObject friend = element.getAsJsonObject();
-
-                            String username = getString(
-                                    friend, "userName"
-                            );
-
-                            if (username != null) {
-                                friends.add(username.toLowerCase(Locale.ROOT));
-                            }
-                        }
-                    }
-                }
-
-                return null;
+                return userResponse.getData().getAsJsonArray("notFriends");
             }
         };
 
-        task.setOnSucceeded(event -> filterUsers());
+        task.setOnSucceeded(event -> {
+
+            allUsers.clear();
+
+            JsonArray result = task.getValue();
+
+            if (result != null) {
+                for (JsonElement element : result) {
+                    if (element.isJsonObject()) {
+                        allUsers.add(element.getAsJsonObject());
+                    }
+                }
+            }
+
+            filterUsers();
+        });
 
         task.setOnFailed(event -> {
 
             task.getException().printStackTrace();
 
-            userCountLabel.setText("Unable to load users");
-
+            userCountLabel.setText("Failed to load users.");
             showEmptyMessage("Could not load users. Please try again.");
         });
 
@@ -182,66 +156,52 @@ public class AddFriendDialogController implements Initializable {
     // Search locally by username or email
     private void filterUsers() {
 
-    String search = searchField.getText() == null
-            ? ""
-            : searchField.getText().trim().toLowerCase(Locale.ROOT);
+        String search = searchField.getText() == null
+                ? ""
+                : searchField.getText().trim().toLowerCase(Locale.ROOT);
 
-    usersContainer.getChildren().clear();
+        usersContainer.getChildren().clear();
 
-    int count = 0;
+        int count = 0;
 
-    for (JsonObject user : allUsers) {
+        for (JsonObject user : allUsers) {
 
-        String username = getString(user, "userName");
-        String email = getString(user, "email");
+            String username = getString(user, "userName");
+            String email = getString(user, "email");
 
-        if (username == null) {
-            continue;
+            if (username == null) {
+                continue;
+            }
+
+            // Search username or email
+            boolean matches
+                    = username.toLowerCase(Locale.ROOT).contains(search)
+                    || (email != null
+                    && email.toLowerCase(Locale.ROOT).contains(search));
+
+            if (!matches) {
+                continue;
+            }
+
+            usersContainer.getChildren().add(createUserCard(user));
+            count++;
         }
 
-        String key = username.toLowerCase(Locale.ROOT);
-
-        // Exclude current user
-        if (username.equalsIgnoreCase(currentUsername)) {
-            continue;
-        }
-
-        // Exclude existing friends
-        if (friends.contains(key)) {
-            continue;
-        }
-
-        // Search by username or email
-        boolean matches =
-                username.toLowerCase(Locale.ROOT).contains(search)
-                || (email != null &&
-                email.toLowerCase(Locale.ROOT).contains(search));
-
-        if (!matches) {
-            continue;
-        }
-
-        usersContainer.getChildren().add(createUserCard(user));
-
-        count++;
-    }
-
-    userCountLabel.setText(count + (count == 1 ? " user" : " users"));
-
-    if (count == 0) {
-
-        showEmptyMessage(
-                search.isEmpty()
-                        ? "No new people to add."
-                        : "No matching users found."
+        userCountLabel.setText(
+                count + (count == 1 ? " user" : " users")
         );
 
-    } else {
-
-        emptyLabel.setVisible(false);
-        emptyLabel.setManaged(false);
+        if (count == 0) {
+            showEmptyMessage(
+                    search.isEmpty()
+                    ? "No new people to add."
+                    : "No matching users found."
+            );
+        } else {
+            emptyLabel.setVisible(false);
+            emptyLabel.setManaged(false);
+        }
     }
-}
 
     // Create one user card
     private HBox createUserCard(JsonObject user) {
@@ -249,68 +209,51 @@ public class AddFriendDialogController implements Initializable {
         String username = getString(user, "userName");
         String email = getString(user, "email");
 
-        HBox card = new HBox(12);
-        card.getStyleClass().add("user-card");
-        card.setAlignment(Pos.CENTER_LEFT);
-
-        // Avatar
-        Label avatar = new Label(
-                username.substring(0, 1).toUpperCase(Locale.ROOT)
-        );
-
-        avatar.getStyleClass().add("user-avatar");
-
-        // User information
-        VBox information = new VBox(4);
-        information.getStyleClass().add("user-info");
-
+        // Name
         Label nameLabel = new Label(username);
-        nameLabel.getStyleClass().add("user-name");
+        nameLabel.getStyleClass().add("list-row-title");
 
-        Label emailLabel = new Label(
-                email == null ? "" : email
+        // Email
+        Label emailLabel = new Label(email == null ? "" : email);
+        emailLabel.getStyleClass().add("list-row-sub");
+
+        VBox info = new VBox(2);
+        info.getChildren().addAll(nameLabel, emailLabel);
+
+        // Avatar (safe even if the username is 1 character)
+        Label avatar = new Label(
+                username.substring(0, Math.min(2, username.length()))
+                        .toUpperCase(Locale.ROOT)
+        );
+        avatar.getStyleClass().addAll(
+                "avatar", "avatar-lg", "avatar-square", "avatar-lav"
         );
 
-        emailLabel.getStyleClass().add("user-email");
-
-        information.getChildren().addAll(nameLabel, emailLabel);
-
-        HBox.setHgrow(information, Priority.ALWAYS);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
 
         // Action button
         Button actionButton = new Button();
+        actionButton.getStyleClass().addAll("btn", "btn-sm");
 
-        String key = username.toLowerCase(Locale.ROOT);
-
-        if (sentRequests.contains(key)) {
-
-            actionButton.setText("Friends");
-            actionButton.setDisable(true);
-            actionButton.getStyleClass().add("btn-secondary");
-
-        } else if (sentRequests.contains(key)) {
-
+        if (sentRequests.contains(username.toLowerCase(Locale.ROOT))) {
             actionButton.setText("Request Sent");
             actionButton.setDisable(true);
             actionButton.getStyleClass().add("btn-secondary");
-
         } else {
-
             actionButton.setText("Send Request");
             actionButton.getStyleClass().add("btn-primary");
-
-            actionButton.setOnAction(e ->
-                    sendFriendRequest(username, actionButton)
-            );
+            actionButton.setOnAction(e
+                    -> sendFriendRequest(username, actionButton));
         }
 
-        card.getChildren().addAll(
-                avatar,
-                information,
-                actionButton
-        );
+        // Row
+        HBox row = new HBox(15);
+        row.getStyleClass().add("list-row");
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getChildren().addAll(avatar, info, spacer, actionButton);
 
-        return card;
+        return row;
     }
 
     // Send friend request
@@ -334,30 +277,32 @@ public class AddFriendDialogController implements Initializable {
         };
 
         task.setOnSucceeded(event -> {
+            sentRequests.add(
+                    friendUsername.toLowerCase(Locale.ROOT)
+            );
+            System.out.println("Send request result: " + task.getValue());
+            actionButton.setText("Request Sent");
+            actionButton.setDisable(true);
+            actionButton.getStyleClass().remove("btn-primary");
+            actionButton.getStyleClass().add("btn-secondary");
 
-            if (Boolean.TRUE.equals(task.getValue())) {
-
-                sentRequests.add(
-                        friendUsername.toLowerCase(Locale.ROOT)
-                );
-
-                actionButton.setText("Request Sent");
-                actionButton.getStyleClass().remove("btn-primary");
-                actionButton.getStyleClass().add("btn-secondary");
-
-            } else {
-
-                actionButton.setText("Send Request");
-                actionButton.setDisable(false);
-            }
         });
 
         task.setOnFailed(event -> {
 
-            task.getException().printStackTrace();
+            String message = task.getException().getMessage();
 
-            actionButton.setText("Send Request");
-            actionButton.setDisable(false);
+            if (message != null && message.contains("already exists")) {
+                sentRequests.add(friendUsername.toLowerCase(Locale.ROOT));
+                actionButton.setText("Request Sent");
+                actionButton.setDisable(true);
+                actionButton.getStyleClass().remove("btn-primary");
+                actionButton.getStyleClass().add("btn-secondary");
+            } else {
+                task.getException().printStackTrace();
+                actionButton.setText("Send Request");
+                actionButton.setDisable(false);
+            }
         });
 
         Thread thread = new Thread(task);

@@ -28,7 +28,7 @@ public class SidebarController {
 
     @FXML
     private void openWishlist() throws IOException {
-        navigateTo("/com/iwish/fxml/Wishlist.fxml");
+        navigateTo("/com/iwish/fxml/MyWishlist.fxml");
     }
 
     @FXML

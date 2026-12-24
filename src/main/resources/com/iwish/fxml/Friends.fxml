@@ -40,7 +40,7 @@
                             <Label fx:id="pageSubtitle" styleClass="subtitle" text="Find a wish, plan a surprise, and make someone's day." />
                         </VBox>
                         <Region minWidth="0" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="addFriendButton" contentDisplay="LEFT" styleClass="btn,btn-primary" text="Add friend">
+                        <Button fx:id="addFriendButton" contentDisplay="LEFT" onAction="#onAddFriend" styleClass="btn,btn-primary" text="Add friend">
                             <graphic>
                                 <Region styleClass="icon,icon-user-plus" />
                             </graphic>

@@ -9,7 +9,8 @@ import java.io.IOException;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-
+import javafx.scene.effect.GaussianBlur;
+import javafx.scene.Node;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.concurrent.Task;
@@ -230,52 +231,63 @@ public class FriendsController implements Initializable {
         }
     }
 
-    private void addFriend() {
+   private void addFriend() {
 
-        try {
+    try {
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/com/iwish/fxml/AddFriendDialog.fxml"
-                    )
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource(
+                        "/com/iwish/fxml/AddFriendDialog.fxml"
+                )
+        );
+
+        Parent root = loader.load();
+
+        AddFriendDialogController dialog = loader.getController();
+
+        dialog.setUserName(currentUsername);
+
+        Stage stage = new Stage(StageStyle.TRANSPARENT);
+
+        stage.initModality(Modality.APPLICATION_MODAL);
+
+        Window owner = friendList.getScene().getWindow();
+        
+        stage.initOwner(owner);
+
+        // Blur background
+        Node background = owner.getScene().getRoot();
+
+        GaussianBlur blur = new GaussianBlur(8);
+        background.setEffect(blur);
+
+        stage.setOnShown(e -> {
+
+            stage.setX(
+                    owner.getX() + (owner.getWidth() - stage.getWidth()) / 2
             );
 
-            Parent root = loader.load();
+            stage.setY(
+                    owner.getY() + (owner.getHeight() - stage.getHeight()) / 2
+            );
+        });
 
-            AddFriendDialogController dialog = loader.getController();
+        Scene scene = new Scene(root);
+        scene.setFill(Color.TRANSPARENT);
 
-            dialog.setUserName(currentUsername);
+        stage.setScene(scene);
 
-            Stage stage = new Stage(StageStyle.TRANSPARENT);
+        // Remove blur when dialog closes
+        stage.setOnHidden(e -> {
+            background.setEffect(null);
+        });
 
-            stage.initModality(Modality.APPLICATION_MODAL);
+        stage.showAndWait();
 
-            Window owner = friendList.getScene().getWindow();
-
-            stage.initOwner(owner);
-
-            stage.setOnShown(e -> {
-                stage.setX(
-                        owner.getX() + (owner.getWidth() - stage.getWidth()) / 2
-                );
-
-                stage.setY(
-                        owner.getY() + (owner.getHeight() - stage.getHeight()) / 2
-                );
-            });
-
-            Scene scene = new Scene(root);
-            scene.setFill(Color.TRANSPARENT);
-
-            stage.setScene(scene);
-
-            stage.showAndWait();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    } catch (IOException e) {
+        e.printStackTrace();
     }
-
+}
     // Search friends
     private void searchFriends(String keyword) {
 
