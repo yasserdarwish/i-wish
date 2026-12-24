@@ -8,9 +8,34 @@ import com.iwish.network.RequestType;
 import java.io.IOException;
 import com.iwish.models.ChatMessage;
 import java.util.function.Consumer;
+import com.iwish.model.User;
+import com.iwish.util.JsonUtil;
+import com.google.gson.reflect.TypeToken;
+import java.util.List;
 
 public class ChatService {
-   
+
+    public static List<User> getChatFriends(String username)
+            throws IOException {
+
+        JsonObject data = new JsonObject();
+        data.addProperty("username", username);
+
+        Request request = new Request(RequestType.GET_FRIENDS, data);
+
+        Response response = NetworkManager.getInstance()
+                .sendRequest(request);
+
+        if (!response.isSuccess()) {
+            throw new IOException(response.getMessage());
+        }
+
+        return JsonUtil.fromJson(
+                response.getData().get("friends"),
+                new TypeToken<List<User>>() {
+                }.getType()
+        );
+    }
     private static volatile Consumer<ChatMessage> onMessage;
 
     public static void setOnMessage(Consumer<ChatMessage> callback) {

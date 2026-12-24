@@ -34,7 +34,8 @@
     <Label styleClass="nav-label" HBox.hgrow="ALWAYS" text="Requests"/>
     <Label styleClass="nav-badge" text="2"/>
   </HBox>
-  <HBox styleClass="nav-item,nav-chats">
+  <HBox styleClass="nav-item,nav-chats"
+      onMouseClicked="#openChats">
     <Region styleClass="nav-accent"/>
     <Region styleClass="icon,icon-chat"/>
     <Label styleClass="nav-label" HBox.hgrow="ALWAYS" text="Chats"/>
