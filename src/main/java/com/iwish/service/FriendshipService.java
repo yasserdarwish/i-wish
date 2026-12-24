@@ -92,10 +92,36 @@ public class FriendshipService {
                 RequestType.GET_FRIENDS,
                 data
         );
+
+        return NetworkManager.getInstance().sendRequest(request);
+    }
+  public static Response getNotFriends(String username, String searchTerm)
+            throws IOException {
+
+        JsonObject data = new JsonObject();
+        data.addProperty("username", username);
+        data.addProperty("searchterm", searchTerm);
+        Request request = new Request(
+                RequestType.SEARCH_USER,
+                data
+        );
+
+        return NetworkManager.getInstance().sendRequest(request);
+    }
+    public static List<User> getRequests(String username)
+            throws IOException {
+
+        JsonObject data = new JsonObject();
+        data.addProperty("username", username);
+
+        Request request = new Request(
+                RequestType.GET_FRIEND_REQUESTS,
+                data
+        );
         Response response = NetworkManager.getInstance().sendRequest(request);
         Type userListType = new TypeToken<List<User>>() {
         }.getType();
 
-        return JsonUtil.fromJson(response.getData().getAsJsonObject().get("friends"), userListType);
+        return JsonUtil.fromJson(response.getData().getAsJsonObject().get("requests"), userListType);
     }
 }
