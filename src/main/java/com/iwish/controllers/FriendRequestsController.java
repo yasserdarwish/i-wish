@@ -47,7 +47,7 @@ public class FriendRequestsController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
-        setCurrentUsername("malak_test");
+        setCurrentUsername("ahmed_test");
         loadRequests();
 
     }

@@ -185,51 +185,41 @@ public class FriendsController implements Initializable {
 
     private void deleteFriend(String friendUsername) {
 
-        try {
+    try {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/com/iwish/fxml/DeleteUserDialog.fxml"));
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/com/iwish/fxml/DeleteUserDialog.fxml"
-                    )
-            );
+        Parent root = loader.load();
 
-            Parent root = loader.load();
+        DeleteUserDialogController dialog = loader.getController();
+        dialog.setFriend(currentUsername, friendUsername, this::loadFriends);
 
-            DeleteUserDialogController dialog = loader.getController();
+        Window owner = friendList.getScene().getWindow();
 
-            dialog.setFriend(currentUsername, friendUsername, () -> {
-                loadFriends();
-            });
+        Stage stage = new Stage(StageStyle.TRANSPARENT);
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initOwner(owner);
 
-            Stage stage = new Stage(StageStyle.TRANSPARENT);
+        Scene scene = new Scene(root);
+        scene.setFill(Color.TRANSPARENT);
+        stage.setScene(scene);
 
-            stage.initModality(Modality.APPLICATION_MODAL);
+        // Cover the app window once the dialog is shown
+        stage.setOnShown(e -> {
+            Scene ownerScene = owner.getScene();
 
-            Window owner = friendList.getScene().getWindow();
+            stage.setX(owner.getX() + ownerScene.getX());
+            stage.setY(owner.getY() + ownerScene.getY());
+            stage.setWidth(ownerScene.getWidth());
+            stage.setHeight(ownerScene.getHeight());
+        });
 
-            stage.initOwner(owner);
+        stage.showAndWait();
 
-            stage.setOnShown(e -> {
-                stage.setX(
-                        owner.getX() + (owner.getWidth() - stage.getWidth()) / 2
-                );
-
-                stage.setY(
-                        owner.getY() + (owner.getHeight() - stage.getHeight()) / 2
-                );
-            });
-
-            Scene scene = new Scene(root);
-            scene.setFill(Color.TRANSPARENT);
-
-            stage.setScene(scene);
-
-            stage.showAndWait();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    } catch (IOException e) {
+        e.printStackTrace();
     }
+}
 
    private void addFriend() {
 
@@ -247,39 +237,24 @@ public class FriendsController implements Initializable {
 
         dialog.setUserName(currentUsername);
 
-        Stage stage = new Stage(StageStyle.TRANSPARENT);
-
-        stage.initModality(Modality.APPLICATION_MODAL);
-
         Window owner = friendList.getScene().getWindow();
         
+         Stage stage = new Stage(StageStyle.TRANSPARENT);
+        stage.initModality(Modality.APPLICATION_MODAL);
         stage.initOwner(owner);
-
-        // Blur background
-        Node background = owner.getScene().getRoot();
-
-        GaussianBlur blur = new GaussianBlur(8);
-        background.setEffect(blur);
-
-        stage.setOnShown(e -> {
-
-            stage.setX(
-                    owner.getX() + (owner.getWidth() - stage.getWidth()) / 2
-            );
-
-            stage.setY(
-                    owner.getY() + (owner.getHeight() - stage.getHeight()) / 2
-            );
-        });
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
-
         stage.setScene(scene);
 
-        // Remove blur when dialog closes
-        stage.setOnHidden(e -> {
-            background.setEffect(null);
+        // Cover the app window once the dialog is shown
+        stage.setOnShown(e -> {
+            Scene ownerScene = owner.getScene();
+
+            stage.setX(owner.getX() + ownerScene.getX());
+            stage.setY(owner.getY() + ownerScene.getY());
+            stage.setWidth(ownerScene.getWidth());
+            stage.setHeight(ownerScene.getHeight());
         });
 
         stage.showAndWait();
