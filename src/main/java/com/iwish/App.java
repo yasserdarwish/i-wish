@@ -15,22 +15,13 @@ import com.iwish.service.ChatService;
 public class App extends Application {
 
     private static Scene scene;
-    
-    private static NetworkManager networkManager;
-
-    public static NetworkManager getNetworkManager() {
-        return networkManager;
-    }
 
     @Override
     public void start(Stage stage) throws IOException {
         
-       // networkManager = new NetworkManager();
-        //use the singleton
-        networkManager = NetworkManager.getInstance();
-        networkManager.setOnEvent(ChatService::handleEvent);
+NetworkManager.getInstance().setOnEvent(ChatService::handleEvent);
         try{
-            networkManager.connect("localhost", 5005);
+            NetworkManager.getInstance().connect("localhost", 5005);
             System.out.println("Connected successfully");
         } catch (IOException e){
             System.out.println("Could not connect to server");
@@ -43,9 +34,9 @@ public class App extends Application {
     
     @Override
     public void stop(){
-        if (networkManager != null){
+        if (NetworkManager.getInstance() != null){
             try {
-                networkManager.disconnect();
+                NetworkManager.getInstance().disconnect();
             } catch (IOException ex) {
                 System.getLogger(App.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
