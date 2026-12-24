@@ -13,6 +13,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.concurrent.Task;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -58,6 +59,11 @@ public class FriendsController implements Initializable {
                 (obs, oldValue, newValue) -> searchFriends(newValue)
         );
         setCurrentUsername("malak_test");
+    }
+
+    @FXML
+    private void onAddFriend(ActionEvent event) {
+        addFriend();
     }
 
     // Receive logged-in username
@@ -193,6 +199,52 @@ public class FriendsController implements Initializable {
             dialog.setFriend(currentUsername, friendUsername, () -> {
                 loadFriends();
             });
+
+            Stage stage = new Stage(StageStyle.TRANSPARENT);
+
+            stage.initModality(Modality.APPLICATION_MODAL);
+
+            Window owner = friendList.getScene().getWindow();
+
+            stage.initOwner(owner);
+
+            stage.setOnShown(e -> {
+                stage.setX(
+                        owner.getX() + (owner.getWidth() - stage.getWidth()) / 2
+                );
+
+                stage.setY(
+                        owner.getY() + (owner.getHeight() - stage.getHeight()) / 2
+                );
+            });
+
+            Scene scene = new Scene(root);
+            scene.setFill(Color.TRANSPARENT);
+
+            stage.setScene(scene);
+
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void addFriend() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/iwish/fxml/AddFriendDialog.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            AddFriendDialogController dialog = loader.getController();
+
+            dialog.setUserName(currentUsername);
 
             Stage stage = new Stage(StageStyle.TRANSPARENT);
 
