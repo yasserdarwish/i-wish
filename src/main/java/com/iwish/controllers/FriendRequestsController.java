@@ -11,6 +11,7 @@ import com.iwish.model.Response;
 import com.iwish.model.User;
 import com.iwish.network.NetworkManager;
 import com.iwish.service.FriendshipService;
+import com.iwish.util.Session;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -47,7 +48,7 @@ public class FriendRequestsController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
-        setCurrentUsername("ahmed_test");
+        setCurrentUsername(Session.getUsername());
         loadRequests();
 
     }
@@ -63,7 +64,6 @@ public class FriendRequestsController implements Initializable {
         Task<List<User>> task = new Task<>() {
             @Override
             protected List<User> call() throws Exception {
-                NetworkManager.getInstance().connect("127.0.0.1", 5005);
                 List<User> requests = FriendshipService.getRequests(currentUsername);
                 return requests;
             }

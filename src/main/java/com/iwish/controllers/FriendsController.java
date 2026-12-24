@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.iwish.model.Response;
 import com.iwish.network.NetworkManager;
 import com.iwish.service.FriendshipService;
+import com.iwish.util.Session;
 import java.io.IOException;
 
 import java.net.URL;
@@ -59,7 +60,7 @@ public class FriendsController implements Initializable {
         friendSearchField.textProperty().addListener(
                 (obs, oldValue, newValue) -> searchFriends(newValue)
         );
-        setCurrentUsername("malak_test");
+        setCurrentUsername(Session.getUsername());
     }
 
     @FXML
