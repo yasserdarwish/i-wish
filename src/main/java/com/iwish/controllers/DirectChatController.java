@@ -18,10 +18,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import java.io.IOException;
-import com.iwish.network.ChatClient;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
-
+import com.iwish.service.ChatService;
+import com.iwish.model.Response;
 /**
  * FXML Controller class
  *
@@ -29,11 +29,11 @@ import javafx.geometry.Pos;
  */
 public class DirectChatController implements Initializable {
 
-    private ChatClient chatClient;
+
    
     private String selectedReceiver;//who i am sending to 
    
-private String username = "Sama"; // Temporary testing
+private String username = System.getProperty("test.username", "sama"); // Temporary testing
 private String groupId = "gift101"; // Temporary testing
     @FXML
     private Label topbarTitle;
@@ -132,49 +132,47 @@ private String groupId = "gift101"; // Temporary testing
         });
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-        /* chatClient = new ChatClient(username);
-          chatClient.start();
-          //Whenever the user presses this button, execute my send function.
-          convOmar.setOnMouseClicked(event ->
-        selectFriend("omar", "Omar Hassan"));
+  @Override
+public void initialize(URL url, ResourceBundle rb) {
 
-convNour.setOnMouseClicked(event ->
-        selectFriend("nour", "Nour Ali"));*/
-        // Remove the example message from FXML
-        messageStream.getChildren().clear();
+    messageStream.getChildren().clear();
 
-        chatClient = new ChatClient(username,
-                incoming -> displayMessage(incoming));
+    ChatService.setOnMessage(this::displayMessage);
 
-        chatClient.start();
+    convOmar.setOnMouseClicked(event
+            -> selectFriend("omar", "Omar Hassan"));
 
-        convOmar.setOnMouseClicked(event
-                -> selectFriend("omar", "Omar Hassan"));
+    convNour.setOnMouseClicked(event
+            -> selectFriend("nour", "Nour Ali"));
+}
 
-        convNour.setOnMouseClicked(event
-                -> selectFriend("nour", "Nour Ali"));
+ @FXML
+private void send(ActionEvent event) {
+
+    String message = messageField.getText();
+
+    if (selectedReceiver == null || message.isBlank()) {
+        return;
     }
 
-    @FXML
-    private void send(ActionEvent event) {
+    try {
 
-        String message = messageField.getText();
+        Response response = ChatService.sendMessage(
+                "DIRECT", selectedReceiver, message
+        );
 
-        if (selectedReceiver == null || message.isBlank()) {
-            return;
-        }
+        if (response.isSuccess()) {
 
-        try {
-            chatClient.sendMessage("DIRECT", selectedReceiver, message);
             addMessageBubble(username, message);
             messageField.clear();
 
-        } catch (IOException ex) {
-            System.out.println(ex.getMessage());
+        } else {
+            System.out.println(response.getMessage());
         }
+
+    } catch (IOException ex) {
+        System.out.println(ex.getMessage());
     }
+}
 
 }

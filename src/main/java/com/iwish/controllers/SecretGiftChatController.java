@@ -5,7 +5,6 @@
 package com.iwish.controllers;
 
 import com.iwish.models.ChatMessage;
-import com.iwish.network.ChatClient;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -23,7 +22,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-
+import com.iwish.service.ChatService;
+import com.iwish.model.Response;
 /**
  * FXML Controller class
  *
@@ -31,7 +31,7 @@ import javafx.scene.layout.VBox;
  */
 public class SecretGiftChatController implements Initializable {
 
-    private ChatClient chatClient;
+    
     private String username = System.getProperty("test.username", "omar");
     //private String username = "omar"; // Temporary testing
     private String groupId = "gift101"; // Temporary testing
@@ -80,18 +80,15 @@ public class SecretGiftChatController implements Initializable {
     /**
      * Initializes the controller class.
      */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
+  @Override
+public void initialize(URL url, ResourceBundle rb) {
 
-        messageStream.getChildren().clear();
+    messageStream.getChildren().clear();
 
-        chatClient = new ChatClient(username,
-                incoming -> displayMessage(incoming));
+    ChatService.setOnMessage(this::displayMessage);
 
-        chatClient.start();
-
-        sendButton.setOnAction(event -> send(event));
-    }
+    sendButton.setOnAction(event -> send(event));
+}
 
     private void addMessageBubble(String sender, String text) {
 
@@ -132,22 +129,32 @@ public class SecretGiftChatController implements Initializable {
         });
     }
 
-    @FXML
-    private void send(ActionEvent event) {
-        String message = messageField.getText();
-//
-        if (message.isBlank()) {
-            return;
-        }
-//
-        try {
-            chatClient.sendMessage("GROUP", groupId, message);
+@FXML
+private void send(ActionEvent event) {
+
+    String message = messageField.getText();
+
+    if (message.isBlank()) {
+        return;
+    }
+
+    try {
+
+        Response response = ChatService.sendMessage(
+                "GROUP", groupId, message
+        );
+
+        if (response.isSuccess()) {
+
             addMessageBubble(username, message);
             messageField.clear();
 
-        } catch (IOException ex) {
-            System.out.println(ex.getMessage());
+        } else {
+            System.out.println(response.getMessage());
         }
-    }
 
+    } catch (IOException ex) {
+        System.out.println(ex.getMessage());
+    }
+}
 }

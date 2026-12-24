@@ -7,15 +7,15 @@ import com.iwish.network.NetworkManager;
 import com.iwish.network.RequestType;
 import java.io.IOException;
 import com.iwish.models.ChatMessage;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.function.Consumer;
 
 public class ChatService {
-    //Temporary collection for received messages, including messages whose conversations aren't currently open.
+   
+    private static volatile Consumer<ChatMessage> onMessage;
 
-    private static final List<ChatMessage> messages
-            = Collections.synchronizedList(new ArrayList<>());
+    public static void setOnMessage(Consumer<ChatMessage> callback) {
+        onMessage = callback;
+    }
 
     public static Response sendMessage(
             String type,
@@ -44,6 +44,7 @@ public class ChatService {
         Request request = new Request(requestType, data);
 
         return NetworkManager.getInstance().sendRequest(request);
+
     }
 
     public static void handleEvent(Response response) {
@@ -79,7 +80,12 @@ public class ChatService {
         ChatMessage chatMessage = new ChatMessage(
                 type, conversationId, sender, message
         );
+        Consumer<ChatMessage> callback = onMessage;
 
-        messages.add(chatMessage);
+        if (callback != null) {
+            callback.accept(chatMessage);
+        }
+
     }
+
 }
