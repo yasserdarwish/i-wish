@@ -1,4 +1,3 @@
-
 package com.iwish.controllers;
 
 import com.google.gson.JsonArray;
@@ -6,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.iwish.model.Response;
 import com.iwish.network.NetworkManager;
 import com.iwish.service.FriendshipService;
+import java.io.IOException;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -13,22 +13,41 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.concurrent.Task;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import javafx.stage.Window;
 
 public class FriendsController implements Initializable {
 
-    @FXML private Label topbarTitle;
-    @FXML private StackPane bellButton;
-    @FXML private Label topAvatar;
-    @FXML private ScrollPane contentScroll;
-    @FXML private Label pageTitle;
-    @FXML private Label pageSubtitle;
-    @FXML private Button addFriendButton;
-    @FXML private HBox searchBox;
-    @FXML private TextField friendSearchField;
-    @FXML private Label friendCount;
-    @FXML private VBox friendList;
+    @FXML
+    private Label topbarTitle;
+    @FXML
+    private StackPane bellButton;
+    @FXML
+    private Label topAvatar;
+    @FXML
+    private ScrollPane contentScroll;
+    @FXML
+    private Label pageTitle;
+    @FXML
+    private Label pageSubtitle;
+    @FXML
+    private Button addFriendButton;
+    @FXML
+    private HBox searchBox;
+    @FXML
+    private TextField friendSearchField;
+    @FXML
+    private Label friendCount;
+    @FXML
+    private VBox friendList;
 
     private String currentUsername;
 
@@ -36,9 +55,9 @@ public class FriendsController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
 
         friendSearchField.textProperty().addListener(
-            (obs, oldValue, newValue) -> searchFriends(newValue)
+                (obs, oldValue, newValue) -> searchFriends(newValue)
         );
-       setCurrentUsername("malak_test");
+        setCurrentUsername("malak_test");
     }
 
     // Receive logged-in username
@@ -61,25 +80,25 @@ public class FriendsController implements Initializable {
 
         task.setOnSucceeded(e -> {
 
-             Response response = task.getValue();
+            Response response = task.getValue();
 
-    System.out.println("===== GET FRIENDS DEBUG =====");
-    System.out.println("Username: " + currentUsername);
-    System.out.println("Response: " + response);
-    System.out.println("Success: " + response.isSuccess());
-    System.out.println("Message: " + response.getMessage());
-    System.out.println("Data: " + response.getData());
+            System.out.println("===== GET FRIENDS DEBUG =====");
+            System.out.println("Username: " + currentUsername);
+            System.out.println("Response: " + response);
+            System.out.println("Success: " + response.isSuccess());
+            System.out.println("Message: " + response.getMessage());
+            System.out.println("Data: " + response.getData());
 
-    if (response == null || !response.isSuccess()) {
-        friendCount.setText("Failed to load friends");
-        return;
-    }
+            if (response == null || !response.isSuccess()) {
+                friendCount.setText("Failed to load friends");
+                return;
+            }
 
-    JsonArray friends = response.getData()
-            .getAsJsonObject()
-            .getAsJsonArray("friends");
+            JsonArray friends = response.getData()
+                    .getAsJsonObject()
+                    .getAsJsonArray("friends");
 
-    System.out.println("Friends count: " + friends.size());
+            System.out.println("Friends count: " + friends.size());
             friendList.getChildren().clear();
 
             for (int i = 0; i < friends.size(); i++) {
@@ -105,11 +124,11 @@ public class FriendsController implements Initializable {
                 row.getStyleClass().add("list-row");
 
                 Label avatar = new Label(
-                    username.substring(0, 1).toUpperCase()
+                        username.substring(0, 2).toUpperCase()
                 );
 
                 avatar.getStyleClass().addAll(
-                    "avatar", "avatar-lg", "avatar-square", "avatar-lav"
+                        "avatar", "avatar-lg", "avatar-square", "avatar-lav"
                 );
 
                 Region spacer = new Region();
@@ -120,16 +139,26 @@ public class FriendsController implements Initializable {
                 Button removeButton = new Button("Remove");
 
                 viewButton.getStyleClass().addAll(
-                    "btn", "btn-secondary", "btn-sm"
+                        "btn", "btn-secondary", "btn-sm"
                 );
 
                 chatButton.getStyleClass().addAll("btn", "btn-ghost");
                 removeButton.getStyleClass().addAll("btn", "btn-ghost");
 
                 row.getChildren().addAll(
-                    avatar, info, spacer,
-                    viewButton, chatButton, removeButton
+                        avatar, info, spacer,
+                        viewButton, chatButton, removeButton
                 );
+                viewButton.setOnAction(event -> {
+                    System.out.println("Open wishlist of: " + username);
+                });
+
+                chatButton.setOnAction(event -> {
+                    System.out.println("Open chat with: " + username);
+                });
+                removeButton.setOnAction(event -> {
+                    deleteFriend(username);
+                });
 
                 friendList.getChildren().add(row);
             }
@@ -147,6 +176,54 @@ public class FriendsController implements Initializable {
         thread.start();
     }
 
+    private void deleteFriend(String friendUsername) {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/iwish/fxml/DeleteUserDialog.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            DeleteUserDialogController dialog = loader.getController();
+
+            dialog.setFriend(currentUsername, friendUsername, () -> {
+                loadFriends();
+            });
+
+            Stage stage = new Stage(StageStyle.TRANSPARENT);
+
+            stage.initModality(Modality.APPLICATION_MODAL);
+
+            Window owner = friendList.getScene().getWindow();
+
+            stage.initOwner(owner);
+
+            stage.setOnShown(e -> {
+                stage.setX(
+                        owner.getX() + (owner.getWidth() - stage.getWidth()) / 2
+                );
+
+                stage.setY(
+                        owner.getY() + (owner.getHeight() - stage.getHeight()) / 2
+                );
+            });
+
+            Scene scene = new Scene(root);
+            scene.setFill(Color.TRANSPARENT);
+
+            stage.setScene(scene);
+
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     // Search friends
     private void searchFriends(String keyword) {
 
@@ -161,9 +238,9 @@ public class FriendsController implements Initializable {
             Label name = (Label) info.getChildren().get(0);
             Label email = (Label) info.getChildren().get(1);
 
-            boolean match =
-                name.getText().toLowerCase().contains(search)
-                || email.getText().toLowerCase().contains(search);
+            boolean match
+                    = name.getText().toLowerCase().contains(search)
+                    || email.getText().toLowerCase().contains(search);
 
             row.setVisible(match);
             row.setManaged(match);
