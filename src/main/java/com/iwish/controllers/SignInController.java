@@ -5,6 +5,7 @@
 package com.iwish.controllers;
 import com.iwish.App;
 import com.iwish.Database.Database;
+import com.iwish.model.Session;
 
 import com.iwish.model.User;
 import java.io.IOException;
@@ -88,6 +89,12 @@ public class SignInController implements Initializable {
         return;
         }
     
+        
+       Session.setCurrentUser(authenticatedUser); 
+       
+       
+       
+       
     goToNextScreen(authenticatedUser, event);
     } catch(SQLException e){
     e.printStackTrace();
