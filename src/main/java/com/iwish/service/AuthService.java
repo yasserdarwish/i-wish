@@ -21,7 +21,6 @@ import java.io.IOException;
  */
 public class AuthService {
     
-    private final NetworkManager networkManager = App.getNetworkManager();
  
     public Response register(String username, String email, String password) throws IOException{
         
@@ -31,6 +30,6 @@ public class AuthService {
         
         Request request = new Request(RequestType.REGISTER, data);
         
-        return networkManager.sendRequest(request);
+        return NetworkManager.getInstance().sendRequest(request);
     }
 }
