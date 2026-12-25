@@ -11,6 +11,7 @@ import com.iwish.model.User;
  * @author Yasser
  */
 public class Session {
+
     private static User currentUser;
 
     public static void setCurrentUser(User user) {
@@ -31,5 +32,21 @@ public class Session {
 
     public static void clear() {
         currentUser = null;
+    }
+
+    public static String getInitials() {
+        if (currentUser == null || currentUser.getUserName() == null) {
+            return "?";
+        }
+
+        String[] parts = currentUser.getUserName().trim().split("\\s+");
+        StringBuilder initials = new StringBuilder();
+        initials.append(Character.toUpperCase(parts[0].charAt(0)));
+
+        if (parts.length > 1) {
+            initials.append(Character.toUpperCase(parts[1].charAt(0)));
+        }
+
+        return initials.toString();
     }
 }

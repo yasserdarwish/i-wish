@@ -5,6 +5,7 @@
 package com.iwish.controllers;
 
 import com.iwish.App;
+import com.iwish.util.Session;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -42,13 +43,24 @@ public class SidebarController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        sidebarUserName.setText(Session.getUsername());
+        sidebarAvatar.setText(Session.getInitials());
     }    
 
     @FXML
     private void btnNotifications(MouseEvent event) {
         try {
             App.setRoot("fxml/Notifications");
+        } catch (IOException ex) {
+            System.getLogger(SidebarController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    @FXML
+    private void btnSignout(MouseEvent event) {
+        Session.clear();
+        try {
+            App.setRoot("fxml/SignIn");
         } catch (IOException ex) {
             System.getLogger(SidebarController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }

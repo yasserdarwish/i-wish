@@ -61,7 +61,7 @@
     </VBox>
     <Region styleClass="icon,icon-chevron-right,icon-sm,user-chevron" />
   </HBox>
-  <HBox fx:id="signOutItem" styleClass="nav-item,nav-signout,signout-row">
+  <HBox fx:id="signOutItem" onMousePressed="#btnSignout" styleClass="nav-item,nav-signout,signout-row">
     <Region styleClass="nav-accent" />
     <Region styleClass="icon,icon-signout" />
     <Label fx:id="signOutLabel" styleClass="signout-label" text="Sign out" />
