@@ -13,12 +13,12 @@
   </stylesheets>
   <HBox spacing="10" alignment="CENTER_RIGHT">
     <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-    <Label fx:id="newTag" styleClass="tag,tag-new" text="New"/>
-    <Button fx:id="dismissButton" styleClass="btn,btn-ghost">
+    <Label fx:id="typeTag" styleClass="tag,tag-new" text="New"/>
+<!--    <Button fx:id="dismissButton" styleClass="btn,btn-ghost">
       <graphic>
         <Region styleClass="icon,icon-close,icon-sm"/>
       </graphic>
-    </Button>
+    </Button>-->
   </HBox>
   <Label fx:id="titleLabel" styleClass="notif-title" wrapText="true" text="Notification title"/>
   <Label fx:id="bodyLabel" styleClass="notif-body" wrapText="true" text="Notification body."/>

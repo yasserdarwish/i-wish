@@ -4,6 +4,7 @@ module com.iwish {
     requires java.sql;
     requires derbyclient;
     requires java.base;
+    requires java.desktop;
     
     requires com.google.gson;
 

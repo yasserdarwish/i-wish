@@ -44,11 +44,11 @@
           </graphic>
         </Button>
       </HBox>
-      <HBox styleClass="chip-row">
+<!--      <HBox styleClass="chip-row">
         <Label fx:id="filterChip0" styleClass="chip,chip-active" text="All activity"/>
         <Label fx:id="filterChip1" styleClass="chip" text="As buyer"/>
         <Label fx:id="filterChip2" styleClass="chip" text="As receiver"/>
-      </HBox>
+      </HBox>-->
       <VBox fx:id="notificationList" styleClass="list-stack"/>
       </VBox>
       </content>

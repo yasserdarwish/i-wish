@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import com.iwish.model.Notification;
 import com.iwish.model.Request;
 import com.iwish.model.Response;
+import com.iwish.model.User;
 import com.iwish.network.NetworkManager;
 import com.iwish.network.RequestType;
 import com.iwish.util.JsonUtil;
@@ -23,7 +24,7 @@ public class NotificationService {
     
     private final NetworkManager networkManager = NetworkManager.getInstance();
     
-    public Response getNotifications(String username) throws IOException{
+    public Response getNotifications(User user) throws IOException{
         
         if (Session.getUsername() == null){
             return new Response(false, "Please Signin to see your notifications", null);
@@ -31,7 +32,7 @@ public class NotificationService {
 
         JsonObject data = new JsonObject();
         
-        data = JsonUtil.toJsonTree(username).getAsJsonObject();
+        data = JsonUtil.toJsonTree(user).getAsJsonObject();
         
         Request request = new Request(RequestType.GET_NOTIFICATIONS, data);
         

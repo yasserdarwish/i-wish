@@ -9,12 +9,12 @@ package com.iwish.model;
  * @author Yasser
  */
 public class Notification {
-    int ntfID;
-    String userName;
-    String Text;
-    String Type;
-    int isRead;
-    String videoPath;
+    private int ntfID;
+    private String userName;
+    private String Text;
+    private String Type;
+    private int isRead;
+    private String videoPath;
     
     public Notification(){}
 
