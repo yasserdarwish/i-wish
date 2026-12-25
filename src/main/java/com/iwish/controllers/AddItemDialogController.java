@@ -5,16 +5,21 @@
 package com.iwish.controllers;
 
 import com.iwish.model.Item;
+import com.iwish.model.Session;
+import com.iwish.model.User;
 import com.iwish.network.NetworkManager;
 import com.iwish.service.ItemService;
+import com.iwish.service.WishService;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -31,6 +36,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -57,6 +63,9 @@ public class AddItemDialogController implements Initializable {
     /**
      * Initializes the controller class.
      */
+    private final Set<Integer> addedItemIds = new HashSet<>();
+    
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         System.out.println("AddItemDialogController initialized!");
@@ -67,7 +76,11 @@ public class AddItemDialogController implements Initializable {
     @FXML
     private void onClose(ActionEvent event) {
 
+        Stage stage =(Stage) closeButton.getScene().getWindow();
+        stage.close();
     }
+    
+    
 
     private void loadItemsInBackground() {
 
@@ -81,6 +94,7 @@ public class AddItemDialogController implements Initializable {
             @Override
             protected List<Item> call() throws Exception {
 
+                
                 System.out.println("Background thread started");
 
                 System.out.println("Connecting to server...");
@@ -92,10 +106,37 @@ public class AddItemDialogController implements Initializable {
 
                 System.out.println("Requesting items...");
 
+                
+                
+                
+                
                 List<Item> items = ItemService.getAllItems();
 
                 System.out.println("Items received: " + items.size());
+                
+                
+                //new code here
+                
+                
+                User currentUser = Session.getCurrentUser();
+List<Integer> existingIds = null;
 
+if (currentUser != null && currentUser.getUserName() != null
+        && !currentUser.getUserName().isBlank()) {
+    existingIds = WishService.getItemIds(currentUser.getUserName());
+}
+
+final List<Integer> loadedIds = existingIds;
+javafx.application.Platform.runLater(() -> {
+    addedItemIds.clear();
+    if (loadedIds != null) {
+        addedItemIds.addAll(loadedIds);
+    }
+});
+                
+                
+                
+            //end of new code here
                 return items;
             }
         };
@@ -139,13 +180,159 @@ public class AddItemDialogController implements Initializable {
         thread.start();
     }
 
-    private void handleAddItem(Item item) {
-        // To Do add to wish list
+
+    /*
+    private static class LoadResult {
+    final List<Item> items;
+    final List<Integer> addedIds;
+
+    LoadResult(List<Item> items, List<Integer> addedIds) {
+        this.items = items;
+        this.addedIds = addedIds;
     }
+}
+    
+    
+    
+    
+    
+    private void loadItemsInBackground() {
+    System.out.println("Starting item loading...");
+
+    statusLabel.setText("Loading items...");
+    itemGrid.getChildren().clear();
+
+    Task<LoadResult> task = new Task<>() {
+        @Override
+        protected LoadResult call() throws Exception {
+            System.out.println("Background thread started");
+            System.out.println("Connecting to server...");
+
+            NetworkManager.getInstance().connect("127.0.0.1", 5005);
+
+            System.out.println("Connected successfully!");
+            System.out.println("Requesting items...");
+
+            List<Item> items = ItemService.getAllItems();
+            System.out.println("Items received: " + items.size());
+
+            List<Integer> existingIds = java.util.Collections.emptyList();
+            User currentUser = Session.getCurrentUser();
+            if (currentUser != null && currentUser.getUserName() != null
+                    && !currentUser.getUserName().isBlank()) {
+                existingIds = WishService.getItemIds(currentUser.getUserName());
+            }
+
+            System.out.println("Existing wish item IDs: " + existingIds);
+            return new LoadResult(items, existingIds);
+        }
+    };
+
+    task.setOnRunning(event -> {
+        System.out.println("Task is running");
+        statusLabel.setText("Loading items...");
+    });
+
+    task.setOnSucceeded(event -> {
+        System.out.println("Task succeeded!");
+
+        LoadResult result = task.getValue();
+        itemGrid.getChildren().clear();
+
+        addedItemIds.clear();
+        if (result.addedIds != null) {
+            addedItemIds.addAll(result.addedIds);
+        }
+
+        for (Item item : result.items) {
+            itemGrid.getChildren().add(buildRows(item));
+        }
+
+        statusLabel.setText(result.items.isEmpty() ? "No items available." : "");
+    });
+
+    task.setOnFailed(event -> {
+        Throwable error = task.getException();
+        System.out.println("Task failed!");
+        if (error != null) {
+            error.printStackTrace();
+        }
+        statusLabel.setText("Could not load items. Check server connection.");
+    });
+
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
+}
+    
+    
+    
+    
+    
+    
+    */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    private void handleAddItem(Item item, HBox card, Button addButton) {
+    User currentUser = Session.getCurrentUser();
+    if (currentUser == null) {
+        statusLabel.setText("Please sign in again before adding items.");
+        return;
+    }
+
+    addButton.setDisable(true);
+    statusLabel.setText("Adding " + item.getName() + "...");
+
+    Task<Void> addTask = new Task<>() {
+        @Override
+        protected Void call() throws Exception {
+            WishService.addItem(currentUser.getUserName(), item.getId());
+            return null;
+        }
+    };
+
+    addTask.setOnSucceeded(event -> {
+        addedItemIds.add(item.getId());
+        statusLabel.setText("Added " + item.getName() + ".");
+
+        int idx = card.getChildren().indexOf(addButton);
+        if (idx >= 0) {
+            Label addedLabel = new Label("Added");
+            addedLabel.getStyleClass().addAll("tag", "tag-buyer");
+            card.getChildren().set(idx, addedLabel);
+        }
+    });
+
+    addTask.setOnFailed(event -> {
+        addButton.setDisable(false);
+        Throwable error = addTask.getException();
+        statusLabel.setText(
+                (error != null && error.getMessage() != null)
+                        ? error.getMessage()
+                        : "Failed to add item."
+        );
+    });
+
+    Thread thread = new Thread(addTask);
+    thread.setDaemon(true);
+    thread.start();
+}
+        // To Do add to wish list
+    
 
     private boolean isItemAdded(Item item) {
         // To Do check if added to wish list
-        return true;
+        return item != null && addedItemIds.contains(item.getId());
+       // return true;
     }
 
     // ---------- HELPERS ----------
@@ -247,9 +434,9 @@ public class AddItemDialogController implements Initializable {
             Button addButton = iconButton("icon-plus", "btn-ghost");
 
             addButton.setOnAction(event -> {
-                handleAddItem(item);
+                handleAddItem(item, card, addButton);
             });
-
+/////////////////
             card.getChildren().add(addButton);
         }
 
