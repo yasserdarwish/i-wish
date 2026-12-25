@@ -6,10 +6,19 @@ public class ChatMessage {
     private final String conversationId;
     private final String sender;
     private final String message;
+    private final int messageId;
 
     public ChatMessage(String type, String conversationId,
-                       String sender, String message) {
+            String sender, String message) {
 
+        this(0, type, conversationId, sender, message);
+    }
+
+    public ChatMessage(int messageId, String type,
+            String conversationId,
+            String sender, String message) {
+
+        this.messageId = messageId;
         this.type = type;
         this.conversationId = conversationId;
         this.sender = sender;
@@ -31,4 +40,7 @@ public class ChatMessage {
     public String getMessage() {
         return message;
     }
+    public int getMessageId() {
+    return messageId;
+}
 }

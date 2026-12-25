@@ -12,6 +12,8 @@ import com.iwish.model.User;
 import com.iwish.util.JsonUtil;
 import com.google.gson.reflect.TypeToken;
 import java.util.List;
+import com.google.gson.JsonElement;
+import java.util.ArrayList;
 
 public class ChatService {
 
@@ -102,8 +104,12 @@ public class ChatService {
         String sender = data.get("sender").getAsString();
         String message = data.get("message").getAsString();
 
+        int messageId = data.has("messageId")
+                ? data.get("messageId").getAsInt()
+                : 0;
+
         ChatMessage chatMessage = new ChatMessage(
-                type, conversationId, sender, message
+                messageId, type, conversationId, sender, message
         );
         Consumer<ChatMessage> callback = onMessage;
 
@@ -113,4 +119,38 @@ public class ChatService {
 
     }
 
+    public static List<ChatMessage> getPrivateMessages(
+            String destination) throws IOException {
+
+        JsonObject data = new JsonObject();
+        data.addProperty("destination", destination);
+
+        Request request = new Request(
+                RequestType.GET_PRIVATE_MESSAGES, data);
+
+        Response response = NetworkManager.getInstance()
+                .sendRequest(request);
+
+        if (!response.isSuccess()) {
+            throw new IOException(response.getMessage());
+        }
+
+        List<ChatMessage> messages = new ArrayList<>();
+
+        for (JsonElement element
+                : response.getData().getAsJsonArray("messages")) {
+
+            JsonObject item = element.getAsJsonObject();
+
+            messages.add(new ChatMessage(
+                    item.get("messageId").getAsInt(),
+                    "DIRECT",
+                    destination,
+                    item.get("sender").getAsString(),
+                    item.get("message").getAsString()
+            ));
+        }
+
+        return messages;
+    }
 }

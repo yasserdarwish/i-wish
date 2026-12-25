@@ -28,6 +28,7 @@ import java.util.List;
 import javafx.concurrent.Task;
 import javafx.scene.layout.Region;
 import com.iwish.App;
+import java.util.TreeSet;
 
 /**
  * FXML Controller class
@@ -40,6 +41,7 @@ public class DirectChatController implements Initializable {
     private static String requestedReceiver;
     private String username = Session.getUsername();
     private String groupId = "gift101"; // Temporary testing
+    private final TreeSet<Integer> displayedMessageIds = new TreeSet<>();
     @FXML
     private Label topbarTitle;
     @FXML
@@ -88,21 +90,11 @@ public class DirectChatController implements Initializable {
     /**
      * Initializes the controller class.
      */
-    private void selectFriend(String friendUsername, String friendName) {
-
-        if (friendUsername.equals(username)) {
+    private void addMessageBubble(
+            int messageId, String sender, String text) {
+        if (!displayedMessageIds.add(messageId)) {
             return;
         }
-        if (!friendUsername.equals(selectedReceiver)) {
-            messageStream.getChildren().clear();
-        }
-        selectedReceiver = friendUsername;
-
-        receiverNameTitle.setText(friendName);
-    }
-
-    private void addMessageBubble(String sender, String text) {
-
         HBox row = new HBox();
 
         if (sender.equals(username)) {
@@ -122,7 +114,62 @@ public class DirectChatController implements Initializable {
 
         row.getChildren().add(bubble);
 
-        messageStream.getChildren().add(row);
+        int position = displayedMessageIds.headSet(messageId).size();
+        messageStream.getChildren().add(position, row);
+    }
+
+    private void loadPrivateHistory(String friendUsername) {
+
+        Task<List<ChatMessage>> task = new Task<>() {
+
+            @Override
+            protected List<ChatMessage> call() throws Exception {
+                return ChatService.getPrivateMessages(friendUsername);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            if (!friendUsername.equals(selectedReceiver)) {
+                return;
+            }
+
+            for (ChatMessage message : task.getValue()) {
+
+                addMessageBubble(
+                        message.getMessageId(),
+                        message.getSender(),
+                        message.getMessage()
+                );
+            }
+        });
+
+        task.setOnFailed(event
+                -> task.getException().printStackTrace());
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void selectFriend(String friendUsername, String friendName) {
+
+        if (friendUsername.equals(username)) {
+            return;
+        }
+
+        if (friendUsername.equals(selectedReceiver)) {
+            return;
+        }
+
+        selectedReceiver = friendUsername;
+
+        messageStream.getChildren().clear();
+        displayedMessageIds.clear();
+
+        receiverNameTitle.setText(friendName);
+
+        loadPrivateHistory(friendUsername);
     }
 
     private void displayMessage(ChatMessage incoming) {
@@ -133,8 +180,10 @@ public class DirectChatController implements Initializable {
                     && incoming.getConversationId().equals(selectedReceiver)) {
 
                 addMessageBubble(
+                        incoming.getMessageId(),
                         incoming.getSender(),
-                        incoming.getMessage());
+                        incoming.getMessage()
+                );
             }
         });
     }
@@ -178,7 +227,11 @@ public class DirectChatController implements Initializable {
 
             if (response.isSuccess()) {
 
-                addMessageBubble(username, message);
+                addMessageBubble(
+                        response.getData().get("messageId").getAsInt(),
+                        username,
+                        message
+                );
                 messageField.clear();
 
             } else {
