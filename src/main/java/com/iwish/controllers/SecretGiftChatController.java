@@ -28,6 +28,9 @@ import com.iwish.util.Session;
 import com.iwish.model.User;
 import java.util.List;
 import javafx.concurrent.Task;
+import com.iwish.App;
+import com.iwish.models.GiftChat;
+import java.util.TreeSet;
 
 /**
  * FXML Controller class
@@ -37,9 +40,25 @@ import javafx.concurrent.Task;
 public class SecretGiftChatController implements Initializable {
 
     private String username = Session.getUsername();
-    //private String username = "omar"; // Temporary testing
-    private String groupId = "gift101"; // Temporary testing
+    private String groupId;
 
+    private final TreeSet<Integer> displayedMessageIds
+            = new TreeSet<>();
+    private static String requestedGroupId;
+
+    public static void openGroup(String groupId)
+            throws IOException {
+
+        requestedGroupId = groupId;
+
+        try {
+            App.setRoot("fxml/SecretGiftChat");
+        } finally {
+            requestedGroupId = null;
+        }
+    }
+    @FXML
+    private Label hiddenRecipient;
     @FXML
     private Label topbarTitle;
     @FXML
@@ -93,15 +112,132 @@ public class SecretGiftChatController implements Initializable {
 
         sendButton.setOnAction(event -> send(event));
 
-        conversationList.getChildren().removeAll(convOmar, convNour);
+        conversationList.getChildren().removeAll(
+                convGift, convOmar, convNour
+        );
+
+        chatTitle.setText("Select a gift conversation");
+        hiddenRecipient.setText("");
+        giftProgress.setProgress(0);
+        giftPercent.setText("");
+
+        sendButton.setDisable(true);
 
         if (username != null && !username.isBlank()) {
             loadFriends();
+            loadGiftChats(requestedGroupId);
         }
     }
 
-    private void addMessageBubble(String sender, String text) {
+    private void loadGiftChats(String groupToOpen) {
 
+        Task<List<GiftChat>> task = new Task<>() {
+
+            @Override
+            protected List<GiftChat> call() throws Exception {
+                return ChatService.getGiftChats();
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            for (GiftChat group : task.getValue()) {
+
+                HBox row = DirectChatController.createGiftRow(
+                        group, () -> selectGroup(group));
+
+                conversationList.getChildren().add(row);
+
+                if (group.getGroupId().equals(groupToOpen)) {
+                    selectGroup(group);
+                }
+            }
+
+            if (groupId == null && groupToOpen != null) {
+                chatTitle.setText("Group unavailable");
+            }
+        });
+
+        task.setOnFailed(event
+                -> task.getException().printStackTrace());
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void selectGroup(GiftChat group) {
+
+        if (group.getGroupId().equals(groupId)) {
+            return;
+        }
+
+        groupId = group.getGroupId();
+
+        messageStream.getChildren().clear();
+        displayedMessageIds.clear();
+
+        chatTitle.setText("Gift Chat: " + group.getGiftName());
+
+        hiddenRecipient.setText(
+                "Hidden from " + group.getRecipient());
+
+        double progress = group.getPrice() > 0
+                ? group.getCollectedAmount() / group.getPrice()
+                : 0;
+
+        progress = Math.max(0, Math.min(1, progress));
+
+        giftProgress.setProgress(progress);
+
+        giftPercent.setText(
+                Math.round(progress * 100) + "%");
+
+        sendButton.setDisable(false);
+
+        loadGroupHistory(groupId);
+    }
+
+    private void loadGroupHistory(String selectedGroupId) {
+
+        Task<List<ChatMessage>> task = new Task<>() {
+
+            @Override
+            protected List<ChatMessage> call() throws Exception {
+                return ChatService.getGroupMessages(selectedGroupId);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            if (!selectedGroupId.equals(groupId)) {
+                return;
+            }
+
+            for (ChatMessage message : task.getValue()) {
+
+                addMessageBubble(
+                        message.getMessageId(),
+                        message.getSender(),
+                        message.getMessage()
+                );
+            }
+        });
+
+        task.setOnFailed(event
+                -> task.getException().printStackTrace());
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void addMessageBubble(
+            int messageId, String sender, String text) {
+
+        if (!displayedMessageIds.add(messageId)) {
+            return;
+        }
         boolean isMine = username.equals(sender);
 
         HBox row = new HBox();
@@ -122,19 +258,24 @@ public class SecretGiftChatController implements Initializable {
 
         bubble.getChildren().addAll(senderLabel, messageLabel);
         row.getChildren().add(bubble);
-        messageStream.getChildren().add(row);
+        int position = displayedMessageIds.headSet(messageId).size();
+
+        messageStream.getChildren().add(position, row);
     }
 
     private void displayMessage(ChatMessage incoming) {
 
         Platform.runLater(() -> {
 
-            if (incoming.getType().equals("GROUP")
-                    && incoming.getConversationId().equals(groupId)) {
+            if (groupId != null
+                    && incoming.getType().equals("GROUP")
+                    && groupId.equals(incoming.getConversationId())) {
 
                 addMessageBubble(
+                        incoming.getMessageId(),
                         incoming.getSender(),
-                        incoming.getMessage());
+                        incoming.getMessage()
+                );
             }
         });
     }
@@ -144,7 +285,7 @@ public class SecretGiftChatController implements Initializable {
 
         String message = messageField.getText();
 
-        if (message.isBlank()) {
+        if (groupId == null || message.isBlank()) {
             return;
         }
 
@@ -156,7 +297,12 @@ public class SecretGiftChatController implements Initializable {
 
             if (response.isSuccess()) {
 
-                addMessageBubble(username, message);
+                addMessageBubble(
+                        response.getData().get("messageId").getAsInt(),
+                        username,
+                        message
+                );
+
                 messageField.clear();
 
             } else {

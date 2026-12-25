@@ -14,7 +14,8 @@ import com.google.gson.reflect.TypeToken;
 import java.util.List;
 import com.google.gson.JsonElement;
 import java.util.ArrayList;
-
+import com.iwish.models.GiftChat;
+import com.google.gson.JsonArray;
 public class ChatService {
 
     public static List<User> getChatFriends(String username)
@@ -148,6 +149,76 @@ public class ChatService {
                     destination,
                     item.get("sender").getAsString(),
                     item.get("message").getAsString()
+            ));
+        }
+
+        return messages;
+    }
+
+    public static List<GiftChat> getGiftChats() throws IOException {
+
+        Request request = new Request(
+                RequestType.GET_GROUPS, new JsonObject());
+
+        Response response
+                = NetworkManager.getInstance().sendRequest(request);
+
+        if (!response.isSuccess()) {
+            throw new IOException(response.getMessage());
+        }
+
+        List<GiftChat> groups = new ArrayList<>();
+
+        JsonArray array = response.getData().getAsJsonArray("groups");
+
+        for (JsonElement element : array) {
+
+            JsonObject group = element.getAsJsonObject();
+
+            groups.add(new GiftChat(
+                    group.get("groupId").getAsString(),
+                    group.get("wishId").getAsInt(),
+                    group.get("giftName").getAsString(),
+                    group.get("recipient").getAsString(),
+                    group.get("collectedAmount").getAsDouble(),
+                    group.get("price").getAsDouble()
+            ));
+        }
+
+        return groups;
+    }
+
+    public static List<ChatMessage> getGroupMessages(
+            String groupId) throws IOException {
+
+        JsonObject data = new JsonObject();
+        data.addProperty("groupId", groupId);
+
+        Request request = new Request(
+                RequestType.GET_GROUP_MESSAGES, data);
+
+        Response response
+                = NetworkManager.getInstance().sendRequest(request);
+
+        if (!response.isSuccess()) {
+            throw new IOException(response.getMessage());
+        }
+
+        List<ChatMessage> messages = new ArrayList<>();
+
+        JsonArray array
+                = response.getData().getAsJsonArray("messages");
+
+        for (JsonElement element : array) {
+
+            JsonObject msg = element.getAsJsonObject();
+
+            messages.add(new ChatMessage(
+                    msg.get("messageId").getAsInt(),
+                    "GROUP",
+                    groupId,
+                    msg.get("sender").getAsString(),
+                    msg.get("message").getAsString()
             ));
         }
 

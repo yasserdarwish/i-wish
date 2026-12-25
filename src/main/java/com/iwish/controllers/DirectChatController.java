@@ -29,6 +29,7 @@ import javafx.concurrent.Task;
 import javafx.scene.layout.Region;
 import com.iwish.App;
 import java.util.TreeSet;
+import com.iwish.models.GiftChat;
 
 /**
  * FXML Controller class
@@ -40,8 +41,76 @@ public class DirectChatController implements Initializable {
     private String selectedReceiver;//who i am sending to 
     private static String requestedReceiver;
     private String username = Session.getUsername();
-    private String groupId = "gift101"; // Temporary testing
     private final TreeSet<Integer> displayedMessageIds = new TreeSet<>();
+
+    static HBox createGiftRow(GiftChat group, Runnable action) {
+
+        HBox row = new HBox();
+        row.getStyleClass().add("conv-item");
+
+        StackPane iconBox = new StackPane();
+        iconBox.getStyleClass().add("conv-icon");
+
+        Region icon = new Region();
+
+        icon.getStyleClass().addAll(
+                "icon", "icon-gift", "icon-sm", "icon-brand"
+        );
+
+        iconBox.getChildren().add(icon);
+
+        Label name = new Label("Gift Chat: " + group.getGiftName());
+        name.getStyleClass().add("conv-title");
+
+        Label subtitle = new Label("For " + group.getRecipient());
+        subtitle.getStyleClass().add("conv-sub");
+
+        VBox details = new VBox(1, name, subtitle);
+
+        row.getChildren().addAll(iconBox, details);
+
+        row.setOnMouseClicked(event -> action.run());
+
+        return row;
+    }
+
+    private void loadGiftChats() {
+
+        Task<List<GiftChat>> task = new Task<>() {
+
+            @Override
+            protected List<GiftChat> call() throws Exception {
+                return ChatService.getGiftChats();
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            for (GiftChat group : task.getValue()) {
+
+                HBox row = createGiftRow(group, () -> {
+
+                    try {
+                        SecretGiftChatController.openGroup(
+                                group.getGroupId());
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
+                });
+
+                conversationList.getChildren().add(row);
+            }
+        });
+
+        task.setOnFailed(event -> {
+            chatStatus.setText("Could not load gift groups");
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
     @FXML
     private Label topbarTitle;
     @FXML
@@ -190,23 +259,21 @@ public class DirectChatController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        convGift.setOnMouseClicked(event -> {
-            try {
-                App.setRoot("fxml/SecretGiftChat");
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
-        });
+
         messageStream.getChildren().clear();
 
         ChatService.setOnMessage(this::displayMessage);
 
-        conversationList.getChildren().removeAll(convOmar, convNour);
+        conversationList.getChildren().removeAll(
+                convGift, convOmar, convNour
+        );
 
         receiverNameTitle.setText("Select a conversation");
 
         if (username != null && !username.isBlank()) {
+
             loadFriends(requestedReceiver);
+            loadGiftChats();
         }
     }
 
