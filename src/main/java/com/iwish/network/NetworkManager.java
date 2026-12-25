@@ -30,6 +30,7 @@ public class NetworkManager {
     private static final NetworkManager INSTANCE = new NetworkManager();
     public static NetworkManager getInstance() { return INSTANCE; }
     
+    private NetworkManager(){};
     public void connect(String host, int port) throws IOException {
         socket = new Socket(host, port);
 
@@ -43,7 +44,7 @@ public class NetworkManager {
         if (socket == null || socket.isClosed()) {
             throw new IOException("Not connected to server.");
         }
-        
+               
         writer.println(JsonUtil.toJson(request));
         
         if (writer.checkError()) {
