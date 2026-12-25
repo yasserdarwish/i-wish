@@ -88,6 +88,9 @@ public class SignInController implements Initializable {
             Response response = task.getValue();
 
             if (response.isSuccess()) {
+                Session.setCurrentUser(
+                        JsonUtil.fromJson(response.getData().get("data"), User.class)
+                );
                 try {
                     Session.setCurrentUser(JsonUtil.fromJson(response.getData(), User.class));
                     App.setRoot("fxml/MyWishList");
