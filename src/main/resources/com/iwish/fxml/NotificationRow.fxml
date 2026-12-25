@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.NotificationRowController" styleClass="notif-card">
+  <stylesheets>
+    <URL value="@Notifications.css"/>
+  </stylesheets>
+  <HBox spacing="10" alignment="CENTER_RIGHT">
+    <Region HBox.hgrow="ALWAYS" minWidth="0"/>
+    <Label fx:id="newTag" styleClass="tag,tag-new" text="New"/>
+    <Button fx:id="dismissButton" styleClass="btn,btn-ghost">
+      <graphic>
+        <Region styleClass="icon,icon-close,icon-sm"/>
+      </graphic>
+    </Button>
+  </HBox>
+  <Label fx:id="titleLabel" styleClass="notif-title" wrapText="true" text="Notification title"/>
+  <Label fx:id="bodyLabel" styleClass="notif-body" wrapText="true" text="Notification body."/>
+  <Button fx:id="actionButton" styleClass="btn,btn-primary,btn-sm" contentDisplay="LEFT" text="Open" managed="false" visible="false">
+    <graphic>
+      <Region styleClass="icon,icon-play"/>
+    </graphic>
+  </Button>
+</VBox>

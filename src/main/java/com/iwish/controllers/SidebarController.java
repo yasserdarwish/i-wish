@@ -4,12 +4,15 @@
  */
 package com.iwish.controllers;
 
+import com.iwish.App;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 /**
@@ -41,5 +44,14 @@ public class SidebarController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void btnNotifications(MouseEvent event) {
+        try {
+            App.setRoot("fxml/Notifications");
+        } catch (IOException ex) {
+            System.getLogger(SidebarController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
     
 }

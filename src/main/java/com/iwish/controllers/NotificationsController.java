@@ -4,23 +4,36 @@
  */
 package com.iwish.controllers;
 
+import com.google.gson.reflect.TypeToken;
+import com.iwish.model.Item;
+import com.iwish.model.Notification;
+import com.iwish.model.Response;
+import com.iwish.service.NotificationService;
+import com.iwish.util.JsonUtil;
+import com.iwish.util.Session;
+import java.lang.reflect.Type;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+
 /**
  * FXML Controller class
  *
  * @author Yasser
  */
 public class NotificationsController implements Initializable {
-
 
     @FXML
     private Label topbarTitle;
@@ -44,30 +57,38 @@ public class NotificationsController implements Initializable {
     private Label filterChip2;
     @FXML
     private VBox notificationList;
-    @FXML
-    private VBox notifSurprise;
-    @FXML
-    private Label newTagSurprise;
-    @FXML
-    private Button dismissSurprise;
-    @FXML
-    private Label notifTitleSurprise;
-    @FXML
-    private Button actionSurprise;
-    @FXML
-    private VBox notifFunded;
-    @FXML
-    private Label newTagFunded;
-    @FXML
-    private Button dismissFunded;
-    @FXML
-    private Label notifTitleFunded;
+
+    NotificationService notificationService;
+    ArrayList<Notification> notifications = new ArrayList<>();
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+
+        Task<Response> task = new Task<>() {
+            protected Response call() throws Exception {
+                return notificationService.getNotifications(Session.getUsername());
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            Response response = task.getValue();
+
+            if (!response.isSuccess()) {
+
+            } else {
+                Type itemListType = new TypeToken<List<Item>>() {
+                }.getType();
+                notifications = JsonUtil.fromJson(response.getData().get("data"), itemListType);
+            }
+        });
+
+        task.setOnFailed(event -> {
+
+        });
+    }
+
     
 }
