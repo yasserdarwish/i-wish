@@ -12,49 +12,49 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.EditWishDialogController" styleClass="overlay">
+<StackPane styleClass="overlay" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.EditWishDialogController">
   <stylesheets>
-    <URL value="@EditWishDialog.css"/>
+    <URL value="@EditWishDialog.css" />
   </stylesheets>
-  <Region styleClass="scrim" maxWidth="Infinity" maxHeight="Infinity"/>
-    <VBox fx:id="dialogCard" styleClass="dialog-card" prefWidth="490" maxWidth="-Infinity" maxHeight="-Infinity">
+  <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
+    <VBox fx:id="dialogCard" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="490" styleClass="dialog-card">
       <HBox styleClass="dialog-head">
-        <Label fx:id="dialogTitle" styleClass="dialog-title" wrapText="true" HBox.hgrow="ALWAYS" text="Edit wish"/>
+        <Label fx:id="dialogTitle" styleClass="dialog-title" text="Edit wish" wrapText="true" HBox.hgrow="ALWAYS" />
         <Button fx:id="closeButton" styleClass="dialog-close">
           <graphic>
-            <Region styleClass="icon,icon-close"/>
+            <Region onMouseClicked="#onClose" styleClass="icon,icon-close" />
           </graphic>
         </Button>
       </HBox>
-      <Label fx:id="dialogSubtitle" styleClass="dialog-sub" wrapText="true" text="Update the details shown on your wish list."/>
+      <Label fx:id="dialogSubtitle" styleClass="dialog-sub" text="Update the details shown on your wish list." wrapText="true" />
       <VBox styleClass="dialog-fields">
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Item name"/>
-        <TextField text="Wireless Headphones" fx:id="itemNameField" styleClass="text-field"/>
+        <Label styleClass="field-label" text="Item name" />
+        <TextField fx:id="itemNameField" styleClass="text-field" text="Wireless Headphones" />
       </VBox>
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Category"/>
+        <Label styleClass="field-label" text="Category" />
         <ComboBox fx:id="categoryCombo" styleClass="select">
           <items>
             <FXCollections fx:factory="observableArrayList">
-              <String fx:value="Electronics"/>
-              <String fx:value="Travel"/>
-              <String fx:value="Home &amp; Living"/>
-              <String fx:value="Books"/>
+              <String fx:value="Electronics" />
+              <String fx:value="Travel" />
+              <String fx:value="Home &amp; Living" />
+              <String fx:value="Books" />
             </FXCollections>
           </items>
           <value>
-            <String fx:value="Electronics"/>
+            <String fx:value="Electronics" />
           </value>
         </ComboBox>
       </VBox>
       <VBox styleClass="field-group">
-        <Label styleClass="field-label" text="Price (USD)"/>
-        <TextField text="120" fx:id="priceField" styleClass="text-field"/>
+        <Label styleClass="field-label" text="Price (USD)" />
+        <TextField fx:id="priceField" styleClass="text-field" text="120" />
       </VBox>
       <HBox styleClass="dialog-foot">
-        <Button styleClass="btn,btn-secondary" fx:id="cancelButton" text="Cancel"/>
-        <Button styleClass="btn,btn-primary" fx:id="saveButton" text="Save changes"/>
+        <Button fx:id="cancelButton" onAction="#onCancel" styleClass="btn,btn-secondary" text="Cancel" />
+        <Button fx:id="saveButton" onAction="#onSave" styleClass="btn,btn-primary" text="Save changes" />
       </HBox>
       </VBox>
     </VBox>
