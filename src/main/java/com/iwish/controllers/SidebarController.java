@@ -1,6 +1,8 @@
 
 package com.iwish.controllers;
 
+import com.iwish.App;
+import com.iwish.util.Session;
 import java.io.IOException;
 import java.net.URL;
 
@@ -9,6 +11,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import com.iwish.service.ChatService;
@@ -25,6 +28,12 @@ public class SidebarController {
 
     @FXML
     private Label sidebarAvatar;
+    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        sidebarUserName.setText(Session.getUsername());
+        sidebarAvatar.setText(Session.getInitials());
+    }    
 
     @FXML
     private void openWishlist() throws IOException {
@@ -89,8 +98,7 @@ public class SidebarController {
     @FXML
     private void signOut() throws IOException {
 
-        // TODO:
-        // 1. Clear current user session
+        Session.clear();
         navigateTo("/com/iwish/fxml/SignIn.fxml");
     }
 }

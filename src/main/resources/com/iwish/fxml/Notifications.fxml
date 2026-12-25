@@ -44,46 +44,12 @@
           </graphic>
         </Button>
       </HBox>
-      <HBox styleClass="chip-row">
+<!--      <HBox styleClass="chip-row">
         <Label fx:id="filterChip0" styleClass="chip,chip-active" text="All activity"/>
         <Label fx:id="filterChip1" styleClass="chip" text="As buyer"/>
         <Label fx:id="filterChip2" styleClass="chip" text="As receiver"/>
-      </HBox>
-      <VBox fx:id="notificationList" styleClass="list-stack">
-      <VBox fx:id="notifSurprise" styleClass="notif-card">
-        <HBox spacing="10" alignment="CENTER_LEFT">
-          <Label styleClass="tag,tag-receiver" text="As receiver"/>
-          <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-          <Label fx:id="newTagSurprise" styleClass="tag,tag-new" text="New"/>
-          <Button fx:id="dismissSurprise" styleClass="btn,btn-ghost">
-            <graphic>
-              <Region styleClass="icon,icon-close,icon-sm"/>
-            </graphic>
-          </Button>
-        </HBox>
-        <Label fx:id="notifTitleSurprise" styleClass="notif-title" wrapText="true" text="A surprise from Omar, Nour &amp; Mariam!"/>
-        <Label styleClass="notif-body" wrapText="true" text="Your Wireless Headphones are a gift from your friends."/>
-        <Button styleClass="btn,btn-primary,btn-sm" fx:id="actionSurprise" contentDisplay="LEFT" text="Open surprise">
-          <graphic>
-            <Region styleClass="icon,icon-play"/>
-          </graphic>
-        </Button>
-      </VBox>
-      <VBox fx:id="notifFunded" styleClass="notif-card">
-        <HBox spacing="10" alignment="CENTER_LEFT">
-          <Label styleClass="tag,tag-buyer" text="As buyer"/>
-          <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-          <Label fx:id="newTagFunded" styleClass="tag,tag-new" text="New"/>
-          <Button fx:id="dismissFunded" styleClass="btn,btn-ghost">
-            <graphic>
-              <Region styleClass="icon,icon-close,icon-sm"/>
-            </graphic>
-          </Button>
-        </HBox>
-        <Label fx:id="notifTitleFunded" styleClass="notif-title" wrapText="true" text="The Book Set for Sara is fully funded"/>
-        <Label styleClass="notif-body" wrapText="true" text="Your $15 helped make it happen."/>
-      </VBox>
-      </VBox>
+      </HBox>-->
+      <VBox fx:id="notificationList" styleClass="list-stack"/>
       </VBox>
       </content>
     </ScrollPane>

@@ -1,5 +1,37 @@
 /* Notifications.css - screen styles. Everything shared lives in base.css. */
 @import "base.css";
 
+.notif-card {
+-fx-padding: 10 16 14 16;
+-fx-spacing: 5;
+}
+.notif-card .btn-ghost {
+-fx-min-width: 20;
+-fx-pref-width: 20;
+-fx-padding: 0 2 0 2;
+}
 .notif-card .icon-close { -fx-background-color: -muted-2; }
 .btn-ghost:hover .icon-close { -fx-background-color: -ink-soft; }
+
+.notif-title {
+-fx-font-family: "Segoe UI";
+-fx-font-size: 17;
+-fx-font-weight: bold;
+-fx-text-fill: -ink;
+}
+.notif-body {
+-fx-font-size: 13;
+-fx-text-fill: -muted;
+}
+.notif-card .tag {
+-fx-font-size: 10;
+-fx-padding: 2 8 2 8;
+}
+.notif-card .tag.tag-contribute {
+-fx-background-color: -green-pill;
+-fx-text-fill: -green-pill-ink;
+}
+.notif-card .tag.tag-gift {
+-fx-background-color: -pink-pill;
+-fx-text-fill: -pink-pill-ink;
+}
