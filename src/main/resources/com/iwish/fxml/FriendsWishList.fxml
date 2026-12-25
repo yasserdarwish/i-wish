@@ -3,114 +3,76 @@
 <?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.FriendsWishListController" styleClass="page,screen-friends" prefWidth="1280" prefHeight="800">
-  <stylesheets>
-    <URL value="@FriendsWishList.css"/>
-  </stylesheets>
-  <fx:include source="Sidebar.fxml" fx:id="sidebar"/>
-  <VBox styleClass="main" HBox.hgrow="ALWAYS">
-    <HBox styleClass="topbar">
-      <Label styleClass="crumb-muted" text="My workspace"/>
-      <Label styleClass="crumb-sep" text="›"/>
-      <Label fx:id="topbarTitle" styleClass="crumb-now" text="Friends"/>
-      <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-      <HBox styleClass="topbar-right">
-        <StackPane fx:id="bellButton" styleClass="topbar-bell">
-          <Region styleClass="icon,icon-bell,icon-on-white"/>
-          <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT"/>
-        </StackPane>
-        <Region styleClass="topbar-divider"/>
-        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM"/>
-      </HBox>
-    </HBox>
-    <ScrollPane fx:id="contentScroll" styleClass="content-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-      <content>
-      <VBox styleClass="content">
-      <HBox>
-        <Button styleClass="btn,btn-link" fx:id="backButton" contentDisplay="LEFT" text="Back to friends">
-          <graphic>
-            <Region styleClass="icon,icon-arrow-left"/>
-          </graphic>
-        </Button>
-      </HBox>
-      <HBox fx:id="friendBanner" styleClass="friend-hero">
-        <Label styleClass="friend-hero-avatar" text="SA"/>
-        <VBox spacing="3">
-          <Label fx:id="friendName" styleClass="friend-hero-title" text="Sara’s Wish List"/>
-          <Label styleClass="friend-hero-sub" text="Chip in together and keep the gift a surprise."/>
-        </VBox>
-      </HBox>
-      <HBox fx:id="friendWishRow" spacing="18">
-      <VBox fx:id="cardHeadphones" styleClass="wish-card,wish-card-lg">
-        <Region styleClass="wish-photo,wish-photo-lg,photo-headphones"/>
-        <VBox styleClass="wish-body">
-          <Label fx:id="titleHeadphones" styleClass="wish-title" wrapText="true" text="Wireless Headphones"/>
-          <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$120"/>
-            <Label styleClass="wish-price" text="USD"/>
-          </HBox>
-          <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$55"/>
-            <Label styleClass="wish-price" text="of $120"/>
-            <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-            <Label fx:id="percentHeadphones" styleClass="wish-percent" text="46%"/>
-          </HBox>
-          <ProgressBar fx:id="progressHeadphones" progress="0.46" styleClass="progress-bar"/>
-          <Label fx:id="noteHeadphones" styleClass="wish-note" text="$65 remaining"/>
-        </VBox>
-        <VBox styleClass="wish-body">
-          <Button maxWidth="Infinity" styleClass="btn,btn-primary" fx:id="contributeHeadphones" contentDisplay="LEFT" text="Contribute">
-            <graphic>
-              <Region styleClass="icon,icon-heart"/>
-            </graphic>
-          </Button>
-          <Button maxWidth="Infinity" styleClass="btn,btn-secondary" fx:id="secretChatHeadphones" contentDisplay="LEFT" text="Join Secret Chat">
-            <graphic>
-              <Region styleClass="icon,icon-lock"/>
-            </graphic>
-          </Button>
-        </VBox>
-      </VBox>
-      <VBox fx:id="cardBooks" styleClass="wish-card,wish-card-lg">
-        <Region styleClass="wish-photo,wish-photo-lg,photo-books"/>
-        <VBox styleClass="wish-body">
-          <Label fx:id="titleBooks" styleClass="wish-title" wrapText="true" text="The Weekend Book Set"/>
-          <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$50"/>
-            <Label styleClass="wish-price" text="USD"/>
-          </HBox>
-          <HBox spacing="4" alignment="BASELINE_LEFT">
-            <Label styleClass="wish-price-strong" text="$50"/>
-            <Label styleClass="wish-price" text="of $50"/>
-            <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-            <Label fx:id="percentBooks" styleClass="wish-percent,wish-percent-done" text="100%"/>
-          </HBox>
-          <ProgressBar fx:id="progressBooks" progress="1.00" styleClass="progress-bar,progress-done"/>
-          <Label fx:id="noteBooks" styleClass="wish-note-done" text="Fully funded!"/>
-        </VBox>
-        <VBox styleClass="wish-body">
-          <Button maxWidth="Infinity" styleClass="btn,btn-primary" fx:id="contributeBooks" contentDisplay="LEFT" text="Contribute">
-            <graphic>
-              <Region styleClass="icon,icon-heart"/>
-            </graphic>
-          </Button>
-          <Button maxWidth="Infinity" styleClass="btn,btn-secondary" fx:id="secretChatBooks" contentDisplay="LEFT" text="Join Secret Chat">
-            <graphic>
-              <Region styleClass="icon,icon-lock"/>
-            </graphic>
-          </Button>
-        </VBox>
-      </VBox>
-      </HBox>
-      </VBox>
-      </content>
-    </ScrollPane>
-  </VBox>
+<HBox prefHeight="800" prefWidth="1280" styleClass="page,screen-friends" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.FriendsWishListController">
+
+    <stylesheets>
+        <URL value="@FriendsWishList.css" />
+    </stylesheets>
+
+    <fx:include fx:id="sidebar" source="Sidebar.fxml" />
+
+    <VBox styleClass="main" HBox.hgrow="ALWAYS">
+
+        <!-- Topbar -->
+        <HBox styleClass="topbar">
+            <Label styleClass="crumb-muted" text="My workspace" />
+            <Label styleClass="crumb-sep" text="›" />
+            <Label fx:id="topbarTitle" styleClass="crumb-now" text="Friends" />
+
+            <Region minWidth="0" HBox.hgrow="ALWAYS" />
+
+            <HBox styleClass="topbar-right">
+                <StackPane fx:id="bellButton" styleClass="topbar-bell">
+                    <Region styleClass="icon,icon-bell,icon-on-white" />
+                    <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT" />
+                </StackPane>
+
+                <Region styleClass="topbar-divider" />
+
+                <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM" />
+            </HBox>
+        </HBox>
+
+        <ScrollPane fx:id="contentScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+
+            <content>
+                <VBox spacing="20" styleClass="content">
+
+                    <HBox>
+                        <Button fx:id="backButton" onAction="#onBackToFriends" styleClass="btn,btn-link" text="Back to friends">
+                            <graphic>
+                                <Region styleClass="icon,icon-arrow-left" />
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <!-- Selected friend information -->
+                    <HBox fx:id="friendBanner" styleClass="friend-hero">
+
+                        <Label fx:id="friendAvatar" styleClass="friend-hero-avatar" text="SA" />
+
+                        <VBox spacing="3">
+                            <Label fx:id="friendName" styleClass="friend-hero-title" text="Friend's Wish List" />
+
+                            <Label styleClass="friend-hero-sub" text="Chip in together and keep the gift a surprise." />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Loading / Empty / Error messages -->
+                    <Label fx:id="statusLabel" text="Loading wishlist..." />
+
+                    <!-- Dynamic wishlist cards -->
+                    <FlowPane fx:id="wishListFlow" hgap="18" prefWrapLength="1000" styleClass="wish-list-flow" vgap="18" />
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </VBox>
 </HBox>

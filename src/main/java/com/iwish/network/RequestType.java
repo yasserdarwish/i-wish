@@ -38,10 +38,10 @@ public enum RequestType {
     MARK_NOTIFICATION_READ,
 
     // Wish lists
-    CREATE_WISHLIST,
     ADD_WISHLIST_ITEM,
     REMOVE_WISHLIST_ITEM,
     GET_WISHLIST,
+    GET_WISHLIST_ITEMS_IDS,
 
     // Contributions
     CONTRIBUTE_TO_ITEM,
