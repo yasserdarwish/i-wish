@@ -15,7 +15,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import com.iwish.service.ChatService;
-public class SidebarController {
+import java.util.ResourceBundle;
+import javafx.fxml.Initializable;
+import javafx.scene.layout.VBox;
+
+public class SidebarController implements Initializable {
 
     @FXML
     private HBox userRow;
@@ -28,6 +32,12 @@ public class SidebarController {
 
     @FXML
     private Label sidebarAvatar;
+    @FXML
+    private VBox sidebarRoot;
+    @FXML
+    private Label sidebarUserRole;
+    @FXML
+    private Label signOutLabel;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -94,7 +104,8 @@ public class SidebarController {
 
         System.out.println("Successfully navigated to: " + fxmlPath);
     }
-  
+    
+    @FXML
     private void signOut() throws IOException {
 
         Session.clear();
