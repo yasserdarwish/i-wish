@@ -27,8 +27,7 @@ NetworkManager.getInstance().setOnEvent(ChatService::handleEvent);
             System.out.println("Could not connect to server");
         }
         
-       // scene = new Scene(loadFXML("fxml/MyWishList"), 1280, 800);
-       scene = new Scene(loadFXML("fxml/Register"), 1280, 800);
+        scene = new Scene(loadFXML("fxml/SignIn"), 1280, 800);
         stage.setScene(scene);
         stage.show();
     }

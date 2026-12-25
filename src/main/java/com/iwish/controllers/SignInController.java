@@ -94,6 +94,7 @@ public class SignInController implements Initializable {
                 try {
                     Session.setCurrentUser(JsonUtil.fromJson(response.getData(), User.class));
                     App.setRoot("fxml/MyWishList");
+                    System.out.println("User: " + Session.getUsername());
                 } catch (IOException ex) {
                     System.getLogger(SignInController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }

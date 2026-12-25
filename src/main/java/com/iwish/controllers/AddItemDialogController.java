@@ -5,8 +5,12 @@
 package com.iwish.controllers;
 
 import com.iwish.model.Item;
+import com.iwish.model.Response;
+import com.iwish.model.User;
 import com.iwish.network.NetworkManager;
 import com.iwish.service.ItemService;
+import com.iwish.service.WishService;
+import com.iwish.util.Session;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -54,6 +58,9 @@ public class AddItemDialogController implements Initializable {
     @FXML
     private VBox itemGrid;
 
+    private List<Integer> addedItemIds;
+    private String currentUser = Session.getCurrentUser().getUserName();
+
     /**
      * Initializes the controller class.
      */
@@ -81,21 +88,13 @@ public class AddItemDialogController implements Initializable {
             @Override
             protected List<Item> call() throws Exception {
 
-                System.out.println("Background thread started");
-
-                System.out.println("Connecting to server...");
-
-                NetworkManager.getInstance()
-                        .connect("127.0.0.1", 5005);
-
-                System.out.println("Connected successfully!");
-
-                System.out.println("Requesting items...");
-
                 List<Item> items = ItemService.getAllItems();
-
                 System.out.println("Items received: " + items.size());
 
+                // Get current user's wishlist item IDs
+                addedItemIds = WishService.getItemIds(currentUser);
+
+                System.out.println("Wishlist IDs: " + addedItemIds);
                 return items;
             }
         };
@@ -106,8 +105,6 @@ public class AddItemDialogController implements Initializable {
         });
 
         task.setOnSucceeded(event -> {
-
-            System.out.println("Task succeeded!");
 
             List<Item> items = task.getValue();
 
@@ -139,13 +136,53 @@ public class AddItemDialogController implements Initializable {
         thread.start();
     }
 
-    private void handleAddItem(Item item) {
-        // To Do add to wish list
+    private void handleAddItem(Item item, HBox card, Button addButton) {
+
+        if (currentUser == null) {
+            statusLabel.setText("Please sign in again before adding items.");
+            return;
+        }
+
+        addButton.setDisable(true);
+        statusLabel.setText("Adding " + item.getName() + "...");
+
+        Task<Void> addTask = new Task<>() {
+            @Override
+            protected Void call() throws Exception {
+                WishService.addItem(currentUser, item.getId());
+                return null;
+            }
+        };
+
+        addTask.setOnSucceeded(event -> {
+            addedItemIds.add(item.getId());
+
+            int idx = card.getChildren().indexOf(addButton);
+            if (idx >= 0) {
+                Label addedLabel = new Label("Added");
+                addedLabel.getStyleClass().addAll("tag", "tag-buyer");
+                card.getChildren().set(idx, addedLabel);
+            }
+        });
+
+        addTask.setOnFailed(event -> {
+            addButton.setDisable(false);
+            Throwable error = addTask.getException();
+            statusLabel.setText(
+                    (error != null && error.getMessage() != null)
+                    ? error.getMessage()
+                    : "Failed to add item."
+            );
+        });
+
+        Thread thread = new Thread(addTask);
+        thread.setDaemon(true);
+        thread.start();
     }
 
     private boolean isItemAdded(Item item) {
-        // To Do check if added to wish list
-        return true;
+
+        return item != null && addedItemIds.contains(item.getId());
     }
 
     // ---------- HELPERS ----------
@@ -159,60 +196,60 @@ public class AddItemDialogController implements Initializable {
         return b;
     }
 
-   private Image loadImage(String imagePath, double size) {
+    private Image loadImage(String imagePath, double size) {
 
-    if (imagePath == null || imagePath.isBlank()) {
-        return null;
-    }
-
-    try {
-        String url;
-
-        if (imagePath.startsWith("http://")
-                || imagePath.startsWith("https://")) {
-
-            url = imagePath;
-
-        } else {
-
-            String fileName = Paths.get(imagePath)
-                    .getFileName().toString();
-
-            Path sharedImage = (Path) Paths.get(
-                    "\\\\DESKTOP-4RQ6PSJ\\images",
-                    fileName
-            );
-
-            if (!Files.exists(sharedImage)) {
-                System.out.println(
-                        "Image not found: " + sharedImage
-                );
-                return null;
-            }
-
-            url = sharedImage.toUri().toString();
-        }
-
-        Image image = new Image(
-                url,
-                size * 2,
-                size * 2,
-                true,
-                true
-        );
-
-        if (image.isError()) {
-            System.out.println("Could not load image: " + url);
+        if (imagePath == null || imagePath.isBlank()) {
             return null;
         }
 
-        return image;
+        try {
+            String url;
 
-    } catch (Exception e) {
-        e.printStackTrace();
-        return null;
+            if (imagePath.startsWith("http://")
+                    || imagePath.startsWith("https://")) {
+
+                url = imagePath;
+
+            } else {
+
+                String fileName = Paths.get(imagePath)
+                        .getFileName().toString();
+
+                Path sharedImage = (Path) Paths.get(
+                        "\\\\DESKTOP-4RQ6PSJ\\images",
+                        fileName
+                );
+
+                if (!Files.exists(sharedImage)) {
+                    System.out.println(
+                            "Image not found: " + sharedImage
+                    );
+                    return null;
+                }
+
+                url = sharedImage.toUri().toString();
+            }
+
+            Image image = new Image(
+                    url,
+                    size * 2,
+                    size * 2,
+                    true,
+                    true
+            );
+
+            if (image.isError()) {
+                System.out.println("Could not load image: " + url);
+                return null;
+            }
+
+            return image;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
-}
 
     private HBox buildRows(Item item) {
         Region thumbnail = buildThumb(item.getImage());
@@ -247,7 +284,7 @@ public class AddItemDialogController implements Initializable {
             Button addButton = iconButton("icon-plus", "btn-ghost");
 
             addButton.setOnAction(event -> {
-                handleAddItem(item);
+                handleAddItem(item, card, addButton);
             });
 
             card.getChildren().add(addButton);
