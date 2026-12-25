@@ -92,11 +92,9 @@ public class SignInController implements Initializable {
                         JsonUtil.fromJson(response.getData().get("data"), User.class)
                 );
                 try {
-                    System.out.println(response.getData());
                     Session.setCurrentUser(JsonUtil.fromJson(response.getData(), User.class));
-                    System.out.println("obj=" + Session.getCurrentUser());
-                    System.out.println("name=" + Session.getUsername());
                     App.setRoot("fxml/MyWishList");
+                    System.out.println("User: " + Session.getUsername());
                 } catch (IOException ex) {
                     System.getLogger(SignInController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
@@ -116,7 +114,7 @@ public class SignInController implements Initializable {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Warning");
             alert.setHeaderText(null);
-            alert.setContentText("Erorr Signing you in");
+            alert.setContentText("Connection Error. Please connect to server");
             alert.showAndWait();
 
             task.getException().printStackTrace();

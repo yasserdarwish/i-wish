@@ -2,6 +2,7 @@
 package com.iwish.controllers;
 
 import com.iwish.App;
+import com.iwish.util.Session;
 import java.io.IOException;
 import java.net.URL;
 
@@ -27,6 +28,12 @@ public class SidebarController {
 
     @FXML
     private Label sidebarAvatar;
+    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        sidebarUserName.setText(Session.getUsername());
+        sidebarAvatar.setText(Session.getInitials());
+    }    
 
     @FXML
     private void openWishlist() throws IOException {
@@ -90,8 +97,7 @@ public class SidebarController {
   
     private void signOut() throws IOException {
 
-        // TODO:
-        // 1. Clear current user session
+        Session.clear();
         navigateTo("/com/iwish/fxml/SignIn.fxml");
     }
 

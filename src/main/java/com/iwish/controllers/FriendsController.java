@@ -2,9 +2,11 @@ package com.iwish.controllers;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.iwish.App;
 import com.iwish.model.Response;
 import com.iwish.network.NetworkManager;
 import com.iwish.service.FriendshipService;
+import com.iwish.util.Session;
 import java.io.IOException;
 
 import java.net.URL;
@@ -59,7 +61,7 @@ public class FriendsController implements Initializable {
         friendSearchField.textProperty().addListener(
                 (obs, oldValue, newValue) -> searchFriends(newValue)
         );
-        setCurrentUsername("malak_test");
+        setCurrentUsername(Session.getUsername());
     }
 
     @FXML
@@ -79,8 +81,6 @@ public class FriendsController implements Initializable {
         Task<Response> task = new Task<>() {
             @Override
             protected Response call() throws Exception {
-                NetworkManager.getInstance()
-                        .connect("127.0.0.1", 5005);
                 return FriendshipService.getFriends(currentUsername);
             }
         };
@@ -157,11 +157,27 @@ public class FriendsController implements Initializable {
                         viewButton, chatButton, removeButton
                 );
                 viewButton.setOnAction(event -> {
-                    System.out.println("Open wishlist of: " + username);
+
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/com/iwish/fxml/FriendsWishList.fxml")
+                        );
+
+                        Parent root = loader.load();
+
+                        FriendsWishListController controller = loader.getController();
+                        controller.setFriendUsername(username);
+
+                        Stage stage = (Stage) viewButton.getScene().getWindow();
+                        stage.setScene(new Scene(root));
+
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
                 });
 
                 chatButton.setOnAction(event -> {
-                    System.out.println("Open chat with: " + username);
+
                 });
                 removeButton.setOnAction(event -> {
                     deleteFriend(username);
@@ -185,84 +201,85 @@ public class FriendsController implements Initializable {
 
     private void deleteFriend(String friendUsername) {
 
-    try {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/iwish/fxml/DeleteUserDialog.fxml"));
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/iwish/fxml/DeleteUserDialog.fxml"));
 
-        Parent root = loader.load();
+            Parent root = loader.load();
 
-        DeleteUserDialogController dialog = loader.getController();
-        dialog.setFriend(currentUsername, friendUsername, this::loadFriends);
+            DeleteUserDialogController dialog = loader.getController();
+            dialog.setFriend(currentUsername, friendUsername, this::loadFriends);
 
-        Window owner = friendList.getScene().getWindow();
+            Window owner = friendList.getScene().getWindow();
 
-        Stage stage = new Stage(StageStyle.TRANSPARENT);
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.initOwner(owner);
+            Stage stage = new Stage(StageStyle.TRANSPARENT);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(owner);
 
-        Scene scene = new Scene(root);
-        scene.setFill(Color.TRANSPARENT);
-        stage.setScene(scene);
+            Scene scene = new Scene(root);
+            scene.setFill(Color.TRANSPARENT);
+            stage.setScene(scene);
 
-        // Cover the app window once the dialog is shown
-        stage.setOnShown(e -> {
-            Scene ownerScene = owner.getScene();
+            // Cover the app window once the dialog is shown
+            stage.setOnShown(e -> {
+                Scene ownerScene = owner.getScene();
 
-            stage.setX(owner.getX() + ownerScene.getX());
-            stage.setY(owner.getY() + ownerScene.getY());
-            stage.setWidth(ownerScene.getWidth());
-            stage.setHeight(ownerScene.getHeight());
-        });
+                stage.setX(owner.getX() + ownerScene.getX());
+                stage.setY(owner.getY() + ownerScene.getY());
+                stage.setWidth(ownerScene.getWidth());
+                stage.setHeight(ownerScene.getHeight());
+            });
 
-        stage.showAndWait();
+            stage.showAndWait();
 
-    } catch (IOException e) {
-        e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
-}
 
-   private void addFriend() {
+    private void addFriend() {
 
-    try {
+        try {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource(
-                        "/com/iwish/fxml/AddFriendDialog.fxml"
-                )
-        );
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/iwish/fxml/AddFriendDialog.fxml"
+                    )
+            );
 
-        Parent root = loader.load();
+            Parent root = loader.load();
 
-        AddFriendDialogController dialog = loader.getController();
+            AddFriendDialogController dialog = loader.getController();
 
-        dialog.setUserName(currentUsername);
+            dialog.setUserName(currentUsername);
 
-        Window owner = friendList.getScene().getWindow();
-        
-         Stage stage = new Stage(StageStyle.TRANSPARENT);
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.initOwner(owner);
+            Window owner = friendList.getScene().getWindow();
 
-        Scene scene = new Scene(root);
-        scene.setFill(Color.TRANSPARENT);
-        stage.setScene(scene);
+            Stage stage = new Stage(StageStyle.TRANSPARENT);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(owner);
 
-        // Cover the app window once the dialog is shown
-        stage.setOnShown(e -> {
-            Scene ownerScene = owner.getScene();
+            Scene scene = new Scene(root);
+            scene.setFill(Color.TRANSPARENT);
+            stage.setScene(scene);
 
-            stage.setX(owner.getX() + ownerScene.getX());
-            stage.setY(owner.getY() + ownerScene.getY());
-            stage.setWidth(ownerScene.getWidth());
-            stage.setHeight(ownerScene.getHeight());
-        });
+            // Cover the app window once the dialog is shown
+            stage.setOnShown(e -> {
+                Scene ownerScene = owner.getScene();
 
-        stage.showAndWait();
+                stage.setX(owner.getX() + ownerScene.getX());
+                stage.setY(owner.getY() + ownerScene.getY());
+                stage.setWidth(ownerScene.getWidth());
+                stage.setHeight(ownerScene.getHeight());
+            });
 
-    } catch (IOException e) {
-        e.printStackTrace();
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
-}
+
     // Search friends
     private void searchFriends(String keyword) {
 
