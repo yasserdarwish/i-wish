@@ -94,11 +94,11 @@ public class SidebarController {
 
         System.out.println("Successfully navigated to: " + fxmlPath);
     }
-
-    @FXML
+  
     private void signOut() throws IOException {
 
         Session.clear();
         navigateTo("/com/iwish/fxml/SignIn.fxml");
     }
+
 }

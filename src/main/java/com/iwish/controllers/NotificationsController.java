@@ -68,7 +68,9 @@ public class NotificationsController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+
         topAvatar.setText(Session.getInitials());
+
         markAllReadButton.setOnAction(e -> markAllRead());
         loadNotifications();
     }
