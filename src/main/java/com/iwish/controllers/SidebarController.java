@@ -11,7 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-
+import com.iwish.service.ChatService;
 public class SidebarController {
 
     @FXML
@@ -68,6 +68,8 @@ public class SidebarController {
 
         // Load the complete screen (including its sidebar)
         FXMLLoader loader = new FXMLLoader(resource);
+        //Prevents incoming messages from updating the old chat screen after navigation.
+        ChatService.setOnMessage(null);
         Parent screen = loader.load();
 
         // Get the current scene

@@ -6,8 +6,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
+import com.iwish.service.ChatService;
 
 /**
  * JavaFX App
@@ -19,6 +19,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         
+NetworkManager.getInstance().setOnEvent(ChatService::handleEvent);
         try{
             NetworkManager.getInstance().connect("localhost", 5005);
             System.out.println("Connected successfully");
@@ -42,9 +43,12 @@ public class App extends Application {
         }
     }
 
-    public static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
+  public static void setRoot(String fxml) throws IOException {
+
+    ChatService.setOnMessage(null);
+
+    scene.setRoot(loadFXML(fxml));
+}
 
     private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));

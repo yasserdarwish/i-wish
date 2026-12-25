@@ -4,8 +4,10 @@
  */
 package com.iwish.controllers;
 
+import com.iwish.models.ChatMessage;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -15,6 +17,19 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import java.io.IOException;
+import javafx.application.Platform;
+import javafx.geometry.Pos;
+import com.iwish.service.ChatService;
+import com.iwish.model.Response;
+import com.iwish.util.Session;
+import com.iwish.model.User;
+import java.util.List;
+import javafx.concurrent.Task;
+import javafx.scene.layout.Region;
+import com.iwish.App;
+import java.util.TreeSet;
+import com.iwish.models.GiftChat;
 
 /**
  * FXML Controller class
@@ -23,12 +38,83 @@ import javafx.scene.layout.VBox;
  */
 public class DirectChatController implements Initializable {
 
+    private String selectedReceiver;//who i am sending to 
+    private static String requestedReceiver;
+    private String username = Session.getUsername();
+    private final TreeSet<Integer> displayedMessageIds = new TreeSet<>();
+
+    static HBox createGiftRow(GiftChat group, Runnable action) {
+
+        HBox row = new HBox();
+        row.getStyleClass().add("conv-item");
+
+        StackPane iconBox = new StackPane();
+        iconBox.getStyleClass().add("conv-icon");
+
+        Region icon = new Region();
+
+        icon.getStyleClass().addAll(
+                "icon", "icon-gift", "icon-sm", "icon-brand"
+        );
+
+        iconBox.getChildren().add(icon);
+
+        Label name = new Label("Gift Chat: " + group.getGiftName());
+        name.getStyleClass().add("conv-title");
+
+        Label subtitle = new Label("For " + group.getRecipient());
+        subtitle.getStyleClass().add("conv-sub");
+
+        VBox details = new VBox(1, name, subtitle);
+
+        row.getChildren().addAll(iconBox, details);
+
+        row.setOnMouseClicked(event -> action.run());
+
+        return row;
+    }
+
+    private void loadGiftChats() {
+
+        Task<List<GiftChat>> task = new Task<>() {
+
+            @Override
+            protected List<GiftChat> call() throws Exception {
+                return ChatService.getGiftChats();
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            for (GiftChat group : task.getValue()) {
+
+                HBox row = createGiftRow(group, () -> {
+
+                    try {
+                        SecretGiftChatController.openGroup(
+                                group.getGroupId());
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
+                });
+
+                conversationList.getChildren().add(row);
+            }
+        });
+
+        task.setOnFailed(event -> {
+            chatStatus.setText("Could not load gift groups");
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
     @FXML
     private Label topbarTitle;
     @FXML
     private StackPane bellButton;
-    @FXML
-    private Label topAvatar;
     @FXML
     private ScrollPane contentScroll;
     @FXML
@@ -46,8 +132,6 @@ public class DirectChatController implements Initializable {
     @FXML
     private HBox convNour;
     @FXML
-    private Label chatTitle;
-    @FXML
     private Label chatStatus;
     @FXML
     private VBox messageStream;
@@ -57,13 +141,258 @@ public class DirectChatController implements Initializable {
     private TextField messageField;
     @FXML
     private Button sendButton;
+    @FXML
+    private Label senderInitials;
+    @FXML
+    private Label giftName;
+    @FXML
+    private Label receiverName;
+    @FXML
+    private Label Receiver2Name;
+    @FXML
+    private Label receiverNameTitle;
+    @FXML
+    private Label receiverNameChat;
+    @FXML
+    private Label message;
 
     /**
      * Initializes the controller class.
      */
+    private void addMessageBubble(
+            int messageId, String sender, String text) {
+        if (!displayedMessageIds.add(messageId)) {
+            return;
+        }
+        HBox row = new HBox();
+
+        if (sender.equals(username)) {
+            row.setAlignment(Pos.CENTER_RIGHT);
+        } else {
+            row.setAlignment(Pos.CENTER_LEFT);
+        }
+
+        Label messageLabel = new Label(text);
+
+        messageLabel.setWrapText(true);
+        messageLabel.setMaxWidth(400);
+        messageLabel.getStyleClass().add("bubble-text");
+
+        VBox bubble = new VBox(messageLabel);
+        bubble.getStyleClass().add("bubble-in");
+
+        row.getChildren().add(bubble);
+
+        int position = displayedMessageIds.headSet(messageId).size();
+        messageStream.getChildren().add(position, row);
+    }
+
+    private void loadPrivateHistory(String friendUsername) {
+
+        Task<List<ChatMessage>> task = new Task<>() {
+
+            @Override
+            protected List<ChatMessage> call() throws Exception {
+                return ChatService.getPrivateMessages(friendUsername);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            if (!friendUsername.equals(selectedReceiver)) {
+                return;
+            }
+
+            for (ChatMessage message : task.getValue()) {
+
+                addMessageBubble(
+                        message.getMessageId(),
+                        message.getSender(),
+                        message.getMessage()
+                );
+            }
+        });
+
+        task.setOnFailed(event
+                -> task.getException().printStackTrace());
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void selectFriend(String friendUsername, String friendName) {
+
+        if (friendUsername.equals(username)) {
+            return;
+        }
+
+        if (friendUsername.equals(selectedReceiver)) {
+            return;
+        }
+
+        selectedReceiver = friendUsername;
+
+        messageStream.getChildren().clear();
+        displayedMessageIds.clear();
+
+        receiverNameTitle.setText(friendName);
+
+        loadPrivateHistory(friendUsername);
+    }
+
+    private void displayMessage(ChatMessage incoming) {
+
+        Platform.runLater(() -> {
+
+            if (incoming.getType().equals("DIRECT")
+                    && incoming.getConversationId().equals(selectedReceiver)) {
+
+                addMessageBubble(
+                        incoming.getMessageId(),
+                        incoming.getSender(),
+                        incoming.getMessage()
+                );
+            }
+        });
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+
+        messageStream.getChildren().clear();
+
+        ChatService.setOnMessage(this::displayMessage);
+
+        conversationList.getChildren().removeAll(
+                convGift, convOmar, convNour
+        );
+
+        receiverNameTitle.setText("Select a conversation");
+
+        if (username != null && !username.isBlank()) {
+
+            loadFriends(requestedReceiver);
+            loadGiftChats();
+        }
+    }
+
+    @FXML
+    private void send(ActionEvent event) {
+
+        String message = messageField.getText();
+
+        if (selectedReceiver == null || message.isBlank()) {
+            return;
+        }
+
+        try {
+
+            Response response = ChatService.sendMessage(
+                    "DIRECT", selectedReceiver, message
+            );
+
+            if (response.isSuccess()) {
+
+                addMessageBubble(
+                        response.getData().get("messageId").getAsInt(),
+                        username,
+                        message
+                );
+                messageField.clear();
+
+            } else {
+                System.out.println(response.getMessage());
+            }
+
+        } catch (IOException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
+    static HBox createFriendRow(String friendUsername, Runnable action) {
+        HBox row = new HBox();
+        row.getStyleClass().add("conv-item");
+
+        StackPane iconBox = new StackPane();
+        iconBox.getStyleClass().add("conv-icon");
+
+        Region icon = new Region();
+        icon.getStyleClass().addAll(
+                "icon", "icon-chat", "icon-sm", "icon-brand"
+        );
+
+        iconBox.getChildren().add(icon);
+
+        Label name = new Label(friendUsername);
+        name.getStyleClass().add("conv-title");
+
+        Label subtitle = new Label("Direct message");
+        subtitle.getStyleClass().add("conv-sub");
+
+        VBox details = new VBox(1, name, subtitle);
+
+        row.getChildren().addAll(iconBox, details);
+
+        row.setOnMouseClicked(event -> action.run());
+
+        return row;
+    }
+
+    private void addFriendConversation(User friend) {
+
+        String name = friend.getUserName();
+
+        HBox row = createFriendRow(name,
+                () -> selectFriend(name, name));
+
+        conversationList.getChildren().add(row);
+    }
+
+    private void loadFriends(String receiverToOpen) {
+
+        Task<List<User>> task = new Task<>() {
+
+            @Override
+            protected List<User> call() throws Exception {
+                return ChatService.getChatFriends(username);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            for (User friend : task.getValue()) {
+
+                addFriendConversation(friend);
+
+                if (friend.getUserName().equals(receiverToOpen)) {
+                    selectFriend(
+                            friend.getUserName(),
+                            friend.getUserName()
+                    );
+                }
+            }
+        });
+
+        task.setOnFailed(event -> {
+            chatStatus.setText("Could not load friends");
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    public static void openConversation(String friendUsername)
+            throws IOException {
+
+        requestedReceiver = friendUsername;
+
+        try {
+            App.setRoot("fxml/DirectChat");
+        } finally {
+            requestedReceiver = null;
+        }
+    }
 }
