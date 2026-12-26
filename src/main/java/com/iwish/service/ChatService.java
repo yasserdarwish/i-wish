@@ -16,6 +16,7 @@ import com.google.gson.JsonElement;
 import java.util.ArrayList;
 import com.iwish.models.GiftChat;
 import com.google.gson.JsonArray;
+
 public class ChatService {
 
     public static List<User> getChatFriends(String username)
@@ -110,7 +111,8 @@ public class ChatService {
                 : 0;
 
         ChatMessage chatMessage = new ChatMessage(
-                messageId, type, conversationId, sender, message
+                messageId, type, conversationId, sender, message,
+                readSentAt(data)
         );
         Consumer<ChatMessage> callback = onMessage;
 
@@ -148,7 +150,8 @@ public class ChatService {
                     "DIRECT",
                     destination,
                     item.get("sender").getAsString(),
-                    item.get("message").getAsString()
+                    item.get("message").getAsString(),
+                    readSentAt(item)
             ));
         }
 
@@ -218,10 +221,24 @@ public class ChatService {
                     "GROUP",
                     groupId,
                     msg.get("sender").getAsString(),
-                    msg.get("message").getAsString()
+                    msg.get("message").getAsString(),
+                    readSentAt(msg)
             ));
         }
 
         return messages;
+    }
+
+    public static Long readSentAt(JsonObject data) {
+
+        JsonElement value = data == null
+                ? null
+                : data.get("sentAt");
+
+        if (value == null || value.isJsonNull()) {
+            return null;
+        }
+
+        return value.getAsLong();
     }
 }

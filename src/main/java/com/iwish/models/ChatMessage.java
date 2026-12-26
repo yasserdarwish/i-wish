@@ -7,22 +7,30 @@ public class ChatMessage {
     private final String sender;
     private final String message;
     private final int messageId;
+    private final Long sentAt;
 
     public ChatMessage(String type, String conversationId,
             String sender, String message) {
 
-        this(0, type, conversationId, sender, message);
+        this(0, type, conversationId, sender, message, null);
     }
 
     public ChatMessage(int messageId, String type,
-            String conversationId,
-            String sender, String message) {
+            String conversationId, String sender, String message) {
+
+        this(messageId, type, conversationId, sender, message, null);
+    }
+
+    public ChatMessage(int messageId, String type,
+            String conversationId, String sender,
+            String message, Long sentAt) {
 
         this.messageId = messageId;
         this.type = type;
         this.conversationId = conversationId;
         this.sender = sender;
         this.message = message;
+        this.sentAt = sentAt;
     }
 
     public String getType() {
@@ -40,7 +48,12 @@ public class ChatMessage {
     public String getMessage() {
         return message;
     }
+
     public int getMessageId() {
-    return messageId;
-}
+        return messageId;
+    }
+
+    public Long getSentAt() {
+        return sentAt;
+    }
 }

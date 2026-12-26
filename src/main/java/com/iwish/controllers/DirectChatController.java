@@ -30,6 +30,9 @@ import javafx.scene.layout.Region;
 import com.iwish.App;
 import java.util.TreeSet;
 import com.iwish.models.GiftChat;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 /**
  * FXML Controller class
@@ -160,30 +163,49 @@ public class DirectChatController implements Initializable {
      * Initializes the controller class.
      */
     private void addMessageBubble(
-            int messageId, String sender, String text) {
+            int messageId, String sender, String text, Long sentAt) {
+
         if (!displayedMessageIds.add(messageId)) {
             return;
         }
+
+        boolean isMine = username.equals(sender);
+
         HBox row = new HBox();
 
-        if (sender.equals(username)) {
-            row.setAlignment(Pos.CENTER_RIGHT);
-        } else {
-            row.setAlignment(Pos.CENTER_LEFT);
-        }
+        row.setAlignment(
+                isMine ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT
+        );
 
         Label messageLabel = new Label(text);
 
         messageLabel.setWrapText(true);
         messageLabel.setMaxWidth(400);
-        messageLabel.getStyleClass().add("bubble-text");
+
+        messageLabel.getStyleClass().add(
+                isMine ? "bubble-text-out" : "bubble-text"
+        );
 
         VBox bubble = new VBox(messageLabel);
-        bubble.getStyleClass().add("bubble-in");
 
-        row.getChildren().add(bubble);
+        bubble.getStyleClass().add(
+                isMine ? "bubble-out" : "bubble-in"
+        );
+
+        Label timestampLabel = createTimestampLabel(sentAt);
+
+        VBox messageBox = new VBox(3, bubble, timestampLabel);
+
+        messageBox.setAlignment(
+                isMine ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT
+        );
+
+        messageBox.setFillWidth(false);
+
+        row.getChildren().add(messageBox);
 
         int position = displayedMessageIds.headSet(messageId).size();
+
         messageStream.getChildren().add(position, row);
     }
 
@@ -208,7 +230,8 @@ public class DirectChatController implements Initializable {
                 addMessageBubble(
                         message.getMessageId(),
                         message.getSender(),
-                        message.getMessage()
+                        message.getMessage(),
+                        message.getSentAt()
                 );
             }
         });
@@ -222,7 +245,7 @@ public class DirectChatController implements Initializable {
     }
 
     private void selectFriend(String friendUsername, String friendName) {
-
+sendButton.setDisable(false);
         if (friendUsername.equals(username)) {
             return;
         }
@@ -251,7 +274,8 @@ public class DirectChatController implements Initializable {
                 addMessageBubble(
                         incoming.getMessageId(),
                         incoming.getSender(),
-                        incoming.getMessage()
+                        incoming.getMessage(),
+                        incoming.getSentAt()
                 );
             }
         });
@@ -259,7 +283,7 @@ public class DirectChatController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+sendButton.setDisable(true);
         messageStream.getChildren().clear();
 
         ChatService.setOnMessage(this::displayMessage);
@@ -297,7 +321,8 @@ public class DirectChatController implements Initializable {
                 addMessageBubble(
                         response.getData().get("messageId").getAsInt(),
                         username,
-                        message
+                        message,
+                        ChatService.readSentAt(response.getData())
                 );
                 messageField.clear();
 
@@ -394,5 +419,25 @@ public class DirectChatController implements Initializable {
         } finally {
             requestedReceiver = null;
         }
+    }
+
+    static Label createTimestampLabel(Long sentAt) {
+
+        String time = "Time unavailable";
+
+        if (sentAt != null) {
+
+            DateTimeFormatter formatter = DateTimeFormatter
+                    .ofPattern("dd MMM yyyy, hh:mm a")
+                    .withZone(ZoneId.systemDefault());
+
+            time = formatter.format(Instant.ofEpochMilli(sentAt));
+        }
+
+        Label timestampLabel = new Label(time);
+
+        timestampLabel.getStyleClass().add("message-timestamp");
+
+        return timestampLabel;
     }
 }
