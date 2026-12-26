@@ -9,6 +9,7 @@ import com.iwish.service.WishService;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.concurrent.Task;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -70,13 +71,13 @@ public class DeleteWishDialogController implements Initializable {
     }
 
     @FXML
-    private void onCancel(MouseEvent event) {
+    private void onCancel(ActionEvent event) {
         deleted = false;
         closeDialog();
     }
 
     @FXML
-    private void onRemove(MouseEvent event) {
+    private void onRemove(ActionEvent event) {
         if (currentItem == null || username == null || username.isBlank()) {
             closeDialog();
             return;
