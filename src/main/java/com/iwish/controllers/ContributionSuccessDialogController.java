@@ -1,24 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.iwish.controllers;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
 /**
  * FXML Controller class
  *
  * @author Yasser
  */
 public class ContributionSuccessDialogController implements Initializable {
-
 
     @FXML
     private VBox dialogCard;
@@ -30,12 +26,19 @@ public class ContributionSuccessDialogController implements Initializable {
     private Label successMessage;
     @FXML
     private Button doneButton;
-    /**
-     * Initializes the controller class.
-     */
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        doneButton.setOnAction(e -> closeDialog());
+        closeButton.setOnAction(e -> closeDialog());
+    }
+
+    public void setMessage(String message) {
+        successMessage.setText(message);
+    }
+
+    private void closeDialog() {
+        Stage stage = (Stage) dialogCard.getScene().getWindow();
+        stage.close();
+    }
 }
