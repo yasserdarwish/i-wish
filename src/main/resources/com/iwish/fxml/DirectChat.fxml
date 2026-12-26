@@ -22,10 +22,6 @@
       <Label id="ChatsLabel" fx:id="topbarTitle" styleClass="crumb-now" text="Chats" />
       <Region minWidth="0" HBox.hgrow="ALWAYS" />
       <HBox styleClass="topbar-right">
-        <StackPane fx:id="bellButton" styleClass="topbar-bell">
-          <Region styleClass="icon,icon-bell,icon-on-white" />
-          <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT" />
-        </StackPane>
         <Region styleClass="topbar-divider" />
         <Label id="SenderInitials" fx:id="senderInitials" styleClass="avatar,avatar-pink,avatar-sm" text="LM" />
       </HBox>

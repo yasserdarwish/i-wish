@@ -33,6 +33,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.Window;
 
 /**
  * FXML Controller class
@@ -81,7 +82,7 @@ public class SignInController implements Initializable {
                 return authService.signin(email, password);
             }
         };
-
+        Window owner = signInButton.getScene().getWindow();
         task.setOnSucceeded(e -> {
             signInButton.setDisable(false);
 
@@ -99,11 +100,8 @@ public class SignInController implements Initializable {
                     System.getLogger(SignInController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
             } else {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Login");
-                alert.setHeaderText(null);
-                alert.setContentText(response.getMessage());
-                alert.showAndWait();
+                AlertDialogController.showError(owner, "Login failed", response.getMessage());
+
             }
 
         });
@@ -111,11 +109,7 @@ public class SignInController implements Initializable {
         task.setOnFailed(e -> {
             signInButton.setDisable(false);
 
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Warning");
-            alert.setHeaderText(null);
-            alert.setContentText("Connection Error. Please connect to server");
-            alert.showAndWait();
+            AlertDialogController.showError(owner, "Connection Error", "Could not communicate with the server. Please try again.");
 
             task.getException().printStackTrace();
         });

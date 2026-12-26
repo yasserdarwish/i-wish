@@ -1,4 +1,3 @@
-
 package com.iwish.controllers;
 
 import com.iwish.App;
@@ -21,6 +20,7 @@ import javafx.concurrent.Task;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.VBox;
+import javafx.stage.Window;
 
 public class SidebarController implements Initializable {
 
@@ -41,14 +41,14 @@ public class SidebarController implements Initializable {
     private Label sidebarUserRole;
     @FXML
     private Label signOutLabel;
-    
+
     private final AuthService authService = new AuthService();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         sidebarUserName.setText(Session.getUsername());
         sidebarAvatar.setText(Session.getInitials());
-    }    
+    }
 
     @FXML
     private void openWishlist() throws IOException {
@@ -75,10 +75,6 @@ public class SidebarController implements Initializable {
         navigateTo("/com/iwish/fxml/Notifications.fxml");
     }
 
-    @FXML
-    private void openProfile() throws IOException {
-        navigateTo("/com/iwish/fxml/Profile.fxml");
-    }
 
     private void navigateTo(String fxmlPath) throws IOException {
 
@@ -109,7 +105,7 @@ public class SidebarController implements Initializable {
 
         System.out.println("Successfully navigated to: " + fxmlPath);
     }
-    
+
     @FXML
     private void signOut() throws IOException {
         Task<Response> task = new Task<>() {
@@ -118,7 +114,7 @@ public class SidebarController implements Initializable {
                 return authService.signout();
             }
         };
-        
+        Window owner = userRow.getScene().getWindow();
         task.setOnSucceeded(e -> {
 
             Response response = task.getValue();
@@ -131,21 +127,15 @@ public class SidebarController implements Initializable {
                     System.getLogger(SidebarController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
             } else {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Sign out");
-                alert.setHeaderText(null);
-                alert.setContentText(response.getMessage());
-                alert.showAndWait();
+                AlertDialogController.showError(owner, "SignOut failed", response.getMessage());
+
             }
 
         });
 
         task.setOnFailed(e -> {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Warning");
-            alert.setHeaderText(null);
-            alert.setContentText("Connection Error. Please connect to server");
-            alert.showAndWait();
+            AlertDialogController.showError(owner, "Connection Error", "Could not communicate with the server. Please try again.");
+
         });
 
         Thread thread = new Thread(task);
