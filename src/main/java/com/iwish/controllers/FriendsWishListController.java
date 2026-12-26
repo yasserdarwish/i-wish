@@ -23,6 +23,7 @@ import javafx.scene.control.ScrollPane;
 import com.iwish.model.Item;
 import com.iwish.model.Wish;
 import com.iwish.service.WishService;
+import com.iwish.util.Session;
 import java.io.IOException;
 
 import java.util.List;
@@ -38,6 +39,9 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
 import javafx.concurrent.Task;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -79,21 +83,26 @@ public class FriendsWishListController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+        topAvatar.setText(Session.getInitials());
     }
 
     @FXML
-    private void onBackToFriends(ActionEvent event) {
-        System.out.println("Back button clicked!");
+   private void onBackToFriends(ActionEvent event) {
 
-        try {
-            App.setRoot("fxml/Friends");
-            System.out.println("Friends screen loaded!");
+    try {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/com/iwish/fxml/Friends.fxml")
+        );
 
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+        Parent root = loader.load();
+
+        topAvatar.getScene().setRoot(root);
+
+    } catch (IOException ex) {
+        ex.printStackTrace();
     }
+}
+
 
     public void setFriendUsername(String username) {
 
@@ -258,17 +267,9 @@ public class FriendsWishListController implements Initializable {
             new Dialog().showContribute(window, wish, this::loadWishlist);
         });
 
-
-        Button secretChatButton = new Button("Join Secret Chat");
-        secretChatButton.getStyleClass().addAll(
-                "btn", "btn-secondary"
-        );
-        secretChatButton.setMaxWidth(Double.MAX_VALUE);
-
         VBox actions = new VBox(
                 8,
-                contributeButton,
-                secretChatButton
+                contributeButton
         );
         actions.getStyleClass().add("wish-body");
 

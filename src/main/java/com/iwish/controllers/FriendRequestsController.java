@@ -56,7 +56,7 @@ public class FriendRequestsController implements Initializable {
 
     public void setCurrentUsername(String username) {
         currentUsername = username;
-        topAvatar.setText(initials(username));
+        topAvatar.setText(Session.getInitials());
         loadRequests();
     }
 

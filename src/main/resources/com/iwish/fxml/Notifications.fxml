@@ -1,55 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.NotificationsController" styleClass="page,screen-notifications" prefWidth="1280" prefHeight="800">
+<HBox prefHeight="800" prefWidth="1280" styleClass="page,screen-notifications" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.NotificationsController">
   <stylesheets>
-    <URL value="@Notifications.css"/>
+    <URL value="@Notifications.css" />
   </stylesheets>
-  <fx:include source="Sidebar.fxml" fx:id="sidebar"/>
+  <fx:include fx:id="sidebar" source="Sidebar.fxml" />
   <VBox styleClass="main" HBox.hgrow="ALWAYS">
     <HBox styleClass="topbar">
-      <Label styleClass="crumb-muted" text="My workspace"/>
-      <Label styleClass="crumb-sep" text="›"/>
-      <Label fx:id="topbarTitle" styleClass="crumb-now" text="Notifications"/>
-      <Region HBox.hgrow="ALWAYS" minWidth="0"/>
+      <Label styleClass="crumb-muted" text="My workspace" />
+      <Label styleClass="crumb-sep" text="›" />
+      <Label fx:id="topbarTitle" styleClass="crumb-now" text="Notifications" />
+      <Region minWidth="0" HBox.hgrow="ALWAYS" />
       <HBox styleClass="topbar-right">
-        <StackPane fx:id="bellButton" styleClass="topbar-bell">
-          <Region styleClass="icon,icon-bell,icon-on-white"/>
-          <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT"/>
-        </StackPane>
-        <Region styleClass="topbar-divider"/>
-        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM"/>
+        <Region styleClass="topbar-divider" />
+        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM" />
       </HBox>
     </HBox>
-    <ScrollPane fx:id="contentScroll" styleClass="content-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+    <ScrollPane fx:id="contentScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
       <content>
       <VBox styleClass="content">
       <HBox styleClass="page-head">
         <VBox styleClass="page-head-text">
-          <Label fx:id="pageTitle" styleClass="h1" text="Notifications"/>
-          <Label fx:id="pageSubtitle" styleClass="subtitle" text="Good news, little surprises, and gifts made possible together."/>
+          <Label fx:id="pageTitle" styleClass="h1" text="Notifications" />
+          <Label fx:id="pageSubtitle" styleClass="subtitle" text="Good news, little surprises, and gifts made possible together." />
         </VBox>
-        <Region HBox.hgrow="ALWAYS" minWidth="0"/>
-        <Button styleClass="btn,btn-secondary" fx:id="markAllReadButton" contentDisplay="LEFT" text="Mark all as read">
-          <graphic>
-            <Region styleClass="icon,icon-check"/>
-          </graphic>
-        </Button>
+        <Region minWidth="0" HBox.hgrow="ALWAYS" />
       </HBox>
 <!--      <HBox styleClass="chip-row">
         <Label fx:id="filterChip0" styleClass="chip,chip-active" text="All activity"/>
         <Label fx:id="filterChip1" styleClass="chip" text="As buyer"/>
         <Label fx:id="filterChip2" styleClass="chip" text="As receiver"/>
       </HBox>-->
-      <VBox fx:id="notificationList" styleClass="list-stack"/>
+      <VBox fx:id="notificationList" styleClass="list-stack" />
       </VBox>
       </content>
     </ScrollPane>

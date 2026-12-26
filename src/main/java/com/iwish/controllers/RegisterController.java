@@ -101,7 +101,7 @@ public class RegisterController implements Initializable {
             isValid = false;
         }
 
-        if (username.isEmpty() || (username.length() < 3 && username.length() > 50)) {
+        if (username.isEmpty() || username.length() < 3 || username.length() > 50) {
             InputValidation.setFieldError(nameField, nameErrorLabel, "Enter a valid user name.");
             isValid = false;
         }

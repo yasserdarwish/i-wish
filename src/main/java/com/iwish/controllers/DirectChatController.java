@@ -39,12 +39,15 @@ import java.time.format.DateTimeFormatter;
  *
  * @author Yasser
  */
+
+   
 public class DirectChatController implements Initializable {
 
     private String selectedReceiver;//who i am sending to 
     private static String requestedReceiver;
     private String username = Session.getUsername();
     private final TreeSet<Integer> displayedMessageIds = new TreeSet<>();
+    
 
     static HBox createGiftRow(GiftChat group, Runnable action) {
 
@@ -244,8 +247,8 @@ public class DirectChatController implements Initializable {
         thread.start();
     }
 
-    private void selectFriend(String friendUsername, String friendName) {
-sendButton.setDisable(false);
+     void selectFriend(String friendUsername, String friendName) {
+
         if (friendUsername.equals(username)) {
             return;
         }
@@ -255,7 +258,7 @@ sendButton.setDisable(false);
         }
 
         selectedReceiver = friendUsername;
-
+        sendButton.setDisable(false);
         messageStream.getChildren().clear();
         displayedMessageIds.clear();
 
@@ -285,7 +288,7 @@ sendButton.setDisable(false);
     public void initialize(URL url, ResourceBundle rb) {
 sendButton.setDisable(true);
         messageStream.getChildren().clear();
-
+        senderInitials.setText(Session.getInitials());
         ChatService.setOnMessage(this::displayMessage);
 
         conversationList.getChildren().removeAll(

@@ -25,30 +25,32 @@ public class NotificationRowController {
         if (n == null) {
             return;
         }
-
-        titleLabel.setText(n.getType() + " Notification");
-        if (n.getType().equals("Contribution")) {
-            typeTag.getStyleClass().setAll("tag", "tag-contribute");
-        } else {
+        
+        if (n.getType().equals("Gift")){
+            titleLabel.setText("Congratulaions");
             typeTag.getStyleClass().setAll("tag", "tag-gift");
+        }else{
+            titleLabel.setText("New Contribution");
+            typeTag.getStyleClass().setAll("tag", "tag-contribute");
         }
+        
         bodyLabel.setText(n.getText() == null ? "" : n.getText());
         typeTag.setText(n.getType());
 
-        boolean hasAction = n.getType().equals("Gift");
+        boolean hasAction = n.getVideoPath() != null && !n.getVideoPath().isBlank();
 
         actionButton.setVisible(hasAction);
         actionButton.setManaged(hasAction);
 
         if (hasAction) {
-            actionButton.setText("Open surprise");
+            actionButton.setText("Open Surprise");
             actionButton.setOnAction(e -> openVideo());
         }
     }
 
     private void openVideo() {
         try {
-            File f = new File("C:\\Users\\mryas\\Desktop\\Meme.mp4");
+            File f = new File(data.getVideoPath());
             if (f.exists() && Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().open(f);
             } else {
