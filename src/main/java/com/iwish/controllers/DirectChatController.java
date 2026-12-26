@@ -36,12 +36,15 @@ import com.iwish.models.GiftChat;
  *
  * @author Yasser
  */
+
+   
 public class DirectChatController implements Initializable {
 
     private String selectedReceiver;//who i am sending to 
     private static String requestedReceiver;
     private String username = Session.getUsername();
     private final TreeSet<Integer> displayedMessageIds = new TreeSet<>();
+    
 
     static HBox createGiftRow(GiftChat group, Runnable action) {
 
@@ -261,7 +264,7 @@ public class DirectChatController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
 
         messageStream.getChildren().clear();
-
+        senderInitials.setText(Session.getInitials());
         ChatService.setOnMessage(this::displayMessage);
 
         conversationList.getChildren().removeAll(

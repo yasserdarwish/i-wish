@@ -107,6 +107,7 @@ public class SecretGiftChatController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
 
         messageStream.getChildren().clear();
+        topAvatar.setText(Session.getInitials());
 
         ChatService.setOnMessage(this::displayMessage);
 

@@ -198,7 +198,7 @@ public class AddFriendDialogController implements Initializable {
         // Avatar (safe even if the username is 1 character)
         Label avatar = new Label(
                 username.substring(0, Math.min(2, username.length()))
-                        .toUpperCase(Locale.ROOT)
+                        .toUpperCase()
         );
         avatar.getStyleClass().addAll(
                 "avatar", "avatar-lg", "avatar-square", "avatar-lav"

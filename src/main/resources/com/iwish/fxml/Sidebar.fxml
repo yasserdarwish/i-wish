@@ -1,144 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="sidebarRoot"
-      maxWidth="224"
-      minWidth="224"
-      prefWidth="224"
-      styleClass="sidebar"
-      xmlns="http://javafx.com/javafx/27.0.1.1"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.iwish.controllers.SidebarController">
+<VBox fx:id="sidebarRoot" maxWidth="224" minWidth="224" prefWidth="224" styleClass="sidebar" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.SidebarController">
 
     <stylesheets>
-        <URL value="@Sidebar.css"/>
+        <URL value="@Sidebar.css" />
     </stylesheets>
 
     <!-- Brand -->
     <HBox styleClass="brand">
-        <Region styleClass="brand-mark"/>
+        <Region styleClass="brand-mark" />
 
         <HBox alignment="CENTER_LEFT" spacing="0">
-            <Label styleClass="brand-word" text="i-Wish"/>
-            <Label styleClass="brand-dot" text="."/>
+            <Label styleClass="brand-word" text="i-Wish" />
+            <Label styleClass="brand-dot" text="." />
         </HBox>
     </HBox>
 
     <!-- Workspace -->
-    <Label styleClass="nav-section" text="WORKSPACE"/>
+    <Label styleClass="nav-section" text="WORKSPACE" />
 
     <!-- My Wish List -->
-    <HBox styleClass="nav-item,nav-wishes"
-          onMouseClicked="#openWishlist">
+    <HBox onMouseClicked="#openWishlist" styleClass="nav-item,nav-wishes">
 
-        <Region styleClass="nav-accent"/>
-        <Region styleClass="icon,icon-heart"/>
+        <Region styleClass="nav-accent" />
+        <Region styleClass="icon,icon-heart" />
 
-        <Label styleClass="nav-label"
-               text="My Wish List"
-               HBox.hgrow="ALWAYS"/>
+        <Label styleClass="nav-label" text="My Wish List" HBox.hgrow="ALWAYS" />
     </HBox>
 
     <!-- Friends -->
-    <HBox styleClass="nav-item,nav-friends"
-          onMouseClicked="#openFriends">
+    <HBox onMouseClicked="#openFriends" styleClass="nav-item,nav-friends">
 
-        <Region styleClass="nav-accent"/>
-        <Region styleClass="icon,icon-users"/>
+        <Region styleClass="nav-accent" />
+        <Region styleClass="icon,icon-users" />
 
-        <Label styleClass="nav-label"
-               text="Friends"
-               HBox.hgrow="ALWAYS"/>
+        <Label styleClass="nav-label" text="Friends" HBox.hgrow="ALWAYS" />
     </HBox>
 
     <!-- Requests -->
-    <HBox styleClass="nav-item,nav-requests"
-          onMouseClicked="#openRequests">
+    <HBox onMouseClicked="#openRequests" styleClass="nav-item,nav-requests">
 
-        <Region styleClass="nav-accent"/>
-        <Region styleClass="icon,icon-user-plus"/>
+        <Region styleClass="nav-accent" />
+        <Region styleClass="icon,icon-user-plus" />
 
-        <Label styleClass="nav-label"
-               text="Requests"
-               HBox.hgrow="ALWAYS"/>
+        <Label styleClass="nav-label" text="Requests" HBox.hgrow="ALWAYS" />
 
-        <Label styleClass="nav-badge" text="2"/>
+        <Label styleClass="nav-badge" text="2" />
     </HBox>
 
     <!-- Chats -->
-    <HBox styleClass="nav-item,nav-chats"
-          onMouseClicked="#openChats">
+    <HBox onMouseClicked="#openChats" styleClass="nav-item,nav-chats">
 
-        <Region styleClass="nav-accent"/>
-        <Region styleClass="icon,icon-chat"/>
+        <Region styleClass="nav-accent" />
+        <Region styleClass="icon,icon-chat" />
 
-        <Label styleClass="nav-label"
-               text="Chats"
-               HBox.hgrow="ALWAYS"/>
+        <Label styleClass="nav-label" text="Chats" HBox.hgrow="ALWAYS" />
 
-        <Label styleClass="nav-badge" text="1"/>
+        <Label styleClass="nav-badge" text="1" />
     </HBox>
 
     <!-- Notifications -->
-    <HBox styleClass="nav-item,nav-notifications"
-          onMouseClicked="#openNotifications">
+    <HBox onMouseClicked="#openNotifications" styleClass="nav-item,nav-notifications">
 
-        <Region styleClass="nav-accent"/>
-        <Region styleClass="icon,icon-bell"/>
+        <Region styleClass="nav-accent" />
+        <Region styleClass="icon,icon-bell" />
 
-        <Label styleClass="nav-label"
-               text="Notifications"
-               HBox.hgrow="ALWAYS"/>
+        <Label styleClass="nav-label" text="Notifications" HBox.hgrow="ALWAYS" />
 
-        <Label styleClass="nav-badge,nav-badge-alert" text="2"/>
+        <Label styleClass="nav-badge,nav-badge-alert" text="2" />
     </HBox>
 
     <!-- Spacer -->
-    <Region minWidth="0" VBox.vgrow="ALWAYS"/>
+    <Region minWidth="0" VBox.vgrow="ALWAYS" />
 
     <!-- Divider -->
-    <Region styleClass="nav-divider"/>
+    <Region styleClass="nav-divider" />
 
     <!-- User Profile -->
-    <HBox fx:id="userRow"
-          styleClass="user-row"
-          onMouseClicked="#openProfile">
+    <HBox fx:id="userRow" onMouseClicked="#openProfile" styleClass="user-row">
 
-        <Label fx:id="sidebarAvatar"
-               styleClass="avatar,avatar-pink"
-               text="LM"/>
+        <Label fx:id="sidebarAvatar" styleClass="avatar,avatar-pink" text="LM" />
 
         <VBox spacing="0" HBox.hgrow="ALWAYS">
 
-            <Label fx:id="sidebarUserName"
-                   styleClass="user-name"
-                   text="Lina Morgan"/>
-
-            <Label fx:id="sidebarUserRole"
-                   styleClass="user-role"
-                   text="My profile"/>
+            <Label fx:id="sidebarUserName" styleClass="user-name" text="Lina Morgan">
+            <VBox.margin>
+               <Insets top="7.0" />
+            </VBox.margin></Label>
 
         </VBox>
-
-        <Region styleClass="icon,icon-chevron-right,icon-sm,user-chevron"/>
     </HBox>
 
     <!-- Sign Out -->
-    <HBox fx:id="signOutItem"
-          styleClass="nav-item,nav-signout,signout-row"
-          onMouseClicked="#signOut">
+    <HBox fx:id="signOutItem" onMouseClicked="#signOut" styleClass="nav-item,nav-signout,signout-row">
 
-        <Region styleClass="nav-accent"/>
-        <Region styleClass="icon,icon-signout"/>
+        <Region styleClass="nav-accent" />
+        <Region styleClass="icon,icon-signout" />
 
-        <Label fx:id="signOutLabel"
-               styleClass="signout-label"
-               text="Sign out"/>
+        <Label fx:id="signOutLabel" styleClass="signout-label" text="Sign out" />
     </HBox>
 
 </VBox>

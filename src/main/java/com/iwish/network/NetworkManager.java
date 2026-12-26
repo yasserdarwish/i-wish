@@ -115,7 +115,7 @@ public class NetworkManager {
             if (writer.checkError()) {
                 throw new IOException("Failed to send request");
             }
-//we won't wait forever if something goes wrong.
+            //we won't wait forever if something goes wrong.
             Response response = future.get(15, TimeUnit.SECONDS);
 
             received = true;

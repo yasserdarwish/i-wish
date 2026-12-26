@@ -57,7 +57,7 @@ public class FriendsController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+        topAvatar.setText(Session.getInitials());
         friendSearchField.textProperty().addListener(
                 (obs, oldValue, newValue) -> searchFriends(newValue)
         );
