@@ -24,6 +24,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -35,6 +36,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -73,6 +75,7 @@ public class AddItemDialogController implements Initializable {
 
     @FXML
     private void onClose(ActionEvent event) {
+        ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
 
     }
 
@@ -100,7 +103,6 @@ public class AddItemDialogController implements Initializable {
         };
 
         task.setOnRunning(event -> {
-            System.out.println("Task is running");
             statusLabel.setText("Loading items...");
         });
 
@@ -144,8 +146,6 @@ public class AddItemDialogController implements Initializable {
         }
 
         addButton.setDisable(true);
-        statusLabel.setText("Adding " + item.getName() + "...");
-
         Task<Void> addTask = new Task<>() {
             @Override
             protected Void call() throws Exception {

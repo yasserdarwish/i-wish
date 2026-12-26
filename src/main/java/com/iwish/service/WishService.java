@@ -38,15 +38,13 @@ public class WishService {
         return res;
     }
 
-    public static void removeItem(String username, int itemId) throws IOException {
+    public static Response removeItem(String username, int itemId) throws IOException {
         JsonObject data = new JsonObject();
         data.addProperty("username", username);
         data.addProperty("itemId", itemId);
         Response res = NetworkManager.getInstance()
                 .sendRequest(new Request(RequestType.REMOVE_WISHLIST_ITEM, data));
-        if (!res.isSuccess()) {
-            throw new IOException(res.getMessage());
-        }
+        return res;
     }
 
     public static List<Integer> getItemIds(String username) throws IOException {
