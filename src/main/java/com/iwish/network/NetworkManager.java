@@ -91,7 +91,7 @@ public class NetworkManager {
     public synchronized Response sendRequest(Request request)
             throws IOException {
 
-        if (!isConnected()) {
+        if (!isConnected() || listenerThread == null || !listenerThread.isAlive()) {
             throw new IOException("Not connected to server");
         }
 
@@ -148,12 +148,18 @@ public class NetworkManager {
         if (socket != null && !socket.isClosed()) {
             socket.close();
         }
+        socket = null;
+        writer = null;
+        reader = null;
     }
 
     public boolean isConnected() {
         return socket != null
                 && socket.isConnected()
-                && !socket.isClosed();
+                && !socket.isClosed()
+                && !socket.isOutputShutdown()
+                && listenerThread != null
+                && listenerThread.isAlive();
     }
 
     private void listenForResponses(Socket connection,
