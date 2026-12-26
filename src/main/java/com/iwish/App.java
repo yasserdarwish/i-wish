@@ -19,7 +19,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         
-NetworkManager.getInstance().setOnEvent(ChatService::handleEvent);
+        NetworkManager.getInstance().setOnEvent(ChatService::handleEvent);
         try{
             NetworkManager.getInstance().connect("localhost", 5005);
             System.out.println("Connected successfully");

@@ -90,10 +90,9 @@
 
         <VBox spacing="0" HBox.hgrow="ALWAYS">
 
-            <Label fx:id="sidebarUserName" styleClass="user-name" text="Lina Morgan">
-            <VBox.margin>
-               <Insets top="7.0" />
-            </VBox.margin></Label>
+            <Label fx:id="sidebarUserName" styleClass="user-name" text="Lina Morgan" />
+
+            <Label fx:id="sidebarUserRole" styleClass="user-role" text="My profile" />
 
         </VBox>
     </HBox>

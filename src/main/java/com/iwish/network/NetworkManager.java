@@ -4,7 +4,6 @@
  */
 package com.iwish.network;
 
-import com.google.gson.Gson;
 import com.iwish.model.Request;
 import com.iwish.model.Response;
 import com.iwish.util.JsonUtil;
@@ -13,9 +12,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
-import java.net.InetAddress;
 import java.net.Socket;
-import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CompletableFuture;
 import com.google.gson.JsonObject;
@@ -37,7 +34,6 @@ public class NetworkManager {
     private volatile Consumer<Response> onEvent;
     private volatile CompletableFuture<Response> pendingResponse;
     private static final NetworkManager INSTANCE = new NetworkManager();
-//prevents other classes from accidentally creating additional network managers.
 
     private NetworkManager() {
     }
@@ -115,8 +111,8 @@ public class NetworkManager {
             if (writer.checkError()) {
                 throw new IOException("Failed to send request");
             }
-            //we won't wait forever if something goes wrong.
-            Response response = future.get(15, TimeUnit.SECONDS);
+
+            Response response = future.get(20, TimeUnit.SECONDS);
 
             received = true;
             return response;
