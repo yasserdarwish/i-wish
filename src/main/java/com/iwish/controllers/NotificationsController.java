@@ -50,8 +50,6 @@ public class NotificationsController implements Initializable {
     @FXML
     private Label pageSubtitle;
     @FXML
-    private Button markAllReadButton;
-    @FXML
     private Label filterChip0;
     @FXML
     private Label filterChip1;
@@ -71,7 +69,6 @@ public class NotificationsController implements Initializable {
 
         topAvatar.setText(Session.getInitials());
 
-        markAllReadButton.setOnAction(e -> markAllRead());
         loadNotifications();
     }
 
@@ -150,11 +147,4 @@ public class NotificationsController implements Initializable {
         empty.getStyleClass().add("subtitle");
         notificationList.getChildren().add(empty);
     }
-
-    private void markAllRead() {
-        for (Notification n : notifications) {
-            n.setIsRead(1);
-        }
-    }
-
 }
