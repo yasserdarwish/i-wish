@@ -42,4 +42,11 @@ public class AuthService {
         
         return networkManager.sendRequest(request);
     }
+    
+    public Response signout() throws IOException{
+        
+        Request request = new Request(RequestType.LOGOUT, null);
+        
+        return networkManager.sendRequest(request);
+    }
 }

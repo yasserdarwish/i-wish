@@ -1,6 +1,10 @@
 
 package com.iwish.controllers;
 
+import com.iwish.App;
+import com.iwish.model.Response;
+import com.iwish.model.User;
+import com.iwish.service.AuthService;
 import com.iwish.util.Session;
 import java.io.IOException;
 import java.net.URL;
@@ -11,8 +15,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import com.iwish.service.ChatService;
+import com.iwish.util.JsonUtil;
 import java.util.ResourceBundle;
+import javafx.concurrent.Task;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.VBox;
 
 public class SidebarController implements Initializable {
@@ -35,6 +42,8 @@ public class SidebarController implements Initializable {
     @FXML
     private Label signOutLabel;
     
+    private final AuthService authService = new AuthService();
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         sidebarUserName.setText(Session.getUsername());
@@ -103,9 +112,45 @@ public class SidebarController implements Initializable {
     
     @FXML
     private void signOut() throws IOException {
+        Task<Response> task = new Task<>() {
+            @Override
+            protected Response call() throws Exception {
+                return authService.signout();
+            }
+        };
+        
+        task.setOnSucceeded(e -> {
 
-        Session.clear();
-        navigateTo("/com/iwish/fxml/SignIn.fxml");
+            Response response = task.getValue();
+
+            if (response.isSuccess()) {
+                Session.clear();
+                try {
+                    navigateTo("/com/iwish/fxml/SignIn.fxml");
+                } catch (IOException ex) {
+                    System.getLogger(SidebarController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
+            } else {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Sign out");
+                alert.setHeaderText(null);
+                alert.setContentText(response.getMessage());
+                alert.showAndWait();
+            }
+
+        });
+
+        task.setOnFailed(e -> {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Warning");
+            alert.setHeaderText(null);
+            alert.setContentText("Connection Error. Please connect to server");
+            alert.showAndWait();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
     }
 
 }
