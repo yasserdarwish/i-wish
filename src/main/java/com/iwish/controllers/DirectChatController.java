@@ -224,7 +224,7 @@ public class DirectChatController implements Initializable {
         thread.start();
     }
 
-    private void selectFriend(String friendUsername, String friendName) {
+     void selectFriend(String friendUsername, String friendName) {
 
         if (friendUsername.equals(username)) {
             return;

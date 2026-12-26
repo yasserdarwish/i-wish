@@ -232,23 +232,18 @@ public class MyWishListController implements Initializable {
 
         Button deleteButton = new Button("Delete");
 
-        deleteButton.setGraphic(icon("icon-trash"));
-        deleteButton.setStyle(
-                "-fx-background-color: #E53935;"
-                + "-fx-text-fill: white;"
-                + "-fx-font-size: 13px;"
-                + "-fx-font-weight: bold;"
-                + "-fx-padding: 8px 16px;"
-                + "-fx-background-radius: 8px;"
-                + "-fx-cursor: hand;"
-                + "-fx-graphic-text-gap: 8px;"
-        );
+        deleteButton.getStyleClass().addAll("btn","btn-danger");
+
+        deleteButton.setMaxWidth(Double.MAX_VALUE);
+        deleteButton.setPrefWidth(0);
 
         deleteButton.setOnAction(event -> onDeleteWish(wish));
 
-        Region footGap = new Region();
-        HBox.setHgrow(footGap, Priority.ALWAYS);
-        HBox foot = new HBox(footGap, deleteButton);
+        HBox foot = new HBox(deleteButton);
+        foot.setMaxWidth(Double.MAX_VALUE);
+
+        HBox.setHgrow(deleteButton, Priority.ALWAYS);
+
         foot.getStyleClass().add("wish-foot");
 
         card.getChildren().addAll(photo, body, foot);

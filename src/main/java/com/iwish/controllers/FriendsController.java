@@ -174,6 +174,25 @@ public class FriendsController implements Initializable {
                 });
 
                 chatButton.setOnAction(event -> {
+                  try {
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/com/iwish/fxml/DirectChat.fxml")
+        );
+
+        Parent root = loader.load();
+
+        // Get DirectChatController
+        DirectChatController controller = loader.getController();
+
+        // Call its method
+        controller.selectFriend(username,username);
+
+        // Navigate to DirectChat
+        topAvatar.getScene().setRoot(root);
+
+    } catch (IOException ex) {
+        ex.printStackTrace();
+    }
 
                 });
                 removeButton.setOnAction(event -> {
