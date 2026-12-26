@@ -88,7 +88,7 @@ public class NotificationsController implements Initializable {
         task.setOnSucceeded(event -> {
             Response response = task.getValue();
 
-            if (response == null || !response.isSuccess()) {
+            if (response == null || !response.isSuccess() || response.getData() == null) {
                 showEmpty();
                 return;
             }
@@ -146,7 +146,7 @@ public class NotificationsController implements Initializable {
 
     private void showEmpty() {
         notificationList.getChildren().clear();
-        Label empty = new Label("Nothing here yet.");
+        Label empty = new Label("You don't have any notifications");
         empty.getStyleClass().add("subtitle");
         notificationList.getChildren().add(empty);
     }

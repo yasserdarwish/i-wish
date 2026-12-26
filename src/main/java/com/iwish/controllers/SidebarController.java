@@ -13,6 +13,7 @@ import javafx.scene.layout.HBox;
 import com.iwish.service.ChatService;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
+import javafx.scene.layout.VBox;
 
 public class SidebarController implements Initializable {
 
@@ -27,6 +28,12 @@ public class SidebarController implements Initializable {
 
     @FXML
     private Label sidebarAvatar;
+    @FXML
+    private VBox sidebarRoot;
+    @FXML
+    private Label sidebarUserRole;
+    @FXML
+    private Label signOutLabel;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -93,8 +100,8 @@ public class SidebarController implements Initializable {
 
         System.out.println("Successfully navigated to: " + fxmlPath);
     }
-  
-     @FXML
+    
+    @FXML
     private void signOut() throws IOException {
 
         Session.clear();
