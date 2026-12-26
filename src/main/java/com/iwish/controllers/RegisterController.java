@@ -96,12 +96,12 @@ public class RegisterController implements Initializable {
         String confirmPassword = confirmPasswordField.getText().trim();
         boolean isValid = true;
 
-        if (email.isEmpty() || !email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
+        if (email.isEmpty() || !email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$") || email.length() > 100) {
             InputValidation.setFieldError(emailField, emailErrorLabel, "Enter a valid email address.");
             isValid = false;
         }
 
-        if (username.isEmpty() || username.length() < 3) {
+        if (username.isEmpty() || (username.length() < 3 && username.length() > 50)) {
             InputValidation.setFieldError(nameField, nameErrorLabel, "Enter a valid user name.");
             isValid = false;
         }
