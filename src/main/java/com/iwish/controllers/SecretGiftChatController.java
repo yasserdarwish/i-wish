@@ -105,7 +105,7 @@ public class SecretGiftChatController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+sendButton.setDisable(true);
         messageStream.getChildren().clear();
         topAvatar.setText(Session.getInitials());
 
@@ -168,7 +168,7 @@ public class SecretGiftChatController implements Initializable {
     }
 
     private void selectGroup(GiftChat group) {
-
+sendButton.setDisable(false);
         if (group.getGroupId().equals(groupId)) {
             return;
         }
@@ -220,7 +220,8 @@ public class SecretGiftChatController implements Initializable {
                 addMessageBubble(
                         message.getMessageId(),
                         message.getSender(),
-                        message.getMessage()
+                        message.getMessage(),
+                        message.getSentAt()
                 );
             }
         });
@@ -234,11 +235,12 @@ public class SecretGiftChatController implements Initializable {
     }
 
     private void addMessageBubble(
-            int messageId, String sender, String text) {
+            int messageId, String sender, String text, Long sentAt) {
 
         if (!displayedMessageIds.add(messageId)) {
             return;
         }
+
         boolean isMine = username.equals(sender);
 
         HBox row = new HBox();
@@ -258,7 +260,20 @@ public class SecretGiftChatController implements Initializable {
                 isMine ? "bubble-text-out" : "bubble-text");
 
         bubble.getChildren().addAll(senderLabel, messageLabel);
-        row.getChildren().add(bubble);
+
+        Label timestampLabel
+                = DirectChatController.createTimestampLabel(sentAt);
+
+        VBox messageBox = new VBox(3, bubble, timestampLabel);
+
+        messageBox.setAlignment(
+                isMine ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT
+        );
+
+        messageBox.setFillWidth(false);
+
+        row.getChildren().add(messageBox);
+
         int position = displayedMessageIds.headSet(messageId).size();
 
         messageStream.getChildren().add(position, row);
@@ -275,7 +290,8 @@ public class SecretGiftChatController implements Initializable {
                 addMessageBubble(
                         incoming.getMessageId(),
                         incoming.getSender(),
-                        incoming.getMessage()
+                        incoming.getMessage(),
+                        incoming.getSentAt()
                 );
             }
         });
@@ -301,7 +317,8 @@ public class SecretGiftChatController implements Initializable {
                 addMessageBubble(
                         response.getData().get("messageId").getAsInt(),
                         username,
-                        message
+                        message,
+                        ChatService.readSentAt(response.getData())
                 );
 
                 messageField.clear();
