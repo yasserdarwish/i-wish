@@ -66,6 +66,15 @@ public class AddItemDialogController implements Initializable {
     private final Set<Integer> addedItemIds = new HashSet<>();
     
     
+    
+    private boolean itemsModified = false;
+
+public boolean isItemsModified() {
+    return itemsModified;
+}
+    
+    
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         System.out.println("AddItemDialogController initialized!");
@@ -301,6 +310,7 @@ javafx.application.Platform.runLater(() -> {
     };
 
     addTask.setOnSucceeded(event -> {
+        itemsModified = true;
         addedItemIds.add(item.getId());
         statusLabel.setText("Added " + item.getName() + ".");
 
