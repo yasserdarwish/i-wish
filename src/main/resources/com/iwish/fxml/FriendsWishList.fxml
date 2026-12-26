@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox prefHeight="800" prefWidth="1280" styleClass="page,screen-friends" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.FriendsWishListController">
+<HBox styleClass="page,screen-friends" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.FriendsWishListController">
 
     <stylesheets>
         <URL value="@FriendsWishList.css" />

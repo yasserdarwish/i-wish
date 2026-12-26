@@ -1,19 +1,15 @@
 
 package com.iwish.controllers;
 
-import com.iwish.App;
 import com.iwish.util.Session;
 import java.io.IOException;
 import java.net.URL;
-
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.stage.Stage;
 import com.iwish.service.ChatService;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;

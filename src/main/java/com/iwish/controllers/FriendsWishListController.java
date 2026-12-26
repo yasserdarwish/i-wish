@@ -69,6 +69,9 @@ public class FriendsWishListController implements Initializable {
 
     private String friendUsername;
 
+    private static final double CARD_WIDTH = 240;
+    private static final double PHOTO_HEIGHT = 170;
+
     /**
      * Initializes the controller class.
      */
@@ -158,14 +161,10 @@ public class FriendsWishListController implements Initializable {
         Item item = wish.getItem();
 
         VBox card = new VBox();
-        card.getStyleClass().addAll("wish-card", "wish-card-lg");
 
         // Item image
         StackPane photo = buildWishImage(item.getImage());
-        photo.getStyleClass().addAll(
-                "wish-photo",
-                "wish-photo-lg"
-        );
+       
 
         // Item name
         Label name = new Label(item.getName());
@@ -189,6 +188,16 @@ public class FriendsWishListController implements Initializable {
         );
         collectedLabel.getStyleClass().add("wish-price-strong");
 
+        card.getStyleClass().add("wish-card");
+        card.setStyle("-fx-min-width: 240; -fx-pref-width: 240; -fx-max-width: 240;");
+
+// after creating name
+        name.setMinHeight(52);
+        name.setPrefHeight(52);
+        name.setMaxHeight(52);
+
+// replaces the "wish-price-strong" line for collectedLabel
+        collectedLabel.getStyleClass().add("wish-price");
         Label percentLabel = new Label(
                 String.format("%.0f%%", progress * 100)
         );
@@ -269,44 +278,24 @@ public class FriendsWishListController implements Initializable {
     }
 
     private StackPane buildWishImage(String path) {
-
-        final double WIDTH = 280;
-        final double HEIGHT = 180;
+        double width = CARD_WIDTH - 2;
 
         StackPane box = new StackPane();
+        box.setStyle("-fx-min-width: " + width + "; -fx-max-width: " + width + ";"
+                + "-fx-min-height: " + PHOTO_HEIGHT + ";"
+                + "-fx-max-height: " + PHOTO_HEIGHT + ";"
+                + "-fx-background-color: white;"
+                + "-fx-background-radius: 14 14 0 0;");
 
-        box.setMinSize(WIDTH, HEIGHT);
-        box.setPrefSize(WIDTH, HEIGHT);
-        box.setMaxWidth(Double.MAX_VALUE);
-
-        box.setStyle(
-                "-fx-background-color: #f1ecfb;"
-                + "-fx-background-radius: 14 14 0 0;"
-        );
-
-        Image img = loadImage(path, Math.max(WIDTH, HEIGHT));
+        Image img = loadImage(path, CARD_WIDTH);
 
         if (img != null) {
-
             ImageView imageView = new ImageView(img);
-
-            imageView.setFitWidth(WIDTH);
-            imageView.setFitHeight(HEIGHT);
-            imageView.setPreserveRatio(false);
-
-            Rectangle clip = new Rectangle(WIDTH, HEIGHT);
-            clip.setArcWidth(28);
-            clip.setArcHeight(28);
-
-            imageView.setClip(clip);
-
+            imageView.setFitWidth(width - 24);
+            imageView.setFitHeight(PHOTO_HEIGHT - 24);
+            imageView.setPreserveRatio(true);
+            imageView.setSmooth(true);
             box.getChildren().add(imageView);
-
-            img.errorProperty().addListener((obs, oldValue, newValue) -> {
-                if (newValue) {
-                    box.getChildren().clear();
-                }
-            });
         }
 
         return box;

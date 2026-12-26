@@ -91,49 +91,24 @@ public class AddFriendDialogController implements Initializable {
 
         userCountLabel.setText("Loading...");
 
-        Task<JsonArray> task = new Task<>() {
+        Task<Response> task = new Task<>() {
 
             @Override
-            protected JsonArray call() throws Exception {
-
-                // Get all users
-                JsonObject data = new JsonObject();
-
-                // An empty search term should return all users.
-                data.addProperty("username", currentUsername);
-                data.addProperty("searchterm", "");
-
-                Request request = new Request(
-                        RequestType.SEARCH_USER,
-                        data
-                );
-
-                Response userResponse
-                        = NetworkManager.getInstance().sendRequest(request);
-
-                if (userResponse == null || !userResponse.isSuccess()) {
-                    throw new Exception(
-                            userResponse == null
-                                    ? "No response from server."
-                                    : userResponse.getMessage()
-                    );
-                }
-
-                return userResponse.getData().getAsJsonArray("notFriends");
-            }
+            protected Response call() throws Exception {
+                return FriendshipService.getNotFriends(currentUsername,"");
+        };
         };
 
         task.setOnSucceeded(event -> {
 
             allUsers.clear();
 
-            JsonArray result = task.getValue();
-
-            if (result != null) {
-                for (JsonElement element : result) {
-                    if (element.isJsonObject()) {
+            Response response = task.getValue();
+            
+            JsonArray notFriends = response.getData().getAsJsonObject().getAsJsonArray("notFriends");
+            if (notFriends != null) {
+                for (JsonElement element : notFriends) {
                         allUsers.add(element.getAsJsonObject());
-                    }
                 }
             }
 

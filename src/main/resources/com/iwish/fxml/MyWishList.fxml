@@ -6,7 +6,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
@@ -14,11 +13,11 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox prefHeight="800" prefWidth="1280" styleClass="page,screen-wishes" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.MyWishListController">
+<HBox prefHeight="800" prefWidth="1280" styleClass="page,screen-wishes" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="com.iwish.controllers.MyWishListController">
   <stylesheets>
     <URL value="@MyWishList.css" />
   </stylesheets>
-  <fx:include fx:id="sidebar" source="Sidebar.fxml" />
+  <fx:include fx:id="sidebar" source="Sidebar.fxml"/>
   <VBox styleClass="main" HBox.hgrow="ALWAYS">
     <HBox styleClass="topbar">
       <Label styleClass="crumb-muted" text="My workspace" />
@@ -31,179 +30,52 @@
           <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT" />
         </StackPane>
         <Region styleClass="topbar-divider" />
-        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM" />
+        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" />
       </HBox>
     </HBox>
     <ScrollPane fx:id="contentScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
       <content>
-      <VBox styleClass="content">
-      <StackPane fx:id="heroBanner" styleClass="hero">
-        <Region styleClass="hero-art" StackPane.alignment="CENTER_RIGHT" />
-        <VBox styleClass="hero-text" StackPane.alignment="CENTER_LEFT">
-          <HBox alignment="CENTER_LEFT" spacing="8">
-            <Region styleClass="icon,icon-sparkle,icon-sm,icon-amber" />
-            <Label styleClass="hero-eyebrow" text="THE JOY OF GIVING" />
-          </HBox>
-          <Label fx:id="heroTitle" styleClass="hero-title" text="My Wish List." />
-          <Label fx:id="heroBody" maxWidth="520" styleClass="hero-body" text="Make a wish, share it with friends, and let the good surprises begin." wrapText="true" />
-          <Button fx:id="heroAddItemButton" contentDisplay="LEFT" onAction="#onAddItem" styleClass="hero-button" text="Add item">
-            <graphic>
-                <Region styleClass="icon,icon-plus,icon-sm" />
-             </graphic>
-          </Button>
-        </VBox>
-      </StackPane>
-      <HBox styleClass="page-head">
-        <VBox styleClass="page-head-text">
-          <Label fx:id="pageTitle" styleClass="h1" text="Your wish list" />
-        </VBox>
-        <Region minWidth="0" HBox.hgrow="ALWAYS" />
-        <Label fx:id="itemCount" styleClass="count-pill" text="4 items" />
-        <Label styleClass="caption" text="Sort by:" />
-        <ComboBox fx:id="sortCombo" prefWidth="160" styleClass="select">
-          <items>
-            <FXCollections fx:factory="observableArrayList">
-              <String fx:value="Recently added" />
-              <String fx:value="Price: low to high" />
-              <String fx:value="Price: high to low" />
-              <String fx:value="Progress" />
-            </FXCollections>
-          </items>
-          <value>
-            <String fx:value="Recently added" />
-          </value>
-        </ComboBox>
-      </HBox>
-      <HBox styleClass="chip-row">
-        <Label fx:id="chip0" styleClass="chip,chip-active" text="All wishes" />
-        <Label fx:id="chip1" styleClass="chip" text="Electronics" />
-        <Label fx:id="chip2" styleClass="chip" text="Travel" />
-        <Label fx:id="chip3" styleClass="chip" text="Home &amp; Living" />
-        <Label fx:id="chip4" styleClass="chip" text="Books" />
-      </HBox>
-      <FlowPane fx:id="wishListFlow" hgap="18" prefWrapLength="1000" vgap="18">
-      <VBox fx:id="cardHeadphones" styleClass="wish-card">
-        <Region styleClass="wish-photo,photo-headphones" />
-        <VBox styleClass="wish-body">
-          <Label fx:id="titleHeadphones" styleClass="wish-title" text="Wireless Headphones" wrapText="true" />
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$120" />
-            <Label styleClass="wish-price" text="USD" />
-          </HBox>
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$55" />
-            <Label styleClass="wish-price" text="of $120" />
+        <VBox styleClass="content">
+          <StackPane fx:id="heroBanner" styleClass="hero">
+            <Region styleClass="hero-art" StackPane.alignment="CENTER_RIGHT" />
+            <VBox styleClass="hero-text" StackPane.alignment="CENTER_LEFT">
+              <HBox alignment="CENTER_LEFT" spacing="8">
+                <Region styleClass="icon,icon-sparkle,icon-sm,icon-amber" />
+                <Label styleClass="hero-eyebrow" text="THE JOY OF GIVING" />
+              </HBox>
+              <Label fx:id="heroTitle" styleClass="hero-title" text="My Wish List." />
+              <Label fx:id="heroBody" maxWidth="520" styleClass="hero-body" text="Make a wish, share it with friends, and let the good surprises begin." wrapText="true" />
+              <Button fx:id="heroAddItemButton" contentDisplay="LEFT" onAction="#onAddItem" styleClass="hero-button" text="Add item">
+                <graphic>
+                  <Region styleClass="icon,icon-plus,icon-sm" />
+                </graphic>
+              </Button>
+            </VBox>
+          </StackPane>
+          <HBox styleClass="page-head">
+            <VBox styleClass="page-head-text">
+              <Label fx:id="pageTitle" styleClass="h1" text="Your wish list" />
+            </VBox>
             <Region minWidth="0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="percentHeadphones" styleClass="wish-percent" text="46%" />
+            <Label fx:id="itemCount" styleClass="count-pill" text="0 items" />
+            <Label styleClass="caption" text="Sort by:" />
+            <ComboBox fx:id="sortCombo" prefWidth="160" styleClass="select">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Recently added" />
+                  <String fx:value="Price: low to high" />
+                  <String fx:value="Price: high to low" />
+                  <String fx:value="Progress" />
+                </FXCollections>
+              </items>
+              <value>
+                <String fx:value="Recently added" />
+              </value>
+            </ComboBox>
           </HBox>
-          <ProgressBar fx:id="progressHeadphones" progress="0.46" styleClass="progress-bar" />
+          <Label fx:id="statusLabel" styleClass="caption" />
+          <FlowPane fx:id="wishListFlow" hgap="18" prefWrapLength="1000" vgap="18" />
         </VBox>
-        <HBox styleClass="wish-foot">
-          <Button fx:id="editHeadphones" contentDisplay="LEFT" styleClass="wish-edit" text="Edit">
-            <graphic>
-              <Region styleClass="icon,icon-pencil,icon-sm" />
-            </graphic>
-          </Button>
-          <Region minWidth="0" HBox.hgrow="ALWAYS" />
-          <Button fx:id="deleteHeadphones" styleClass="wish-trash">
-            <graphic>
-              <Region styleClass="icon,icon-trash,icon-sm" />
-            </graphic>
-          </Button>
-        </HBox>
-      </VBox>
-      <VBox fx:id="cardBackpack" styleClass="wish-card">
-        <Region styleClass="wish-photo,photo-backpack" />
-        <VBox styleClass="wish-body">
-          <Label fx:id="titleBackpack" styleClass="wish-title" text="Travel Backpack" wrapText="true" />
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$60" />
-            <Label styleClass="wish-price" text="USD" />
-          </HBox>
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$30" />
-            <Label styleClass="wish-price" text="of $60" />
-            <Region minWidth="0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="percentBackpack" styleClass="wish-percent" text="50%" />
-          </HBox>
-          <ProgressBar fx:id="progressBackpack" progress="0.50" styleClass="progress-bar" />
-        </VBox>
-        <HBox styleClass="wish-foot">
-          <Button fx:id="editBackpack" contentDisplay="LEFT" styleClass="wish-edit" text="Edit">
-            <graphic>
-              <Region styleClass="icon,icon-pencil,icon-sm" />
-            </graphic>
-          </Button>
-          <Region minWidth="0" HBox.hgrow="ALWAYS" />
-          <Button fx:id="deleteBackpack" styleClass="wish-trash">
-            <graphic>
-              <Region styleClass="icon,icon-trash,icon-sm" />
-            </graphic>
-          </Button>
-        </HBox>
-      </VBox>
-      <VBox fx:id="cardLamp" styleClass="wish-card">
-        <Region styleClass="wish-photo,photo-lamp" />
-        <VBox styleClass="wish-body">
-          <Label fx:id="titleLamp" styleClass="wish-title" text="Brass Desk Lamp" wrapText="true" />
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$35" />
-            <Label styleClass="wish-price" text="USD" />
-          </HBox>
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$0" />
-            <Label styleClass="wish-price" text="of $35" />
-            <Region minWidth="0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="percentLamp" styleClass="wish-percent" text="0%" />
-          </HBox>
-          <ProgressBar fx:id="progressLamp" progress="0.00" styleClass="progress-bar" />
-        </VBox>
-        <HBox styleClass="wish-foot">
-          <Button fx:id="editLamp" contentDisplay="LEFT" styleClass="wish-edit" text="Edit">
-            <graphic>
-              <Region styleClass="icon,icon-pencil,icon-sm" />
-            </graphic>
-          </Button>
-          <Region minWidth="0" HBox.hgrow="ALWAYS" />
-          <Button fx:id="deleteLamp" styleClass="wish-trash">
-            <graphic>
-              <Region styleClass="icon,icon-trash,icon-sm" />
-            </graphic>
-          </Button>
-        </HBox>
-      </VBox>
-      <VBox fx:id="cardBooks" styleClass="wish-card">
-        <Region styleClass="wish-photo,photo-books" />
-        <VBox styleClass="wish-body">
-          <Label fx:id="titleBooks" styleClass="wish-title" text="The Weekend Book Set" wrapText="true" />
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$50" />
-            <Label styleClass="wish-price" text="USD" />
-          </HBox>
-          <HBox alignment="BASELINE_LEFT" spacing="4">
-            <Label styleClass="wish-price-strong" text="\$50" />
-            <Label styleClass="wish-price" text="of $50" />
-            <Region minWidth="0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="percentBooks" styleClass="wish-percent,wish-percent-done" text="100%" />
-          </HBox>
-          <ProgressBar fx:id="progressBooks" progress="1.00" styleClass="progress-bar,progress-done" />
-        </VBox>
-        <HBox styleClass="wish-foot">
-          <Button fx:id="editBooks" contentDisplay="LEFT" styleClass="wish-edit" text="Edit">
-            <graphic>
-              <Region styleClass="icon,icon-pencil,icon-sm" />
-            </graphic>
-          </Button>
-          <Region minWidth="0" HBox.hgrow="ALWAYS" />
-          <Button fx:id="deleteBooks" styleClass="wish-trash">
-            <graphic>
-              <Region styleClass="icon,icon-trash,icon-sm" />
-            </graphic>
-          </Button>
-        </HBox>
-      </VBox>
-      </FlowPane>
-      </VBox>
       </content>
     </ScrollPane>
   </VBox>

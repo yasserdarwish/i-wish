@@ -160,16 +160,13 @@ public class FriendsController implements Initializable {
 
                     try {
                         FXMLLoader loader = new FXMLLoader(
-                                getClass().getResource("/com/iwish/fxml/FriendsWishList.fxml")
-                        );
-
+                                getClass().getResource("/com/iwish/fxml/FriendsWishList.fxml"));
                         Parent root = loader.load();
 
                         FriendsWishListController controller = loader.getController();
                         controller.setFriendUsername(username);
 
-                        Stage stage = (Stage) viewButton.getScene().getWindow();
-                        stage.setScene(new Scene(root));
+                        ((Node) event.getSource()).getScene().setRoot(root);   // window keeps its size
 
                     } catch (IOException ex) {
                         ex.printStackTrace();
@@ -231,6 +228,7 @@ public class FriendsController implements Initializable {
             });
 
             stage.showAndWait();
+            loadFriends();
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -274,6 +272,7 @@ public class FriendsController implements Initializable {
             });
 
             stage.showAndWait();
+            loadFriends();
 
         } catch (IOException e) {
             e.printStackTrace();
