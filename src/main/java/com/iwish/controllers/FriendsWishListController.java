@@ -5,6 +5,7 @@
 package com.iwish.controllers;
 
 import com.iwish.App;
+import com.iwish.helper.Dialog;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -38,6 +39,7 @@ import javafx.scene.layout.StackPane;
 
 import javafx.concurrent.Task;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -124,6 +126,8 @@ public class FriendsWishListController implements Initializable {
         task.setOnSucceeded(event -> {
 
             List<Wish> wishes = task.getValue();
+            
+            wishListFlow.getChildren().clear();
 
             if (wishes.isEmpty()) {
                 statusLabel.setText(
@@ -240,6 +244,11 @@ public class FriendsWishListController implements Initializable {
                 "btn", "btn-primary"
         );
         contributeButton.setMaxWidth(Double.MAX_VALUE);
+        contributeButton.setOnAction(e -> {
+            Stage window = (Stage) contributeButton.getScene().getWindow();
+            new Dialog().showContribute(window, wish, this::loadWishlist);
+        });
+
 
         Button secretChatButton = new Button("Join Secret Chat");
         secretChatButton.getStyleClass().addAll(
