@@ -149,8 +149,8 @@ public class MyWishListController implements Initializable {
     // Sorts the loaded wishes and redraws the cards (no server call)
     private void showWishes() {
         List<Wish> sorted = new ArrayList<>(allWishes);
-        Comparator<Wish> byPrice =
-                Comparator.comparingDouble(w -> w.getItem().getPrice());
+        Comparator<Wish> byPrice
+                = Comparator.comparingDouble(w -> w.getItem().getPrice());
 
         switch (sortCombo.getValue()) {
             case "Price: low to high":
@@ -230,14 +230,20 @@ public class MyWishListController implements Initializable {
         VBox body = new VBox(8, name, price, progressInfo, progressBar);
         body.getStyleClass().add("wish-body");
 
-        Button deleteButton = new Button();
-        deleteButton.getStyleClass().add("wish-trash");
-        deleteButton.setGraphic(icon("icon-trash"));
+        Button deleteButton = new Button("Delete");
+
+        deleteButton.getStyleClass().addAll("btn","btn-danger");
+
+        deleteButton.setMaxWidth(Double.MAX_VALUE);
+        deleteButton.setPrefWidth(0);
+
         deleteButton.setOnAction(event -> onDeleteWish(wish));
 
-        Region footGap = new Region();
-        HBox.setHgrow(footGap, Priority.ALWAYS);
-        HBox foot = new HBox(footGap, deleteButton);
+        HBox foot = new HBox(deleteButton);
+        foot.setMaxWidth(Double.MAX_VALUE);
+
+        HBox.setHgrow(deleteButton, Priority.ALWAYS);
+
         foot.getStyleClass().add("wish-foot");
 
         card.getChildren().addAll(photo, body, foot);
