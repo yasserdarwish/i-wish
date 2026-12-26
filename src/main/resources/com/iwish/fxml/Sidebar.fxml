@@ -84,15 +84,16 @@
     <Region styleClass="nav-divider" />
 
     <!-- User Profile -->
-    <HBox fx:id="userRow" onMouseClicked="#openProfile" styleClass="user-row">
+    <HBox fx:id="userRow" styleClass="user-row">
 
         <Label fx:id="sidebarAvatar" styleClass="avatar,avatar-pink" text="LM" />
 
         <VBox spacing="0" HBox.hgrow="ALWAYS">
 
-            <Label fx:id="sidebarUserName" styleClass="user-name" text="Lina Morgan" />
-
-            <Label fx:id="sidebarUserRole" styleClass="user-role" text="My profile" />
+            <Label fx:id="sidebarUserName" styleClass="user-name" text="Lina Morgan">
+            <VBox.margin>
+               <Insets top="7.0" />
+            </VBox.margin></Label>
 
         </VBox>
     </HBox>

@@ -32,6 +32,7 @@ import com.iwish.model.Response;
 import com.iwish.service.AuthService;
 import javafx.concurrent.Task;
 import javafx.scene.control.Alert;
+import javafx.stage.Window;
 
 /**
  * FXML Controller class
@@ -135,34 +136,28 @@ public class RegisterController implements Initializable {
 
             Response response = task.getValue();
 
-            Alert alert = new Alert(
-                    response.isSuccess()
-                    ? Alert.AlertType.INFORMATION
-                    : Alert.AlertType.ERROR
-            );
-
-            alert.setTitle("Registration");
-            alert.setHeaderText(null);
-            alert.setContentText(response.getMessage());
-            alert.showAndWait();
+            Window owner = registerButton.getScene().getWindow();
 
             if (response.isSuccess()) {
+                AlertDialogController.showSuccess(owner, "Registration", response.getMessage());
+
                 nameField.clear();
                 emailField.clear();
                 passwordField.clear();
                 confirmPasswordField.clear();
+            } else {
+                AlertDialogController.showError(owner, "Registration failed", response.getMessage());
+
             }
         });
 
         task.setOnFailed(e -> {
             registerButton.setDisable(false);
 
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Connection Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Could not communicate with the server. Please try again.");
-            alert.showAndWait();
-
+            AlertDialogController.showError(
+                    registerButton.getScene().getWindow(),
+                    "Connection error",
+                    "Could not communicate with the server. Please try again.");
             task.getException().printStackTrace();
         });
 
