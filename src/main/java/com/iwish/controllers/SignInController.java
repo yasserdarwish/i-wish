@@ -109,9 +109,8 @@ public class SignInController implements Initializable {
         task.setOnFailed(e -> {
             signInButton.setDisable(false);
 
-            AlertDialogController.showError(owner, "Connection Error", "Could not communicate with the server. Please try again.");
+            AlertDialogController.showError(owner, "Connection Error", "Could not communicate with the server. Please restart your app.");
 
-            task.getException().printStackTrace();
         });
 
         Thread thread = new Thread(task);

@@ -236,7 +236,12 @@ public class MyWishListController implements Initializable {
 
         deleteButton.setMaxWidth(Double.MAX_VALUE);
         deleteButton.setPrefWidth(0);
-
+        
+        if (wish.getStatus().equals("open")){
+        deleteButton.setDisable(false);
+        }else{
+            deleteButton.setDisable(true);
+        }
         deleteButton.setOnAction(event -> onDeleteWish(wish));
 
         HBox foot = new HBox(deleteButton);
