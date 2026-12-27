@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -68,9 +69,19 @@ public class AddItemDialogController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        System.out.println("AddItemDialogController initialized!");
-
         loadItemsInBackground();
+        NetworkManager.getInstance().setOnEvent(response -> {
+            String event = response.getData().get("event").getAsString();
+
+            Platform.runLater(() -> {
+                switch (event) {
+                    case "ItemCatalog_CHANGED":
+                        addedItemIds = null;
+                        loadItemsInBackground();
+                        break;
+                }
+            });
+        });
     }
 
     @FXML
@@ -196,12 +207,13 @@ public class AddItemDialogController implements Initializable {
         return b;
     }
 
-   private Image loadImage(byte[] data) {
-    if (data == null || data.length == 0) {
-        return null;
+    private Image loadImage(byte[] data) {
+        if (data == null || data.length == 0) {
+            return null;
+        }
+        return new Image(new java.io.ByteArrayInputStream(data));
     }
-    return new Image(new java.io.ByteArrayInputStream(data));
-}
+
     private HBox buildRows(Item item) {
         Region thumbnail = buildThumb(item.getImage());
 

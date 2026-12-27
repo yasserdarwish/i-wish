@@ -63,7 +63,7 @@ public class AddFriendDialogController implements Initializable {
     private String currentUsername;
 
     private final List<JsonObject> allUsers = new ArrayList<>();
-    private final Set<String> sentRequests = new HashSet<>();
+    private Set<String> sentRequests = new HashSet<>();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -79,6 +79,19 @@ public class AddFriendDialogController implements Initializable {
         this.currentUsername = currentUsername;
 
         loadUsers(currentUsername);
+        NetworkManager.getInstance().setOnEvent(response -> {
+            String event = response.getData().get("event").getAsString();
+
+            Platform.runLater(() -> {
+                switch (event) {
+                    case "FRIENDS_CHANGED":
+                        sentRequests.clear();
+                         allUsers.clear();
+                        loadUsers(currentUsername);
+                        break;
+                }
+            });
+        });
     }
 
     // Load all users and existing friends
@@ -95,8 +108,9 @@ public class AddFriendDialogController implements Initializable {
 
             @Override
             protected Response call() throws Exception {
-                return FriendshipService.getNotFriends(currentUsername,"");
-        };
+                return FriendshipService.getNotFriends(currentUsername, "");
+            }
+        ;
         };
 
         task.setOnSucceeded(event -> {
@@ -104,11 +118,11 @@ public class AddFriendDialogController implements Initializable {
             allUsers.clear();
 
             Response response = task.getValue();
-            
+
             JsonArray notFriends = response.getData().getAsJsonObject().getAsJsonArray("notFriends");
             if (notFriends != null) {
                 for (JsonElement element : notFriends) {
-                        allUsers.add(element.getAsJsonObject());
+                    allUsers.add(element.getAsJsonObject());
                 }
             }
 
@@ -256,7 +270,6 @@ public class AddFriendDialogController implements Initializable {
                     friendUsername.toLowerCase(Locale.ROOT)
             );
             System.out.println("Send request result: " + task.getValue());
-            actionButton.setText("Request Sent");
             actionButton.setDisable(true);
             actionButton.getStyleClass().remove("btn-primary");
             actionButton.getStyleClass().add("btn-secondary");
@@ -269,7 +282,6 @@ public class AddFriendDialogController implements Initializable {
 
             if (message != null && message.contains("already exists")) {
                 sentRequests.add(friendUsername.toLowerCase(Locale.ROOT));
-                actionButton.setText("Request Sent");
                 actionButton.setDisable(true);
                 actionButton.getStyleClass().remove("btn-primary");
                 actionButton.getStyleClass().add("btn-secondary");

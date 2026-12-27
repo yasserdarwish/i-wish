@@ -8,6 +8,7 @@ import com.google.gson.reflect.TypeToken;
 import com.iwish.model.Item;
 import com.iwish.model.Notification;
 import com.iwish.model.Response;
+import com.iwish.network.NetworkManager;
 import com.iwish.service.NotificationService;
 import com.iwish.util.JsonUtil;
 import com.iwish.util.Session;
@@ -17,6 +18,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -70,11 +72,21 @@ public class NotificationsController implements Initializable {
         topAvatar.setText(Session.getInitials());
 
         loadNotifications();
+        NetworkManager.getInstance().setOnEvent(response -> {
+            String event = response.getData().get("event").getAsString();
+
+            Platform.runLater(() -> {
+                switch (event) {
+                    case "NOTIFICATIONS_CHANGED":
+                        loadNotifications();
+                        break;
+                }
+            });
+        });
     }
 
     private void loadNotifications() {
 
-        
         Task<Response> task = new Task<>() {
             @Override
             protected Response call() throws Exception {

@@ -15,6 +15,7 @@ import com.iwish.util.Session;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -58,6 +59,17 @@ public class FriendRequestsController implements Initializable {
         currentUsername = username;
         topAvatar.setText(Session.getInitials());
         loadRequests();
+         NetworkManager.getInstance().setOnEvent(response -> {
+        String event = response.getData().get("event").getAsString();
+
+        Platform.runLater(() -> {
+            switch (event) {
+                case "FRIENDS_CHANGED":
+                       loadRequests();
+                    break;
+            }
+        });
+    });
     }
 
     private void loadRequests() {
