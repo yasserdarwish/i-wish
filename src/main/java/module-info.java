@@ -5,6 +5,7 @@ module com.iwish {
     requires derbyclient;
     requires java.base;
     requires java.desktop;
+    requires javafx.media;
     
     requires com.google.gson;
 

@@ -1,22 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.iwish.model;
 
-/**
- *
- * @author Yasser
- */
 public class Notification {
+
     private int ntfID;
     private String userName;
     private String Text;
     private String Type;
     private int isRead;
     private String videoPath;
-    
-    public Notification(){}
+
+    /** Which wish this notification is about. 0 when it is not about one. */
+    private int wishId;
+
+    private String itemName;
+
+    public Notification() {
+    }
 
     public Notification(String userName, String Text, String Type, int isRead, String videoPath) {
         this.userName = userName;
@@ -46,6 +45,14 @@ public class Notification {
         this.videoPath = videoPath;
     }
 
+    public void setWishId(int wishId) {
+        this.wishId = wishId;
+    }
+
+    public void setItemName(String itemName) {
+        this.itemName = itemName;
+    }
+
     public String getUserName() {
         return userName;
     }
@@ -64,5 +71,13 @@ public class Notification {
 
     public String getVideoPath() {
         return videoPath;
+    }
+
+    public int getWishId() {
+        return wishId;
+    }
+
+    public String getItemName() {
+        return itemName;
     }
 }

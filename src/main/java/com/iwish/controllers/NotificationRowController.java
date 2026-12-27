@@ -1,8 +1,10 @@
 package com.iwish.controllers;
 
+import com.iwish.App;
 import com.iwish.model.Notification;
 import java.io.File;
 import java.awt.Desktop;
+import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -27,7 +29,7 @@ public class NotificationRowController {
         }
         
         if (n.getType().equals("Gift")){
-            titleLabel.setText("Congratulaions");
+            titleLabel.setText("Congratulations");
             typeTag.getStyleClass().setAll("tag", "tag-gift");
         }else{
             titleLabel.setText("New Contribution");
@@ -44,22 +46,38 @@ public class NotificationRowController {
 
         if (hasAction) {
             actionButton.setText("Open Surprise");
-            actionButton.setOnAction(e -> openVideo());
+            actionButton.setOnAction(e -> openSurprise(n));
+        }
+    }
+    
+    private void openSurprise(Notification n) {
+        try {
+            SurpriseController.open(n.getWishId(), n.getItemName());
+        } catch (IOException ex) {
+            System.getLogger(NotificationsController.class.getName())
+                    .log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
 
-    private void openVideo() {
-        try {
-            File f = new File(data.getVideoPath());
-            if (f.exists() && Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().open(f);
-            } else {
-                System.out.println("video not found: " + "C:\\Users\\mryas\\Desktop\\Meme.mp4");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+
+//    private void openVideo() {
+//        SurpriseController.open(0, itemName);
+//        try {
+//            App.setRoot("fxml/Surprise");
+////        try {
+////            File f = new File(data.getVideoPath());
+////            if (f.exists() && Desktop.isDesktopSupported()) {
+////                Desktop.getDesktop().open(f);
+////            } else {
+////                System.out.println("video not found: " + "C:\\Users\\mryas\\Desktop\\Meme.mp4");
+////            }
+////        } catch (Exception e) {
+////            e.printStackTrace();
+////        }
+//        } catch (IOException ex) {
+//            System.getLogger(NotificationRowController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+//        }
+//    }
 
     public Notification getData() {
         return data;
