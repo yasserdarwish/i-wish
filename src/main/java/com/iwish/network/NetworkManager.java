@@ -32,6 +32,7 @@ public class NetworkManager {
     PrintWriter writer;
     private Thread listenerThread;
     private volatile Consumer<Response> onEvent;
+    private volatile Consumer<Response> onChatEvent;
     private volatile CompletableFuture<Response> pendingResponse;
     private static final NetworkManager INSTANCE = new NetworkManager();
     private volatile Runnable onDisconnect;
@@ -216,12 +217,24 @@ public class NetworkManager {
 
         if (data != null && data.has("event")) {
 
-            Consumer<Response> handler = onEvent;
+            String event = data.get("event").getAsString();
+
+            Consumer<Response> handler;
+
+            if ("PRIVATE_MESSAGE_RECEIVED".equals(event)
+                    || "GROUP_MESSAGE_RECEIVED".equals(event)) {
+
+                handler = onChatEvent;
+
+            } else {
+
+                handler = onEvent;
+            }
 
             if (handler != null) {
                 handler.accept(response);
             } else {
-                System.out.println("Incoming event: " + data.get("event"));
+                System.out.println("Incoming event: " + event);
             }
 
         } else {
@@ -236,5 +249,9 @@ public class NetworkManager {
 
     public void setOnEvent(Consumer<Response> onEvent) {
         this.onEvent = onEvent;
+    }
+
+    public void setOnChatEvent(Consumer<Response> onChatEvent) {
+        this.onChatEvent = onChatEvent;
     }
 }

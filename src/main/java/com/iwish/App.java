@@ -21,7 +21,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         NetworkManager network = NetworkManager.getInstance();
-        network.setOnEvent(ChatService::handleEvent);
+        network.setOnChatEvent(ChatService::handleEvent);
 
         scene = new Scene(loadFXML("fxml/SignIn"), 1280, 800);
         stage.setScene(scene);
