@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <HBox styleClass="page,screen-friends" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.FriendsWishListController">
@@ -29,10 +28,6 @@
             <Region minWidth="0" HBox.hgrow="ALWAYS" />
 
             <HBox styleClass="topbar-right">
-                <StackPane fx:id="bellButton" styleClass="topbar-bell">
-                    <Region styleClass="icon,icon-bell,icon-on-white" />
-                    <Region styleClass="bell-dot" StackPane.alignment="TOP_RIGHT" />
-                </StackPane>
 
                 <Region styleClass="topbar-divider" />
 

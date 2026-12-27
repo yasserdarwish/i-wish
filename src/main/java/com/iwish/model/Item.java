@@ -12,11 +12,11 @@ public class Item {
     private int id;
     private String name;
     private double price;
-    private String image;
+    private byte[] image;
     private String path;
 
 
-   public Item(int id, String name,double price, String image, String path) {
+   public Item(int id, String name,double price, byte[] image, String path) {
     this.id = id; this.name = name;
     this.price = price; this.image = image; this.path = path;
 }
@@ -45,11 +45,11 @@ public class Item {
         this.price = price;
     }
 
-    public String getImage() {
+    public byte[] getImage() {
         return image;
     }
 
-    public void setImage(String image) {
+    public void setImage(byte[] image) {
         this.image = image;
     }
 

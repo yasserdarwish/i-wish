@@ -196,61 +196,12 @@ public class AddItemDialogController implements Initializable {
         return b;
     }
 
-    private Image loadImage(String imagePath, double size) {
-
-        if (imagePath == null || imagePath.isBlank()) {
-            return null;
-        }
-
-        try {
-            String url;
-
-            if (imagePath.startsWith("http://")
-                    || imagePath.startsWith("https://")) {
-
-                url = imagePath;
-
-            } else {
-
-                String fileName = Paths.get(imagePath)
-                        .getFileName().toString();
-
-                Path sharedImage = (Path) Paths.get(
-                        "\\\\DESKTOP-4RQ6PSJ\\images",
-                        fileName
-                );
-
-                if (!Files.exists(sharedImage)) {
-                    System.out.println(
-                            "Image not found: " + sharedImage
-                    );
-                    return null;
-                }
-
-                url = sharedImage.toUri().toString();
-            }
-
-            Image image = new Image(
-                    url,
-                    size * 2,
-                    size * 2,
-                    true,
-                    true
-            );
-
-            if (image.isError()) {
-                System.out.println("Could not load image: " + url);
-                return null;
-            }
-
-            return image;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+   private Image loadImage(byte[] data) {
+    if (data == null || data.length == 0) {
+        return null;
     }
-
+    return new Image(new java.io.ByteArrayInputStream(data));
+}
     private HBox buildRows(Item item) {
         Region thumbnail = buildThumb(item.getImage());
 
@@ -293,7 +244,7 @@ public class AddItemDialogController implements Initializable {
         return card;
     }
 
-    private StackPane buildThumb(String path) {
+    private StackPane buildThumb(byte[] path) {
         final double SIZE = 44;
 
         StackPane box = new StackPane();
@@ -302,7 +253,7 @@ public class AddItemDialogController implements Initializable {
         box.setMaxSize(SIZE, SIZE);
         box.setStyle("-fx-background-color: #f1ecfb; -fx-background-radius: 10;");
 
-        Image img = loadImage(path, SIZE);
+        Image img = loadImage(path);
         if (img != null) {
             ImageView iv = new ImageView(img);
             iv.setFitWidth(SIZE);
