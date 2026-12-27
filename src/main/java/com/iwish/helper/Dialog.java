@@ -6,6 +6,7 @@ package com.iwish.helper;
 
 import com.iwish.controllers.ContributeDialogController;
 import com.iwish.controllers.ContributionSuccessDialogController;
+import com.iwish.controllers.SignOutDialogController;
 import com.iwish.model.Wish;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
@@ -46,11 +47,44 @@ public class Dialog {
 //        }
 //    }
     
+    public static boolean showSignOut(Stage owner) {
+        try {
+            FXMLLoader loader = new FXMLLoader(Dialog.class.getResource("/com/iwish/fxml/SignOutDialog.fxml"));
+            StackPane root = loader.load();
+
+            SignOutDialogController controller = loader.getController();
+
+            Stage dialogStage = new Stage();
+            dialogStage.initOwner(owner);
+            dialogStage.initModality(Modality.APPLICATION_MODAL);
+            dialogStage.initStyle(StageStyle.TRANSPARENT);
+
+            Scene scene = new Scene(root);
+            scene.setFill(Color.TRANSPARENT);
+            dialogStage.setScene(scene);
+
+            dialogStage.setWidth(owner.getWidth());
+            dialogStage.setHeight(owner.getHeight());
+            dialogStage.setX(owner.getX());
+            dialogStage.setY(owner.getY());
+
+            dialogStage.showAndWait();
+
+            return controller.isConfirmed();
+
+        } catch (IOException ex) {
+            System.getLogger(Dialog.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return false;
+        }
+    }
+
     public void showAccountExist(Stage stage) {
         showOverlay(stage, "/com/iwish/fxml/AccountExistsDialog.fxml", null);
     }
 
-    /** Opens the contribute dialog over the given window. */
+    /**
+     * Opens the contribute dialog over the given window.
+     */
     public void showContribute(Stage owner, Wish wish, Runnable onContributed) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/iwish/fxml/ContributeDialog.fxml"));
@@ -67,7 +101,9 @@ public class Dialog {
         }
     }
 
-    /** Small confirmation after a contribution goes through. */
+    /**
+     * Small confirmation after a contribution goes through.
+     */
     public static void showContributionSuccess(Stage owner, String message) {
         try {
             FXMLLoader loader = new FXMLLoader(Dialog.class.getResource("/com/iwish/fxml/ContributionSuccessDialog.fxml"));

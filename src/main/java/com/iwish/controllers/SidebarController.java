@@ -21,6 +21,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
+import com.iwish.helper.Dialog;
+import javafx.stage.Stage;
 
 public class SidebarController implements Initializable {
 
@@ -75,7 +77,6 @@ public class SidebarController implements Initializable {
         navigateTo("/com/iwish/fxml/Notifications.fxml");
     }
 
-
     private void navigateTo(String fxmlPath) throws IOException {
 
         // Check resource
@@ -108,13 +109,20 @@ public class SidebarController implements Initializable {
 
     @FXML
     private void signOut() throws IOException {
+
+        Stage owner = (Stage) userRow.getScene().getWindow();
+
+        if (!Dialog.showSignOut(owner)) {
+            return;
+        }
+
         Task<Response> task = new Task<>() {
             @Override
             protected Response call() throws Exception {
                 return authService.signout();
             }
         };
-        Window owner = userRow.getScene().getWindow();
+        
         task.setOnSucceeded(e -> {
 
             Response response = task.getValue();
