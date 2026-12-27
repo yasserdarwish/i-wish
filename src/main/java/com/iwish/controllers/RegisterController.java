@@ -107,7 +107,7 @@ public class RegisterController implements Initializable {
             isValid = false;
         }
 
-        if (password.isEmpty() || password.length() < 6) {
+        if (password.isEmpty() || password.length() < 6 || password.length() > 255) {
             InputValidation.setFieldError(passwordField, passwordErrorLabel, "Password must be at least 6 characters");
             isValid = false;
         }
