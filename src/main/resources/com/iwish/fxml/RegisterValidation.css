@@ -1,7 +1,0 @@
-/* RegisterValidation.css - screen styles. Everything shared lives in base.css. */
-@import "base.css";
-
-.auth-foot-text { -fx-font-size: 13; -fx-text-fill: -muted; }
-.auth-form .text-field { -fx-min-height: 42; -fx-pref-height: 42; }
-
-.text-field { -fx-border-color: #DDA2B4; }

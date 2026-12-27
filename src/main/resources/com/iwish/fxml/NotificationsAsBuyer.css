@@ -1,5 +1,0 @@
-/* NotificationsAsBuyer.css - screen styles. Everything shared lives in base.css. */
-@import "base.css";
-
-.notif-card .icon-close { -fx-background-color: -muted-2; }
-.btn-ghost:hover .icon-close { -fx-background-color: -ink-soft; }

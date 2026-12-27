@@ -1,6 +1,0 @@
-/* ContributionErrorDialog.css - screen styles. Everything shared lives in base.css. */
-@import "base.css";
-
-.info-strong { -fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #4B2A72; }
-.info-text { -fx-font-size: 13; -fx-text-fill: #4B2A72; }
-.info-panel .icon { -fx-background-color: #7C5FA8; }
