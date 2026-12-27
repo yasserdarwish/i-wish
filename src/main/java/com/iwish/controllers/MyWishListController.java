@@ -79,17 +79,7 @@ public class MyWishListController implements Initializable {
         topAvatar.setText(Session.getInitials());
         sortCombo.setOnAction(event -> showWishes());
         loadWishlist();
-        NetworkManager.getInstance().setOnEvent(response -> {
-          String event = response.getData().get("event").getAsString();
-            Platform.runLater(() -> {
-                switch (event) {
-                    case "WISHLIST_CHANGED":
-                        allWishes.clear();
-                        loadWishlist();
-                        break;
-                }
-            });
-        });
+        listenForEvents();
     }
 
     @FXML
@@ -123,6 +113,7 @@ public class MyWishListController implements Initializable {
             });
 
             stage.showAndWait();
+            listenForEvents();   // take the listener back from the dialog
             loadWishlist();
 
         } catch (IOException e) {
@@ -343,4 +334,14 @@ public class MyWishListController implements Initializable {
         }
         return new Image(new java.io.ByteArrayInputStream(data));
     }
+    private void listenForEvents() {
+    NetworkManager.getInstance().setOnEvent(response -> {
+        String event = response.getData().get("event").getAsString();
+        System.out.println("EVENT RECEIVED: " + event);
+
+        if ("WISHLIST_CHANGED".equals(event)) {
+            Platform.runLater(this::loadWishlist);
+        }
+    });
+}
 }
