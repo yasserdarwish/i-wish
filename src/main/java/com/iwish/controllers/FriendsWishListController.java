@@ -22,11 +22,13 @@ import javafx.scene.control.ScrollPane;
 
 import com.iwish.model.Item;
 import com.iwish.model.Wish;
+import com.iwish.network.NetworkManager;
 import com.iwish.service.WishService;
 import com.iwish.util.Session;
 import java.io.IOException;
 
 import java.util.List;
+import javafx.application.Platform;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -118,6 +120,17 @@ public class FriendsWishListController implements Initializable {
             friendAvatar.setText(avatar);
         }
         loadWishlist();
+         NetworkManager.getInstance().setOnEvent(response -> {
+        String event = response.getData().get("event").getAsString();
+
+        Platform.runLater(() -> {
+            switch (event) {
+                case "WISHLIST_CHANGED":
+                      loadWishlist();
+                    break;
+            }
+        });
+    });
     }
 
     private void loadWishlist() {

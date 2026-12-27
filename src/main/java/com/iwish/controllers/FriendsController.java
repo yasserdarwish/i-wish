@@ -11,6 +11,7 @@ import java.io.IOException;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.Node;
 import javafx.fxml.FXML;
@@ -72,7 +73,9 @@ public class FriendsController implements Initializable {
     // Receive logged-in username
     public void setCurrentUsername(String username) {
         currentUsername = username;
+
         loadFriends();
+        listenForEvents();
     }
 
     // Get friends from server
@@ -174,25 +177,25 @@ public class FriendsController implements Initializable {
                 });
 
                 chatButton.setOnAction(event -> {
-                  try {
-        FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("/com/iwish/fxml/DirectChat.fxml")
-        );
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/com/iwish/fxml/DirectChat.fxml")
+                        );
 
-        Parent root = loader.load();
+                        Parent root = loader.load();
 
-        // Get DirectChatController
-        DirectChatController controller = loader.getController();
+                        // Get DirectChatController
+                        DirectChatController controller = loader.getController();
 
-        // Call its method
-        controller.selectFriend(username,username);
+                        // Call its method
+                        controller.selectFriend(username, username);
 
-        // Navigate to DirectChat
-        topAvatar.getScene().setRoot(root);
+                        // Navigate to DirectChat
+                        topAvatar.getScene().setRoot(root);
 
-    } catch (IOException ex) {
-        ex.printStackTrace();
-    }
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
 
                 });
                 removeButton.setOnAction(event -> {
@@ -291,6 +294,7 @@ public class FriendsController implements Initializable {
             });
 
             stage.showAndWait();
+            listenForEvents();
             loadFriends();
 
         } catch (IOException e) {
@@ -319,5 +323,17 @@ public class FriendsController implements Initializable {
             row.setVisible(match);
             row.setManaged(match);
         }
+    }
+
+    private void listenForEvents() {
+        NetworkManager.getInstance().setOnEvent(response -> {
+            String event = response.getData().get("event").getAsString();
+
+            Platform.runLater(() -> {
+                if (event.equals("FRIENDS_CHANGED")) {
+                    loadFriends();
+                }
+            });
+        });
     }
 }
