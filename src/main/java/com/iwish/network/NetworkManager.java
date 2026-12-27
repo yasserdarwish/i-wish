@@ -34,12 +34,17 @@ public class NetworkManager {
     private volatile Consumer<Response> onEvent;
     private volatile CompletableFuture<Response> pendingResponse;
     private static final NetworkManager INSTANCE = new NetworkManager();
+    private volatile Runnable onDisconnect;
 
     private NetworkManager() {
     }
 
     public static NetworkManager getInstance() {
         return INSTANCE;
+    }
+
+    public void setOnDisconnect(Runnable onDisconnect) {
+        this.onDisconnect = onDisconnect;
     }
 
     public synchronized void connect(String host, int port)
@@ -197,6 +202,10 @@ public class NetworkManager {
 
             if (waiting != null) {
                 waiting.completeExceptionally(failure);
+            }
+            Runnable lost = onDisconnect;
+            if (lost != null) {
+                lost.run();
             }
         }
     }
