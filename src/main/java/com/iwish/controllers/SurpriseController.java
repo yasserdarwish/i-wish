@@ -11,6 +11,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -23,10 +25,12 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
+import javafx.scene.media.AudioClip;
 import javafx.scene.media.MediaException;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 /**
  * The page the receiver lands on from "Open surprise": the congratulations, the
@@ -58,8 +62,11 @@ public class SurpriseController implements Initializable {
      */
     private static int pendingWishId = -1;
     private static String pendingItemName = "your gift";
+    private boolean retried;
+    private int attempts;
 
     private MediaPlayer player;
+    private AudioClip sound;
 
     /**
      * Call this from the Open surprise button.
@@ -88,25 +95,28 @@ public class SurpriseController implements Initializable {
 
         clipVideoFrame();
 
-        // The page has no lifecycle hook of its own, so watch the scene:
-        // when App.setRoot swaps us out the scene goes null and the player
-        // has to be released or it keeps decoding in the background.
-        pageRoot.sceneProperty().addListener((obs, oldScene, newScene) -> {
-            if (newScene == null) {
-                disposeVideo();
+        mediaView.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                PauseTransition wait = new PauseTransition(Duration.millis(150));
+                wait.setOnFinished(e -> startVideo());
+                wait.play();
             }
         });
 
-        startVideo();
+        pageRoot.sceneProperty().addListener((obs, oldScene, newScene) -> {
+                if (newScene == null) {
+                    disposeVideo();
+                }
+            });
 
-        if (pendingWishId <= 0) {
-            subtitleLabel.setText("Your friends came together and bought you "
-                    + pendingItemName + ".");
-            return;
+            if (pendingWishId <= 0) {
+                subtitleLabel.setText("Your friends came together and bought you "
+                        + pendingItemName + ".");
+                return;
+            }
+
+            loadContributions();
         }
-
-        loadContributions();
-    }
 
     private void goBack() {
         disposeVideo();
@@ -120,6 +130,10 @@ public class SurpriseController implements Initializable {
 
     private void startVideo() {
 
+        if (player != null) {
+            return;
+        }
+
         URL url = getClass().getResource("/com/iwish/videos/gift.mp4");
 
         if (url == null) {
@@ -128,6 +142,11 @@ public class SurpriseController implements Initializable {
         }
 
         try {
+            URL audioUrl = getClass().getResource("/com/iwish/videos/gift-audio.mp3");
+            if (audioUrl != null) {
+                sound = new AudioClip(audioUrl.toExternalForm());
+            }
+
             Media media = new Media(url.toExternalForm());
             player = new MediaPlayer(media);
 
@@ -137,17 +156,37 @@ public class SurpriseController implements Initializable {
             player.setAutoPlay(true);
 
             mediaView.setMediaPlayer(player);
+
+            player.setOnPlaying(() -> {
+//                poster.setVisible(false);
+                if (sound != null && !sound.isPlaying()) {
+                    sound.play();
+                }
+            });
+
             mediaView.setPreserveRatio(true);
             mediaView.setFitHeight(360);
 
-            player.setOnError(() -> System.err.println("Surprise clip: " + player.getError()));
-
+            player.setOnError(() -> {
+                System.err.println("clip error " + player.getError());
+                if (attempts++ < 2) {
+                    disposeVideo();
+                    PauseTransition wait = new PauseTransition(Duration.millis(400));
+                    wait.setOnFinished(e -> startVideo());
+                    wait.play();
+                }
+            });
         } catch (MediaException ex) {
             System.err.println("Surprise clip could not load: " + ex.getMessage());
         }
     }
 
     private void disposeVideo() {
+
+        if (sound != null) {
+            sound.stop();
+        }
+
         if (player != null) {
             player.stop();
             player.dispose();
