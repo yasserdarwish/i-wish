@@ -4,7 +4,7 @@
  */
 package com.iwish.controllers;
 
-import com.iwish.models.ChatMessage;
+import com.iwish.model.ChatMessage;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -29,7 +29,7 @@ import com.iwish.model.User;
 import java.util.List;
 import javafx.concurrent.Task;
 import com.iwish.App;
-import com.iwish.models.GiftChat;
+import com.iwish.model.GiftChat;
 import java.util.TreeSet;
 
 /**

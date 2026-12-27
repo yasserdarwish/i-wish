@@ -6,7 +6,7 @@ import com.iwish.model.Response;
 import com.iwish.network.NetworkManager;
 import com.iwish.network.RequestType;
 import java.io.IOException;
-import com.iwish.models.ChatMessage;
+import com.iwish.model.ChatMessage;
 import java.util.function.Consumer;
 import com.iwish.model.User;
 import com.iwish.util.JsonUtil;
@@ -14,7 +14,7 @@ import com.google.gson.reflect.TypeToken;
 import java.util.List;
 import com.google.gson.JsonElement;
 import java.util.ArrayList;
-import com.iwish.models.GiftChat;
+import com.iwish.model.GiftChat;
 import com.google.gson.JsonArray;
 
 public class ChatService {

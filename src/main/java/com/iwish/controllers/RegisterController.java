@@ -145,6 +145,12 @@ public class RegisterController implements Initializable {
                 emailField.clear();
                 passwordField.clear();
                 confirmPasswordField.clear();
+                
+                try {
+                    App.setRoot("fxml/SignIn");
+                } catch (IOException ex) {
+                    System.getLogger(RegisterController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
             } else {
                 AlertDialogController.showError(owner, "Registration failed", response.getMessage());
 

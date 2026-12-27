@@ -1,4 +1,4 @@
-package com.iwish.models;
+package com.iwish.model;
 
 public class ChatMessage {
 

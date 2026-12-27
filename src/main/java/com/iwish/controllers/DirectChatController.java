@@ -4,7 +4,7 @@
  */
 package com.iwish.controllers;
 
-import com.iwish.models.ChatMessage;
+import com.iwish.model.ChatMessage;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -29,7 +29,7 @@ import javafx.concurrent.Task;
 import javafx.scene.layout.Region;
 import com.iwish.App;
 import java.util.TreeSet;
-import com.iwish.models.GiftChat;
+import com.iwish.model.GiftChat;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
