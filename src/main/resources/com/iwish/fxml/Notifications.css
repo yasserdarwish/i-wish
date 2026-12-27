@@ -35,3 +35,7 @@
 -fx-background-color: -pink-pill;
 -fx-text-fill: -pink-pill-ink;
 }
+.notif-card .tag.tag-refund {
+-fx-background-color: -amber-pill;
+-fx-text-fill: -amber-pill-ink;
+}

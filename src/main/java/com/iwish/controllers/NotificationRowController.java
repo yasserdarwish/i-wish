@@ -31,9 +31,12 @@ public class NotificationRowController {
         if (n.getType().equals("Gift")){
             titleLabel.setText("Congratulations");
             typeTag.getStyleClass().setAll("tag", "tag-gift");
-        }else{
+        }else if (n.getType().equals("Contribution")){
             titleLabel.setText("New Contribution");
             typeTag.getStyleClass().setAll("tag", "tag-contribute");
+        }else {
+            titleLabel.setText("Contribution Refund");
+            typeTag.getStyleClass().setAll("tag", "tag-refund");
         }
         
         bodyLabel.setText(n.getText() == null ? "" : n.getText());
