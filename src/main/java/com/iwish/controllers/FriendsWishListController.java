@@ -87,22 +87,21 @@ public class FriendsWishListController implements Initializable {
     }
 
     @FXML
-   private void onBackToFriends(ActionEvent event) {
+    private void onBackToFriends(ActionEvent event) {
 
-    try {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/iwish/fxml/Friends.fxml")
-        );
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/iwish/fxml/Friends.fxml")
+            );
 
-        Parent root = loader.load();
+            Parent root = loader.load();
 
-        topAvatar.getScene().setRoot(root);
+            topAvatar.getScene().setRoot(root);
 
-    } catch (IOException ex) {
-        ex.printStackTrace();
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
-}
-
 
     public void setFriendUsername(String username) {
 
@@ -138,7 +137,7 @@ public class FriendsWishListController implements Initializable {
         task.setOnSucceeded(event -> {
 
             List<Wish> wishes = task.getValue();
-            
+
             wishListFlow.getChildren().clear();
 
             if (wishes.isEmpty()) {
@@ -177,7 +176,6 @@ public class FriendsWishListController implements Initializable {
 
         // Item image
         StackPane photo = buildWishImage(item.getImage());
-       
 
         // Item name
         Label name = new Label(item.getName());
@@ -287,7 +285,7 @@ public class FriendsWishListController implements Initializable {
         return card;
     }
 
-    private StackPane buildWishImage(String path) {
+    private StackPane buildWishImage(byte[] path) {
         double width = CARD_WIDTH - 2;
 
         StackPane box = new StackPane();
@@ -297,7 +295,7 @@ public class FriendsWishListController implements Initializable {
                 + "-fx-background-color: white;"
                 + "-fx-background-radius: 14 14 0 0;");
 
-        Image img = loadImage(path, CARD_WIDTH);
+        Image img = loadImage(path);
 
         if (img != null) {
             ImageView imageView = new ImageView(img);
@@ -311,56 +309,10 @@ public class FriendsWishListController implements Initializable {
         return box;
     }
 
-    private Image loadImage(String imagePath, double size) {
-
-        if (imagePath == null || imagePath.isBlank()) {
+    private Image loadImage(byte[] data) {
+        if (data == null || data.length == 0) {
             return null;
         }
-
-        try {
-            String url;
-
-            if (imagePath.startsWith("http://")
-                    || imagePath.startsWith("https://")) {
-
-                url = imagePath;
-
-            } else {
-
-                String fileName = Paths.get(imagePath)
-                        .getFileName().toString();
-
-                Path sharedImage = Paths.get(
-                        "\\\\DESKTOP-4RQ6PSJ\\images",
-                        fileName
-                );
-
-                if (!Files.exists(sharedImage)) {
-                    System.out.println("Image not found: " + sharedImage);
-                    return null;
-                }
-
-                url = sharedImage.toUri().toString();
-            }
-
-            Image image = new Image(
-                    url,
-                    size * 2,
-                    size * 2,
-                    true,
-                    true
-            );
-
-            if (image.isError()) {
-                System.out.println("Could not load image: " + url);
-                return null;
-            }
-
-            return image;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+        return new Image(new java.io.ByteArrayInputStream(data));
     }
 }

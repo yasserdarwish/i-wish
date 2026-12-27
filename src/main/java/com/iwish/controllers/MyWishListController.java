@@ -232,7 +232,7 @@ public class MyWishListController implements Initializable {
 
         Button deleteButton = new Button("Delete");
 
-        deleteButton.getStyleClass().addAll("btn","btn-danger");
+        deleteButton.getStyleClass().addAll("btn", "btn-danger");
 
         deleteButton.setMaxWidth(Double.MAX_VALUE);
         deleteButton.setPrefWidth(0);
@@ -294,7 +294,7 @@ public class MyWishListController implements Initializable {
         }
     }
 
-    private StackPane buildWishImage(String path) {
+    private StackPane buildWishImage(byte[] path) {
         double width = CARD_WIDTH - 2; // leaves the card border visible
 
         StackPane box = new StackPane();
@@ -304,7 +304,7 @@ public class MyWishListController implements Initializable {
                 + "-fx-background-color: white;"
                 + "-fx-background-radius: 14 14 0 0;");
 
-        Image img = loadImage(path, CARD_WIDTH);
+        Image img = loadImage(path);
 
         if (img != null) {
             ImageView imageView = new ImageView(img);
@@ -319,34 +319,10 @@ public class MyWishListController implements Initializable {
         return box;
     }
 
-    private Image loadImage(String imagePath, double size) {
-        if (imagePath == null || imagePath.isBlank()) {
+    private Image loadImage(byte[] data) {
+        if (data == null || data.length == 0) {
             return null;
         }
-
-        try {
-            String url;
-
-            if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
-                url = imagePath;
-            } else {
-                String fileName = Paths.get(imagePath).getFileName().toString();
-                Path sharedImage = Paths.get("\\\\DESKTOP-4RQ6PSJ\\images", fileName);
-
-                if (!Files.exists(sharedImage)) {
-                    System.out.println("Image not found: " + sharedImage);
-                    return null;
-                }
-
-                url = sharedImage.toUri().toString();
-            }
-
-            Image image = new Image(url, size * 2, size * 2, true, true);
-            return image.isError() ? null : image;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+        return new Image(new java.io.ByteArrayInputStream(data));
     }
 }
