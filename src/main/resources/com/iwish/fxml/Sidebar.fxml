@@ -51,8 +51,6 @@
         <Region styleClass="icon,icon-user-plus" />
 
         <Label styleClass="nav-label" text="Requests" HBox.hgrow="ALWAYS" />
-
-        <Label styleClass="nav-badge" text="2" />
     </HBox>
 
     <!-- Chats -->
@@ -62,8 +60,6 @@
         <Region styleClass="icon,icon-chat" />
 
         <Label styleClass="nav-label" text="Chats" HBox.hgrow="ALWAYS" />
-
-        <Label styleClass="nav-badge" text="1" />
     </HBox>
 
     <!-- Notifications -->
@@ -73,8 +69,6 @@
         <Region styleClass="icon,icon-bell" />
 
         <Label styleClass="nav-label" text="Notifications" HBox.hgrow="ALWAYS" />
-
-        <Label styleClass="nav-badge,nav-badge-alert" text="2" />
     </HBox>
 
     <!-- Spacer -->
