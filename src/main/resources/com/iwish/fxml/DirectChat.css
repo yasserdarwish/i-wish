@@ -22,3 +22,22 @@
     -fx-opacity: 1;
     -fx-cursor: default;
 }
+.message-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.message-scroll > .viewport {
+    -fx-background-color: #FFFFFF;
+}
+
+.message-scroll .scroll-bar:vertical {
+    -fx-background-color: #F8F6FA;
+    -fx-pref-width: 8px;
+}
+
+.message-scroll .scroll-bar .thumb {
+    -fx-background-color: #DCD1EE;
+    -fx-background-radius: 10;
+}
