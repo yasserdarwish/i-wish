@@ -3,6 +3,7 @@ package com.iwish.controllers;
 import com.iwish.App;
 import com.iwish.model.Item;
 import com.iwish.model.Wish;
+import com.iwish.network.NetworkManager;
 import com.iwish.service.WishService;
 import com.iwish.util.Session;
 import java.io.IOException;
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
@@ -77,6 +79,17 @@ public class MyWishListController implements Initializable {
         topAvatar.setText(Session.getInitials());
         sortCombo.setOnAction(event -> showWishes());
         loadWishlist();
+        NetworkManager.getInstance().setOnEvent(response -> {
+          String event = response.getData().get("event").getAsString();
+            Platform.runLater(() -> {
+                switch (event) {
+                    case "WISHLIST_CHANGED":
+                        allWishes.clear();
+                        loadWishlist();
+                        break;
+                }
+            });
+        });
     }
 
     @FXML
