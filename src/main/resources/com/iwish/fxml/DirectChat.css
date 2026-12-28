@@ -3,7 +3,7 @@
 
 .chat-main { -fx-background-color: transparent; }
 .btn-send {
-    -fx-background-color: #A78BE8;
+    -fx-background-color: -brand;
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 13;
     -fx-font-weight: bold;
@@ -13,3 +13,31 @@
 }
 .btn-send .icon { -fx-background-color: #FFFFFF; }
 .bubble-in .label, .bubble-out .label { -fx-wrap-text: true; }
+.message-timestamp {
+    -fx-font-size: 10px;
+    -fx-text-fill: #7A7484;
+}
+.btn-send:disabled {
+    -fx-background-color: #A78BE8;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+.message-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.message-scroll > .viewport {
+    -fx-background-color: #FFFFFF;
+}
+
+.message-scroll .scroll-bar:vertical {
+    -fx-background-color: #F8F6FA;
+    -fx-pref-width: 8px;
+}
+
+.message-scroll .scroll-bar .thumb {
+    -fx-background-color: #DCD1EE;
+    -fx-background-radius: 10;
+}

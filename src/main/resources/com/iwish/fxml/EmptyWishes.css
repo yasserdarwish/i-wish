@@ -1,4 +1,0 @@
-/* EmptyWishes.css - screen styles. Everything shared lives in base.css. */
-@import "base.css";
-
-.hero-art { -fx-min-width: 340; -fx-pref-width: 340; }

@@ -1,0 +1,48 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 27, 2026, 12:11:29 AM
+    Author     : malak
+*/
+.overlay { -fx-background-color: transparent; }
+.scrim { -fx-background-color: rgba(20, 16, 30, 0.45); }
+
+.dialog-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+    -fx-spacing: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 30, 0, 0, 8);
+}
+.dialog-head { -fx-alignment: center-left; -fx-spacing: 12; }
+.dialog-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f1b2d; }
+.dialog-sub { -fx-font-size: 14px; -fx-text-fill: #6b6778; }
+.dialog-foot { -fx-alignment: center-right; }
+
+.dialog-close { -fx-background-color: transparent; -fx-cursor: hand; }
+.icon-close {
+    -fx-shape: "M1 0 L6 5 L11 0 L12 1 L7 6 L12 11 L11 12 L6 7 L1 12 L0 11 L5 6 L0 1 Z";
+    -fx-min-width: 12; -fx-min-height: 12; -fx-max-width: 12; -fx-max-height: 12;
+    -fx-background-color: #6b6778;
+}
+
+.status-icon { -fx-min-width: 24; -fx-min-height: 24; -fx-max-width: 24; -fx-max-height: 24; }
+
+.btn {
+    -fx-background-radius: 10;
+    -fx-padding: 10 24;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* success */
+.success .status-icon { -fx-shape: "M9 16.2 L4.8 12 L3.4 13.4 L9 19 L21 7 L19.6 5.6 Z"; -fx-background-color: #2e9e5b; }
+.success .btn { -fx-background-color: #2e9e5b; }
+
+/* error */
+.error .status-icon { -fx-shape: "M12 2 L1 21 L23 21 Z M11 9 L13 9 L13 15 L11 15 Z M11 17 L13 17 L13 19 L11 19 Z"; -fx-background-color: #d64550; }
+.error .btn { -fx-background-color: #d64550; }
+

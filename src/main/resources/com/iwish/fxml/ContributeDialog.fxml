@@ -26,17 +26,18 @@
       <Label fx:id="dialogSubtitle" styleClass="dialog-sub" wrapText="true" text="Help make Wireless Headphones a reality."/>
       <VBox styleClass="dialog-fields">
       <HBox styleClass="info-panel" spacing="5" alignment="CENTER_LEFT">
-        <Label styleClass="info-strong" text="$65"/>
+        <Label fx:id="remainingAmountLabel" styleClass="info-strong" text="\$65"/>
         <Label styleClass="info-text" text="remaining · USD"/>
       </HBox>
       <VBox styleClass="field-group">
         <Label styleClass="field-label" text="Contribution amount (USD)"/>
         <TextField fx:id="amountField" styleClass="text-field" text="0.00"/>
+        <Label fx:id="amountError" styleClass="error-text" wrapText="true" managed="false" visible="false" text="Enter a valid amount"/>
       </VBox>
       <HBox spacing="10">
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="quick5Button" text="$5"/>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="quick10Button" text="$10"/>
-        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="quick25Button" text="$25"/>
+        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="quick5Button" text="\$5"/>
+        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="quick10Button" text="\$10"/>
+        <Button styleClass="btn,btn-secondary,btn-sm" fx:id="quick25Button" text="\$25"/>
         <Button styleClass="btn,btn-secondary,btn-sm" fx:id="fillBalanceButton" text="Fill balance"/>
       </HBox>
       <HBox spacing="8" alignment="CENTER_LEFT">

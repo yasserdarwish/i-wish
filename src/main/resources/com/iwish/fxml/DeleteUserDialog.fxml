@@ -8,25 +8,25 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.DeleteUserDialogController" styleClass="overlay">
+<StackPane styleClass="overlay" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.DeleteUserDialogController">
   <stylesheets>
-    <URL value="@DeleteUserDialog.css"/>
+    <URL value="@DeleteUserDialog.css" />
   </stylesheets>
-  <Region styleClass="scrim" maxWidth="Infinity" maxHeight="Infinity"/>
-    <VBox fx:id="dialogCard" styleClass="dialog-card" prefWidth="490" maxWidth="-Infinity" maxHeight="-Infinity">
+  <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
+    <VBox fx:id="dialogCard" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="490" styleClass="dialog-card">
       <HBox styleClass="dialog-head">
-        <Label fx:id="dialogTitle" styleClass="dialog-title" wrapText="true" HBox.hgrow="ALWAYS" text="Delete this user?"/>
-        <Button fx:id="closeButton" styleClass="dialog-close">
-          <graphic>
-            <Region styleClass="icon,icon-close"/>
-          </graphic>
-        </Button>
+        <Label fx:id="dialogTitle" styleClass="dialog-title" text="Delete this friend?" wrapText="true" HBox.hgrow="ALWAYS" />
       </HBox>
-      <Label fx:id="dialogSubtitle" styleClass="dialog-sub" wrapText="true" text="Layla Ashraf will be removed from the preview user directory."/>
+      <HBox>
+         <children>
+            <Label fx:id="friendName" styleClass="dialog-sub" wrapText="true" />
+            <Label fx:id="dialogSubtitle" styleClass="dialog-sub" text=" will be removed from your friends." wrapText="true" />
+         </children>
+      </HBox>
       <VBox styleClass="dialog-fields">
       <HBox styleClass="dialog-foot">
-        <Button styleClass="btn,btn-secondary" fx:id="cancelButton" text="Cancel"/>
-        <Button styleClass="btn,btn-danger" fx:id="deleteUserButton" text="Delete user"/>
+        <Button fx:id="cancelButton" onAction="#onCancel" styleClass="btn,btn-secondary" text="Cancel" />
+        <Button fx:id="deleteFriendButton" onAction="#onDelete" styleClass="btn,btn-danger" text="Delete friend" />
       </HBox>
       </VBox>
     </VBox>

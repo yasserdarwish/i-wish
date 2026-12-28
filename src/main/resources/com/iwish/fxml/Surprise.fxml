@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.media.MediaView?>
+
+<HBox fx:id="pageRoot" prefHeight="800" prefWidth="1280" styleClass="page,screen-notifications" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.SurpriseController">
+  <stylesheets>
+    <URL value="@Surprise.css" />
+  </stylesheets>
+  <fx:include fx:id="sidebar" source="Sidebar.fxml" />
+  <VBox styleClass="main" HBox.hgrow="ALWAYS">
+    <HBox styleClass="topbar">
+      <Label styleClass="crumb-muted" text="My workspace" />
+      <Label styleClass="crumb-sep" text="›" />
+      <Label styleClass="crumb-now" text="Surprise" />
+      <Region minWidth="0" HBox.hgrow="ALWAYS" />
+      <HBox styleClass="topbar-right">
+        <Region styleClass="topbar-divider" />
+        <Label fx:id="topAvatar" styleClass="avatar,avatar-pink,avatar-sm" text="LM" />
+      </HBox>
+    </HBox>
+    <ScrollPane fx:id="contentScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+      <content>
+        <VBox styleClass="content">
+          <VBox styleClass="surprise-card">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+              <Region styleClass="icon,icon-sparkle,icon-sm,icon-amber" />
+              <Label styleClass="hero-eyebrow" text="THE JOY OF GIVING" />
+            </HBox>
+            <Label styleClass="h1" text="Congratulations!" />
+            <Label fx:id="subtitleLabel" maxWidth="720" styleClass="subtitle" text="Your friends came together and made this happen." wrapText="true" />
+            <StackPane fx:id="videoHolder" styleClass="surprise-frame">
+              <!--<Region fx:id="poster" styleClass="surprise-poster" visible="false" />-->
+              <MediaView fx:id="mediaView" />
+            </StackPane>
+            <Label fx:id="videoCaption" styleClass="caption" text="A surprise video from your friends" />
+            <Region styleClass="surprise-rule" />
+            <Label styleClass="section-label" text="YOUR FRIENDS WHO MADE IT HAPPEN" />
+            <VBox fx:id="contributorList" styleClass="contributor-list" />
+            <HBox alignment="CENTER_LEFT" spacing="12">
+              <Button fx:id="backButton" contentDisplay="LEFT" styleClass="btn,btn-secondary" text="Back to my wish list">
+                <graphic>
+                  <Region styleClass="icon,icon-arrow-left,icon-sm" />
+                </graphic>
+              </Button>
+            </HBox>
+          </VBox>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </VBox>
+</HBox>

@@ -4,40 +4,70 @@
  */
 package com.iwish.controllers;
 
-import java.net.URL;
-import java.util.ResourceBundle;
+import com.iwish.model.Item;
+import com.iwish.model.Response;
+import com.iwish.service.WishService;
+import com.iwish.util.Session;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
-
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 /**
  * FXML Controller class
  *
  * @author Yasser
  */
-public class DeleteWishDialogController implements Initializable {
-
+public class DeleteWishDialogController {
 
     @FXML
     private VBox dialogCard;
     @FXML
-    private Label dialogTitle;
-    @FXML
-    private Button closeButton;
-    @FXML
     private Label dialogSubtitle;
+    
+    private Item item;
+
+
+    public void setItemName(Item item) {
+        dialogSubtitle.setText(
+                "“" + item.getName() + "” will be removed from your wish list.");
+        this.item = item;
+    }
+
     @FXML
-    private Button cancelButton;
+    private void onCancel() {
+        close();
+    }
+
     @FXML
-    private Button removeButton;
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+    private void onRemove() {
+         Task<Response> task = new Task<>() {
+
+            @Override
+            protected Response call() throws Exception {
+                return WishService.removeItem(Session.getUsername(),item.getId());
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            close();
+        });
+
+        task.setOnFailed(event -> {
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+        close();
+    }
+
+    private void close() {
+        Stage stage = (Stage) dialogCard.getScene().getWindow();
+        stage.close();
+    }
     
 }
