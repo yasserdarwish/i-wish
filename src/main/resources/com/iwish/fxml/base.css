@@ -263,7 +263,7 @@
     -fx-min-height: 240; -fx-pref-height: 240;
 }
 .hero-art {
-    -fx-background-image: url("../images/gift-hero.png");
+    -fx-background-image: url("../images/gift-auth.png");
     -fx-background-size: contain;
     -fx-background-repeat: no-repeat;
     -fx-background-position: right center;

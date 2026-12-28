@@ -1,9 +1,6 @@
 package com.iwish.controllers;
 
-import com.iwish.App;
 import com.iwish.model.Notification;
-import java.io.File;
-import java.awt.Desktop;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

@@ -19,7 +19,7 @@
     -fx-alignment: center;
 }
 
-.surprise-poster {
+/*.surprise-poster {
     -fx-background-image: url("../images/surprise-video.png");
     -fx-background-size: cover;
     -fx-background-position: center;
@@ -28,7 +28,7 @@
     -fx-min-height: 360;
     -fx-pref-height: 360;
     -fx-max-height: 360;
-}
+}*/
 
 .surprise-rule {
     -fx-min-height: 1;

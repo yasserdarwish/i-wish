@@ -54,7 +54,7 @@ public class SidebarController implements Initializable {
 
     @FXML
     private void openWishlist() throws IOException {
-        navigateTo("/com/iwish/fxml/MyWishlist.fxml");
+        navigateTo("/com/iwish/fxml/MyWishList.fxml");
     }
 
     @FXML

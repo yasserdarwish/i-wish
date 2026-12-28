@@ -33,8 +33,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
 /**
- * The page the receiver lands on from "Open surprise": the congratulations, the
- * clip, and everyone who chipped in.
+ * 
  *
  * @author Yasser
  */
@@ -57,9 +56,6 @@ public class SurpriseController implements Initializable {
     @FXML
     private VBox contributorList;
 
-    /**
-     * Filled by the caller before navigating, then read in initialize.
-     */
     private static int pendingWishId = -1;
     private static String pendingItemName = "your gift";
     private boolean retried;
@@ -68,9 +64,6 @@ public class SurpriseController implements Initializable {
     private MediaPlayer player;
     private AudioClip sound;
 
-    /**
-     * Call this from the Open surprise button.
-     */
     public static void prepare(int wishId, String itemName) {
         pendingWishId = wishId;
         pendingItemName = (itemName == null || itemName.isBlank())
@@ -78,9 +71,6 @@ public class SurpriseController implements Initializable {
                 : itemName;
     }
 
-    /**
-     * Prepare and navigate in one line.
-     */
     public static void open(int wishId, String itemName) throws IOException {
         prepare(wishId, itemName);
         App.setRoot("fxml/Surprise");
@@ -134,7 +124,7 @@ public class SurpriseController implements Initializable {
             return;
         }
 
-        URL url = getClass().getResource("/com/iwish/videos/gift.mp4");
+        URL url = getClass().getResource("/com/iwish/videos/gift_fixed.mp4");
 
         if (url == null) {
             videoCaption.setText("A surprise video from your friends");
@@ -150,8 +140,6 @@ public class SurpriseController implements Initializable {
             Media media = new Media(url.toExternalForm());
             player = new MediaPlayer(media);
 
-            // Once, no controls, no looping. A MediaView on its own has no
-            // transport bar, which is exactly what we want here.
             player.setCycleCount(1);
             player.setAutoPlay(true);
 

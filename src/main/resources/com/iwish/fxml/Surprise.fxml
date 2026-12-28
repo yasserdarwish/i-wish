@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.media.MediaView?>
 
-<HBox fx:id="pageRoot" prefHeight="800" prefWidth="1280" styleClass="page,screen-wishes" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.SurpriseController">
+<HBox fx:id="pageRoot" prefHeight="800" prefWidth="1280" styleClass="page,screen-notifications" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.controllers.SurpriseController">
   <stylesheets>
     <URL value="@Surprise.css" />
   </stylesheets>
@@ -37,7 +37,7 @@
             <Label styleClass="h1" text="Congratulations!" />
             <Label fx:id="subtitleLabel" maxWidth="720" styleClass="subtitle" text="Your friends came together and made this happen." wrapText="true" />
             <StackPane fx:id="videoHolder" styleClass="surprise-frame">
-              <Region fx:id="poster" styleClass="surprise-poster" visible="false" />
+              <!--<Region fx:id="poster" styleClass="surprise-poster" visible="false" />-->
               <MediaView fx:id="mediaView" />
             </StackPane>
             <Label fx:id="videoCaption" styleClass="caption" text="A surprise video from your friends" />
